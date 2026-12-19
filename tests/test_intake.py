@@ -176,6 +176,29 @@ def test_score_intake_labels():
     assert (result["review_found"], result["review_expected"]) == (2, 2)
 
 
+def test_score_intake_ignores_free_text_reason(tmp_path):
+    (tmp_path / "cases" / "C-9002").mkdir(parents=True)
+    (tmp_path / "truth").mkdir()
+    (tmp_path / "cases" / "C-9002" / "meta.json").write_text(json.dumps({"policy_id": "LSM-2048813"}))
+    (tmp_path / "truth" / "C-9002.json").write_text(json.dumps({
+        "expected_effective_date": "2026-12-21",
+        "expected_changes": [{"type": "remove_driver", "first": "Elliot", "last": "Whitcombe",
+                              "reason": "moved out, has his own policy now"}],
+        "expected_review_fields": [],
+    }))
+    request = {
+        "policy_id": "LSM-2048813",
+        "effective_date": "2026-12-21",
+        "changes": [{"type": "remove_driver", "first": "Elliot", "last": "Whitcombe",
+                     "reason": "Moved out and got his own insurance"}],
+        "confidence": {"policy_id": 0.99, "effective_date": 0.99, "changes.0.first": 0.99,
+                       "changes.0.last": 0.99, "changes.0.reason": 0.99},
+        "missing": [],
+    }
+    result = score_intake("C-9002", request, cases_dir=tmp_path / "cases", truth_dir=tmp_path / "truth")
+    assert (result["correct"], result["flagged"], result["confident_error"]) == (4, 0, 0)
+
+
 def test_score_intake_c0001_perfect():
     request = extract(C1, client=FakeClient(ADDRESS), spend=Spend(5)).model_dump()
     result = score_intake("C-0001", request)
