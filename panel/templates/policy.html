@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Policy {{ policy.id }} &mdash; {{ policy.insured_name }} <font size="2">[{{ policy.status|upper }}]</font></h3>
+<table border="0" cellpadding="4" cellspacing="2">
+<tr>
+{% for t in tabs %}
+<td bgcolor="{{ '#ffffff' if t == tab else '#a0a0a0' }}"><a href="/policy/{{ policy.id }}?tab={{ t }}">{{ t|capitalize }}</a></td>
+{% endfor %}
+</tr>
+</table>
+<table border="1" cellpadding="8" cellspacing="0" width="640" bgcolor="#ffffff">
+<tr><td>
+{% if tab == "summary" %}
+<table border="1" cellpadding="3" cellspacing="0">
+<tr><td><b>Insured</b></td><td>{{ policy.insured_name }}</td></tr>
+<tr><td><b>Email</b></td><td>{{ policy.insured_email }}</td></tr>
+<tr><td><b>Garaging Address</b></td><td>{{ policy.garaging_street }}<br>{{ policy.garaging_city }}, {{ policy.garaging_state }} {{ policy.garaging_zip }}</td></tr>
+<tr><td><b>Term Effective</b></td><td>{{ policy.effective_date }}</td></tr>
+<tr><td><b>Premium (6 mo)</b></td><td>{{ policy.premium_cents|money }}</td></tr>
+</table>
+{% elif tab == "address" %}
+<b>Current Garaging Address</b><br>
+{{ policy.garaging_street }}<br>
+{{ policy.garaging_city }}, {{ policy.garaging_state }} {{ policy.garaging_zip }}
+<form method="post" action="/policy/{{ policy.id }}/address/start">
+<br><input type="submit" value="Start Endorsement">
+</form>
+{% else %}
+<i>{{ tab|capitalize }} not available in this release.</i>
+{% endif %}
+</td></tr>
+</table>
+{% endblock %}

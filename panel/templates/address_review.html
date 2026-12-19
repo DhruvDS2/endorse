@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Review Endorsement &mdash; Address Change &mdash; {{ policy.id }}</h3>
+<table border="1" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<tr bgcolor="#cccccc"><th>Field</th><th>Current</th><th>New</th></tr>
+<tr><td>Street</td><td>{{ policy.garaging_street }}</td><td>{{ draft.street }}</td></tr>
+<tr><td>City</td><td>{{ policy.garaging_city }}</td><td>{{ draft.city }}</td></tr>
+<tr><td>State</td><td>{{ policy.garaging_state }}</td><td>{{ draft.state }}</td></tr>
+<tr><td>ZIP</td><td>{{ policy.garaging_zip }}</td><td>{{ draft.zip }}</td></tr>
+<tr><td>Effective Date</td><td>&nbsp;</td><td>{{ draft.effective_date }}</td></tr>
+<tr><td>Premium (6 mo)</td><td>{{ policy.premium_cents|money }}</td><td>{{ policy.premium_cents|money }}</td></tr>
+</table>
+<form method="post" action="/policy/{{ policy.id }}/address/save">
+<input type="hidden" name="ga_s1" value="{{ draft.street }}">
+<input type="hidden" name="ga_c2" value="{{ draft.city }}">
+<input type="hidden" name="ga_st3" value="{{ draft.state }}">
+<input type="hidden" name="ga_z4" value="{{ draft.zip }}">
+<input type="hidden" name="end_eff_dt" value="{{ draft.effective_date }}">
+<br>
+<input type="submit" value="Save">
+<a href="/policy/{{ policy.id }}?tab=address">Cancel</a>
+</form>
+{% endblock %}

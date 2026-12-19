@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Endorsement Saved</h3>
+<p>Endorsement <b>{{ endorsement.id }}</b> saved for policy <a href="/policy/{{ policy.id }}">{{ policy.id }}</a>.</p>
+<p>Effective {{ endorsement.effective_date }}. Premium {{ endorsement.premium_after|money }} (was {{ endorsement.premium_before|money }}).</p>
+{% endblock %}
