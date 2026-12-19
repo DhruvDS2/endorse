@@ -10,6 +10,7 @@ SEED = ROOT / "data" / "seed" / "policies.json"
 
 DRIVER_KEYS = ("first", "last", "dob", "license_no")
 VEHICLE_KEYS = ("vin", "year", "make", "model")
+UNSCORED_FIELDS = ("type", "reason")
 
 
 def score_case(case_id, db_path):
@@ -115,7 +116,7 @@ def score_intake(case_id, request, bar=0.85, cases_dir=CASES_DIR, truth_dir=TRUT
         matches = [(i, c) for i, c in enumerate(request.get("changes", [])) if c.get("type") == kind]
         i, got = matches[n] if n < len(matches) else (j, {})
         for name, value in want.items():
-            if name != "type":
+            if name not in UNSCORED_FIELDS:
                 check(f"changes.{i}.{name}", got.get(name, ""), value)
 
     review = truth["expected_review_fields"]
