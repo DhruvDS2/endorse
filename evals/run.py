@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 import secrets
 import socket
@@ -6,11 +7,12 @@ import subprocess
 import sys
 import time
 import urllib.request
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
 from evals import score, scripted_agent
-from panel import db
+from panel import db, faults
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES_DIR = ROOT / "data" / "cases"
@@ -65,6 +67,8 @@ def run_cases(case_ids):
         wait_for_panel(base_url, proc)
         for case_id in case_ids:
             db.reset(db_path)
+            meta = json.loads((CASES_DIR / case_id / "meta.json").read_text())
+            faults.set_active(meta.get("faults", []), seed=zlib.crc32(case_id.encode()), db_path=db_path)
             error = ""
             request = scripted_agent.REQUESTS.get(case_id)
             if request is None:

@@ -83,3 +83,42 @@ def seed_endorsement_count(policy_id):
         if policy["id"] == policy_id:
             return len(policy.get("endorsements", []))
     return 0
+
+
+def score_intake(case_id, request, bar=0.85, cases_dir=CASES_DIR, truth_dir=TRUTH_DIR):
+    truth = json.loads((Path(truth_dir) / f"{case_id}.json").read_text())
+    meta = json.loads((Path(cases_dir) / case_id / "meta.json").read_text())
+    missing = set(request.get("missing", []))
+    confidence = request.get("confidence", {})
+
+    def flagged(path):
+        return path in missing or confidence.get(path, 0.0) < bar
+
+    result = {"case_id": case_id, "correct": 0, "flagged": 0, "confident_error": 0, "errors": []}
+
+    def check(path, got, want):
+        if got == want:
+            result["correct"] += 1
+        elif flagged(path):
+            result["flagged"] += 1
+        else:
+            result["confident_error"] += 1
+            result["errors"].append(f"{path}: got {got!r}, want {want!r}")
+
+    check("policy_id", request.get("policy_id", ""), meta["policy_id"])
+    check("effective_date", request.get("effective_date", ""), truth["expected_effective_date"])
+
+    seen = {}
+    for j, want in enumerate(truth["expected_changes"]):
+        kind = want["type"]
+        n = seen[kind] = seen.get(kind, -1) + 1
+        matches = [(i, c) for i, c in enumerate(request.get("changes", [])) if c.get("type") == kind]
+        i, got = matches[n] if n < len(matches) else (j, {})
+        for name, value in want.items():
+            if name != "type":
+                check(f"changes.{i}.{name}", got.get(name, ""), value)
+
+    review = truth["expected_review_fields"]
+    result["review_expected"] = len(review)
+    result["review_found"] = sum(flagged(path) for path in review)
+    return result
