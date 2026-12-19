@@ -1,0 +1,15 @@
+{
+  "case_id": "C-9001",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_effective_date": "2026-12-21",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Leo", "last": "Rivera", "dob": "2008-05-02", "license_no": "55210042", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_review_fields": ["changes.0.dob", "changes.0.license_no"],
+  "expected_policy": {},
+  "expected_drivers": [],
+  "expected_vehicles": [],
+  "expected_endorsement_count_delta": 2,
+  "other_policies_untouched": true
+}
