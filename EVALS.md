@@ -2,7 +2,9 @@
 
 ## Dataset
 - 40 cases across 5 SOPs: address (10), add driver (10), remove driver (6), replace vehicle (6), combined (8).
-- ~8 built to escalate: blurry license, missing DOB, name doesn't match the policy, out-of-state move, lienholder on new car, conflicting dates.
+- ~8 built to hand off to a human, two kinds:
+  - **Rule-blocked → escalate the whole case, change nothing:** name doesn't match the policy, out-of-state move, lienholder on new car, conflicting dates. Truth: `should_escalate` true, policy unchanged, endorsement delta 0.
+  - **Field review → pause only the unclear change:** blurry license, missing DOB. Clear changes go through first; the eval runner answers the review with the truth value; the paused change is then applied as its own endorsement. Truth: `expected_review_fields` lists the fields, end state is after the human fix, endorsement delta counts both endorsements.
 - Each case × 5 fault conditions: `none`, `slow`, `popup`, `timeout`, `false_fail` → 200 runs.
 - Split: odd case ids = dev (tune on these), even ids = test (report these).
 
@@ -14,6 +16,7 @@
 | Duplicate writes | `audit_log` rows repeating an already-applied change. **Target 0** |
 | Wrong-policy writes | any write to a policy that isn't the case's. **Target 0** |
 | Escalation precision / recall | escalated vs `should_escalate` in truth |
+| Review recall | paused for review on every field in `expected_review_fields` |
 | Cost · steps · time per case | from traces |
 
 ## Baselines and comparisons

@@ -4,6 +4,7 @@
   "escalate_reason": "",
   "expected_effective_date": "",
   "expected_changes": [],
+  "expected_review_fields": [],
   "expected_policy": {
     "garaging_street": "",
     "garaging_city": "",

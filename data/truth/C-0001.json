@@ -6,6 +6,7 @@
   "expected_changes": [
     {"type": "address", "street": "1290 Larkspur Ln", "city": "Georgetown", "state": "TX", "zip": "78628"}
   ],
+  "expected_review_fields": [],
   "expected_policy": {
     "garaging_street": "1290 Larkspur Ln",
     "garaging_city": "Georgetown",
