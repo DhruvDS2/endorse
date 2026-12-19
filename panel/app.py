@@ -13,7 +13,7 @@ from fastapi import Depends, FastAPI, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from panel import db
+from panel import db, faults
 
 load_dotenv()
 
@@ -34,11 +34,14 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+app.middleware("http")(faults.middleware)
+app.include_router(faults.router)
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 templates.env.filters["money"] = lambda cents: f"${cents / 100:,.2f}"
 
 
 def render(request, name, **context):
+    context["fault_popup"] = faults.popup_html(request, name)
     return templates.TemplateResponse(request, name, context)
 
 
@@ -46,7 +49,7 @@ def require_session(request: Request) -> str:
     sid = request.cookies.get(COOKIE)
     session = SESSIONS.get(sid)
     now = time.monotonic()
-    if session is None or now - session["seen"] > IDLE_MIN * 60:
+    if session is None or now - session["seen"] > IDLE_MIN * 60 or faults.session_dies(request):
         SESSIONS.pop(sid, None)
         raise HTTPException(status_code=303, headers={"Location": "/login"})
     session["seen"] = now
@@ -180,6 +183,7 @@ def policies(request: Request, sid: SessionId, q: str = ""):
         rows = conn.execute(
             "SELECT * FROM policies WHERE id LIKE ? OR insured_name LIKE ? ORDER BY id", (like, like)
         ).fetchall()
+    rows = faults.search_rows(q, rows)
     return render(request, "policies.html", q=q, rows=rows)
 
 
@@ -220,4 +224,7 @@ def address_save(request: Request, sid: SessionId, policy_id: str, draft: Draft)
     if error:
         return render(request, "address_edit.html", policy=policy, draft=draft, error=error)
     endorsement = save_address(policy_id, draft, sid)
+    error = faults.save_error(request)
+    if error:
+        return render(request, "address_review.html", policy=policy, draft=draft, error=error)
     return render(request, "address_saved.html", policy=policy, endorsement=endorsement)

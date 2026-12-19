@@ -2,6 +2,8 @@
   "case_id": "C-0000",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_effective_date": "",
+  "expected_changes": [],
   "expected_policy": {
     "garaging_street": "",
     "garaging_city": "",

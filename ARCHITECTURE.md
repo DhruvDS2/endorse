@@ -28,10 +28,10 @@ Lanes code against these. A change goes through the orchestrator, once, for ever
   - `/policy/{id}` with tabs Summary | Drivers | Vehicles | Address | History
   - Edits are multi-step: Start Endorsement → edit → Review → Save. Save re-rates and writes `audit_log`.
   - Element ids are ugly and unstable on purpose; visible labels are stable.
-- **C3 · Faults** — `slow` (2–8s), `popup` (modal over the form), `timeout` (session dies mid-form), `false_fail` (Save shows an error but the write committed), `stale` (search lags one load behind a write). Set per case in `meta.json` or from Fault lab.
+- **C3 · Faults** — `slow` (2–8s), `popup` (modal over the form), `timeout` (session dies mid-form), `false_fail` (Save shows an error but the write committed), `stale` (search lags one load behind a write). Set per case in `meta.json` or from Fault lab. Hook signatures are frozen in `panel/faults.py`; `panel/app.py` calls them.
 - **C4 · ChangeRequest** — `contracts/change_request.py` (pydantic).
 - **C5 · Trace event** — `contracts/trace.py`, JSONL, one line per event.
-- **C6 · Case folder** — `data/cases/{case_id}/email.txt`, `attachments/*`, `meta.json`. Truth lives in `data/truth/{case_id}.json` and is read **only** by `evals/score.py`.
+- **C6 · Case folder** — `data/cases/{case_id}/email.txt`, `attachments/*`, `meta.json`. Truth lives in `data/truth/{case_id}.json` (shape: `templates/case/truth.json`; `expected_changes` is a list of C4 `Change` objects) and is read **only** by `evals/score.py`.
 
 ## Data flow
 1. Intake → ChangeRequest. Any required field < 0.85 or in `missing` → review queue.

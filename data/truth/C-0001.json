@@ -2,6 +2,10 @@
   "case_id": "C-0001",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_effective_date": "2026-12-20",
+  "expected_changes": [
+    {"type": "address", "street": "1290 Larkspur Ln", "city": "Georgetown", "state": "TX", "zip": "78628"}
+  ],
   "expected_policy": {
     "garaging_street": "1290 Larkspur Ln",
     "garaging_city": "Georgetown",
