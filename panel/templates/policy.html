@@ -1,6 +1,14 @@
 {% extends "base.html" %}
+{% from "forms.html" import change_form %}
 {% block body %}
 <h3>Policy {{ policy.id }} &mdash; {{ policy.insured_name }} <font size="2">[{{ policy.status|upper }}]</font></h3>
+{% if draft %}
+<form method="post" action="/policy/{{ policy.id }}/cancel">
+<font color="#990000"><b>Endorsement in progress ({{ draft.changes|length }} change(s) staged).</b></font>
+<input type="submit" value="Cancel Endorsement">
+{% if draft.changes %}<a href="/policy/{{ policy.id }}/review">Review</a>{% endif %}
+</form>
+{% endif %}
 <table border="0" cellpadding="4" cellspacing="2">
 <tr>
 {% for t in tabs %}
@@ -18,15 +26,52 @@
 <tr><td><b>Term Effective</b></td><td>{{ policy.effective_date }}</td></tr>
 <tr><td><b>Premium (6 mo)</b></td><td>{{ policy.premium_cents|money }}</td></tr>
 </table>
-{% elif tab == "address" %}
+{% elif tab == "history" %}
+<table border="1" cellpadding="3" cellspacing="0">
+<tr bgcolor="#cccccc"><th>Endorsement</th><th>Type</th><th>Effective</th><th>Premium</th><th>Created</th></tr>
+{% for e in endorsements %}
+<tr><td>{{ e.id }}</td><td>{{ e.type }}</td><td>{{ e.effective_date }}</td><td>{{ e.premium_before|money }} &rarr; {{ e.premium_after|money }}</td><td>{{ e.created_at }}</td></tr>
+{% else %}
+<tr><td colspan="5">No endorsements on file.</td></tr>
+{% endfor %}
+</table>
+{% else %}
+{% if tab == "address" %}
 <b>Current Garaging Address</b><br>
 {{ policy.garaging_street }}<br>
 {{ policy.garaging_city }}, {{ policy.garaging_state }} {{ policy.garaging_zip }}
-<form method="post" action="/policy/{{ policy.id }}/address/start">
-<br><input type="submit" value="Start Endorsement">
-</form>
+{% elif tab == "drivers" %}
+<table border="1" cellpadding="3" cellspacing="0">
+<tr bgcolor="#cccccc"><th>Name</th><th>DOB</th><th>License</th><th>State</th><th>Relation</th>{% if draft %}<th>&nbsp;</th>{% endif %}</tr>
+{% for d in drivers %}
+<tr><td>{{ d.first }} {{ d.last }}</td><td>{{ d.dob }}</td><td>{{ d.license_no }}</td><td>{{ d.license_state }}</td><td>{{ d.relation }}</td>
+{% if draft %}<td><form method="post" action="/policy/{{ policy.id }}/driver/{{ d.id }}/remove"><input type="submit" value="Remove"></form></td>{% endif %}</tr>
 {% else %}
-<i>{{ tab|capitalize }} not available in this release.</i>
+<tr><td colspan="5">No drivers.</td></tr>
+{% endfor %}
+</table>
+{% else %}
+<table border="1" cellpadding="3" cellspacing="0">
+<tr bgcolor="#cccccc"><th>VIN</th><th>Year</th><th>Make</th><th>Model</th><th>Value</th>{% if draft %}<th>&nbsp;</th>{% endif %}</tr>
+{% for v in vehicles %}
+<tr><td>{{ v.vin }}</td><td>{{ v.year }}</td><td>{{ v.make }}</td><td>{{ v.model }}</td><td>{{ v.value_cents|money }}</td>
+{% if draft %}<td><form method="post" action="/policy/{{ policy.id }}/vehicle/{{ v.id }}/replace"><input type="submit" value="Replace"></form></td>{% endif %}</tr>
+{% else %}
+<tr><td colspan="5">No vehicles.</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+<br>
+{% if not draft %}
+<form method="post" action="/policy/{{ policy.id }}/start">
+<input type="hidden" name="tab" value="{{ tab }}">
+<input type="submit" value="Start Endorsement">
+</form>
+{% elif tab == "address" %}
+<br>{{ change_form(policy, "address", forms.address, address_values, "") }}
+{% elif tab == "drivers" %}
+<br><b>Add Driver</b>{{ change_form(policy, "add_driver", forms.add_driver, {}, "") }}
+{% endif %}
 {% endif %}
 </td></tr>
 </table>
