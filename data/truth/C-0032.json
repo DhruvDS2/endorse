@@ -1,0 +1,26 @@
+{
+  "case_id": "C-0032",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_effective_date": "2027-01-01",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Leticia", "last": "Cantu", "dob": "1982-12-02", "license_no": "L551390627", "license_state": "OK", "relation": "spouse"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "8412 Cimarron Blvd",
+    "garaging_city": "Oklahoma City",
+    "garaging_state": "OK",
+    "garaging_zip": "73120"
+  },
+  "expected_drivers": [
+    {"first": "Preston", "last": "Cantu", "dob": "1979-09-18", "license_no": "D580356014", "license_state": "OK", "relation": "self"},
+    {"first": "Vernon", "last": "Dowling", "dob": "1987-06-11", "license_no": "S529685442", "license_state": "OK", "relation": "other"},
+    {"first": "Leticia", "last": "Cantu", "dob": "1982-12-02", "license_no": "L551390627", "license_state": "OK", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5TDD26M71PR445352", "year": 2023, "make": "Toyota", "model": "Highlander"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

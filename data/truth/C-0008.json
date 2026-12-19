@@ -1,0 +1,28 @@
+{
+  "case_id": "C-0008",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_effective_date": "2026-12-09",
+  "expected_changes": [
+    {"type": "address", "street": "2215 S Juniper Ave", "city": "Broken Arrow", "state": "OK", "zip": "74012"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "2215 S Juniper Ave",
+    "garaging_city": "Broken Arrow",
+    "garaging_state": "OK",
+    "garaging_zip": "74012"
+  },
+  "expected_drivers": [
+    {"first": "Brooke", "last": "Ochoa", "dob": "1979-06-07", "license_no": "J228109630", "license_state": "OK", "relation": "self"},
+    {"first": "Cody", "last": "Ochoa", "dob": "1982-08-09", "license_no": "009810244", "license_state": "LA", "relation": "spouse"},
+    {"first": "Lacey", "last": "Ochoa", "dob": "2005-09-05", "license_no": "U500994585", "license_state": "OK", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1FAH2XRP5PH553198", "year": 2023, "make": "Ford", "model": "Mustang"},
+    {"vin": "4T18L0KX1MN558898", "year": 2021, "make": "Toyota", "model": "Camry"},
+    {"vin": "5XYT4FZX7MY593872", "year": 2021, "make": "Kia", "model": "Sorento"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

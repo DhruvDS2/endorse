@@ -1,0 +1,9 @@
+{
+  "case_id": "C-0002",
+  "sop": "add_driver",
+  "policy_id": "LSM-3778050",
+  "faults": [],
+  "attachments": [
+    "license_josie.png"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "case_id": "C-0039",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_effective_date": "2026-12-14",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "1HG7ZJFW39A683472", "new_vin": "1HGCV1F12LA128860", "year": 2020, "make": "Honda", "model": "Accord", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "178 Redbud St",
+    "garaging_city": "Oklahoma City",
+    "garaging_state": "OK",
+    "garaging_zip": "73120"
+  },
+  "expected_drivers": [
+    {"first": "Priscilla", "last": "Iverson", "dob": "1962-11-22", "license_no": "L713591391", "license_state": "OK", "relation": "self"},
+    {"first": "Rafael", "last": "Iverson", "dob": "1962-01-02", "license_no": "J958836104", "license_state": "OK", "relation": "spouse"},
+    {"first": "Denise", "last": "Iverson", "dob": "2002-09-05", "license_no": "P496960645", "license_state": "OK", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1G1W5S895EB964785", "year": 2014, "make": "Chevrolet", "model": "Malibu"},
+    {"vin": "1HGCV1F12LA128860", "year": 2020, "make": "Honda", "model": "Accord"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}
