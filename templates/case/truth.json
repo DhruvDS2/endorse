@@ -1,0 +1,15 @@
+{
+  "case_id": "C-0000",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_policy": {
+    "garaging_street": "",
+    "garaging_city": "",
+    "garaging_state": "",
+    "garaging_zip": ""
+  },
+  "expected_drivers": [],
+  "expected_vehicles": [],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

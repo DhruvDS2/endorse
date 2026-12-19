@@ -1,0 +1,6 @@
+#!/bin/sh
+# Rejects commits that carry any AI attribution.
+if grep -qiE 'co-authored-by|claude-session|generated with|noreply@anthropic\.com' "$1"; then
+  echo "commit rejected: remove AI attribution lines (Co-Authored-By / Claude-Session / Generated with)." >&2
+  exit 1
+fi

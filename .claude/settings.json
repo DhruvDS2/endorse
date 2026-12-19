@@ -1,0 +1,28 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "includeCoAuthoredBy": false,
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Bash(git commit --no-verify:*)",
+      "Bash(git push --force:*)",
+      "Edit(./agent/models.py)",
+      "Edit(./agent/planner.py)",
+      "Edit(./agent/loop.py)",
+      "Edit(./agent/verify.py)",
+      "Edit(./agent/recover.py)",
+      "Edit(./agent/baseline.py)",
+      "Write(./agent/models.py)",
+      "Write(./agent/planner.py)",
+      "Write(./agent/loop.py)",
+      "Write(./agent/verify.py)",
+      "Write(./agent/recover.py)",
+      "Write(./agent/baseline.py)"
+    ]
+  }
+}

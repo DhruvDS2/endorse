@@ -1,0 +1,7 @@
+From: <requester email>
+To: service@lonestarmutual.example
+Date: <YYYY-MM-DD HH:MM>
+Subject: <customer's own subject line>
+
+<Body written like a real customer: casual, typos allowed, details in odd order,
+sometimes missing a field. Mention attachments by name if any.>

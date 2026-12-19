@@ -1,0 +1,15 @@
+.env
+.env.local
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+node_modules/
+web/dist/
+data/*.db
+data/runs/
+results/
+traces/
+.claude/preship/screens/
+.claude/settings.local.json
+.DS_Store
