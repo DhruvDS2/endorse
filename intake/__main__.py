@@ -3,12 +3,15 @@ import os
 from datetime import datetime
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 from intake.extract import Spend, SpendCapExceeded, extract, needs_review
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def main():
+    load_dotenv()
     parser = argparse.ArgumentParser(prog="python -m intake")
     parser.add_argument("--cases", help="comma-separated case ids (default: all)")
     parser.add_argument("--out", help="output directory")
