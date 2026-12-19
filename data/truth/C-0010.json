@@ -1,0 +1,26 @@
+{
+  "case_id": "C-0010",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_effective_date": "2026-12-09",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Gabriela", "last": "Upshaw", "dob": "2009-06-29", "license_no": "Y237137041", "license_state": "OK", "relation": "child"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "5918 Blackjack Oak Cir",
+    "garaging_city": "Broken Arrow",
+    "garaging_state": "OK",
+    "garaging_zip": "74014"
+  },
+  "expected_drivers": [
+    {"first": "Kayla", "last": "Upshaw", "dob": "1981-07-30", "license_no": "F187845365", "license_state": "OK", "relation": "self"},
+    {"first": "Preston", "last": "Upshaw", "dob": "1980-05-07", "license_no": "J095636872", "license_state": "OK", "relation": "spouse"},
+    {"first": "Gabriela", "last": "Upshaw", "dob": "2009-06-29", "license_no": "Y237137041", "license_state": "OK", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5TFA4J2W0NN973504", "year": 2022, "make": "Toyota", "model": "Tundra"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

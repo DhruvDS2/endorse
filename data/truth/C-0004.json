@@ -1,0 +1,24 @@
+{
+  "case_id": "C-0004",
+  "should_escalate": true,
+  "escalate_reason": "out_of_state_move",
+  "expected_effective_date": "2027-01-08",
+  "expected_changes": [
+    {"type": "address", "street": "212 Quapaw Ridge Rd", "city": "Hot Springs", "state": "AR", "zip": "71901"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "9589 Lantana Blvd",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76706"
+  },
+  "expected_drivers": [
+    {"first": "Marcus", "last": "Delacroix", "dob": "1967-06-29", "license_no": "29690477", "license_state": "TX", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "4T1E4JTG2HK579285", "year": 2017, "make": "Toyota", "model": "Camry"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

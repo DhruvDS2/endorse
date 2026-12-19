@@ -1,0 +1,25 @@
+{
+  "case_id": "C-0030",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_effective_date": "2026-12-14",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Ivan", "last": "Corrigan", "reason": "moved out, has his own policy"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "5977 Chinquapin Ln",
+    "garaging_city": "Springdale",
+    "garaging_state": "AR",
+    "garaging_zip": "72764"
+  },
+  "expected_drivers": [
+    {"first": "Brianna", "last": "Zelinski", "dob": "1985-03-25", "license_no": "946468885", "license_state": "AR", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "3KP1J8M18NM307617", "year": 2022, "make": "Kia", "model": "Forte"},
+    {"vin": "JN8UBFD0XKA063293", "year": 2019, "make": "Nissan", "model": "Rogue"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

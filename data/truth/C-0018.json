@@ -1,0 +1,25 @@
+{
+  "case_id": "C-0018",
+  "should_escalate": true,
+  "escalate_reason": "vin_check_digit_fails",
+  "expected_effective_date": "2026-12-14",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "5NPVNY5A5CT078141", "new_vin": "5YFEPMAE3MP216370", "year": 2021, "make": "Toyota", "model": "Corolla", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1128 Ridgecrest Pl",
+    "garaging_city": "Rogers",
+    "garaging_state": "AR",
+    "garaging_zip": "72756"
+  },
+  "expected_drivers": [
+    {"first": "Brianna", "last": "Stroud", "dob": "1962-12-01", "license_no": "985166180", "license_state": "AR", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1C470NYSXNV943363", "year": 2022, "make": "Jeep", "model": "Grand Cherokee"},
+    {"vin": "5NPVNY5A5CT078141", "year": 2012, "make": "Hyundai", "model": "Elantra"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

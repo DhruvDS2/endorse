@@ -1,0 +1,25 @@
+{
+  "case_id": "C-0024",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_effective_date": "2026-12-19",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Wendy", "last": "Haskins", "dob": "1972-01-26", "license_no": "935118204", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_review_fields": ["changes.0.dob"],
+  "expected_policy": {
+    "garaging_street": "8882 Buffalo Gap Cir",
+    "garaging_city": "Springdale",
+    "garaging_state": "AR",
+    "garaging_zip": "72762"
+  },
+  "expected_drivers": [
+    {"first": "Landon", "last": "Renfro", "dob": "1969-04-16", "license_no": "931191358", "license_state": "AR", "relation": "self"},
+    {"first": "Wendy", "last": "Haskins", "dob": "1972-01-26", "license_no": "935118204", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1C4PP9966EK156836", "year": 2014, "make": "Jeep", "model": "Grand Cherokee"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

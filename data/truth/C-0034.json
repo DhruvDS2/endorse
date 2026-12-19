@@ -1,0 +1,29 @@
+{
+  "case_id": "C-0034",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_effective_date": "2027-01-04",
+  "expected_changes": [
+    {"type": "address", "street": "3012 Brushy Bend Dr", "city": "Round Rock", "state": "TX", "zip": "78681"},
+    {"type": "remove_driver", "first": "Dante", "last": "Varner", "reason": "moved out, has his own policy"},
+    {"type": "replace_vehicle", "old_vin": "1G1PGKBMXHY066308", "new_vin": "JM3KFBCM7S1402183", "year": 2025, "make": "Mazda", "model": "CX-5", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "3012 Brushy Bend Dr",
+    "garaging_city": "Round Rock",
+    "garaging_state": "TX",
+    "garaging_zip": "78681"
+  },
+  "expected_drivers": [
+    {"first": "Georgia", "last": "Varner", "dob": "1962-04-11", "license_no": "23839336", "license_state": "TX", "relation": "self"},
+    {"first": "Preston", "last": "Varner", "dob": "1960-10-29", "license_no": "K187373915", "license_state": "OK", "relation": "spouse"},
+    {"first": "Brooke", "last": "Varner", "dob": "2002-01-08", "license_no": "24393110", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JM3KFBCM7S1402183", "year": 2025, "make": "Mazda", "model": "CX-5"},
+    {"vin": "1G1PL8TZ0RV609600", "year": 2024, "make": "Chevrolet", "model": "Malibu"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

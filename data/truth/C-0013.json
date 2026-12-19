@@ -1,0 +1,26 @@
+{
+  "case_id": "C-0013",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_effective_date": "2026-12-16",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Rochelle", "last": "Dyer", "dob": "1969-10-30", "license_no": "942615708", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "3488 Dogwood Blvd",
+    "garaging_city": "Springdale",
+    "garaging_state": "AR",
+    "garaging_zip": "72764"
+  },
+  "expected_drivers": [
+    {"first": "Lowell", "last": "Vance", "dob": "1966-03-04", "license_no": "922953281", "license_state": "AR", "relation": "self"},
+    {"first": "Rochelle", "last": "Dyer", "dob": "1969-10-30", "license_no": "942615708", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5XY876MX2SY039883", "year": 2025, "make": "Kia", "model": "Sorento"},
+    {"vin": "5NPHEJSF0FH424804", "year": 2015, "make": "Hyundai", "model": "Elantra"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}
