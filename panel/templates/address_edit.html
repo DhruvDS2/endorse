@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Endorsement &mdash; Address Change &mdash; {{ policy.id }}</h3>
+{% if error %}<p><font color="red"><b>{{ error }}</b></font></p>{% endif %}
+<form method="post" action="/policy/{{ policy.id }}/address/review">
+<table border="1" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<tr><td><label for="fx_201">Street</label></td><td><input type="text" id="fx_201" name="ga_s1" value="{{ draft.street }}" size="40"></td></tr>
+<tr><td><label for="fx_202">City</label></td><td><input type="text" id="fx_202" name="ga_c2" value="{{ draft.city }}" size="25"></td></tr>
+<tr><td><label for="fx_203">State</label></td><td><input type="text" id="fx_203" name="ga_st3" value="{{ draft.state }}" size="2" maxlength="2"></td></tr>
+<tr><td><label for="fx_204">ZIP</label></td><td><input type="text" id="fx_204" name="ga_z4" value="{{ draft.zip }}" size="10" maxlength="10"></td></tr>
+<tr><td><label for="fx_205">Effective Date</label></td><td><input type="text" id="fx_205" name="end_eff_dt" value="{{ draft.effective_date }}" size="10"> <font size="1">YYYY-MM-DD</font></td></tr>
+</table>
+<br>
+<input type="submit" value="Review">
+<a href="/policy/{{ policy.id }}?tab=address">Cancel</a>
+</form>
+{% endblock %}

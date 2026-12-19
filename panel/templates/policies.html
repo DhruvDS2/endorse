@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Policy Search</h3>
+<form method="get" action="/policies">
+<label for="q_99a">Search</label>
+<input type="text" id="q_99a" name="q" value="{{ q }}" size="30">
+<input type="submit" value="Search">
+<font size="1">(policy # or insured name)</font>
+</form>
+<br>
+<table border="1" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<tr bgcolor="#cccccc"><th>Policy #</th><th>Insured</th><th>City</th><th>State</th><th>Status</th></tr>
+{% for p in rows %}
+<tr><td><a href="/policy/{{ p.id }}">{{ p.id }}</a></td><td>{{ p.insured_name }}</td><td>{{ p.garaging_city }}</td><td>{{ p.garaging_state }}</td><td>{{ p.status|upper }}</td></tr>
+{% else %}
+<tr><td colspan="5">No records found.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

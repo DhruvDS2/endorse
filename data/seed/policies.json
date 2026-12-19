@@ -1,0 +1,41 @@
+[
+  {
+    "id": "LSM-2048813",
+    "insured_name": "Dana R. Whitcombe",
+    "insured_email": "dana.whitcombe@mailbox.example",
+    "garaging_street": "4417 Pecan Hollow Dr",
+    "garaging_city": "Round Rock",
+    "garaging_state": "TX",
+    "garaging_zip": "78664",
+    "effective_date": "2026-09-01",
+    "premium_cents": 74350,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Dana",
+        "last": "Whitcombe",
+        "dob": "1984-03-12",
+        "license_no": "31847726",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Elliot",
+        "last": "Whitcombe",
+        "dob": "1982-11-05",
+        "license_no": "27610493",
+        "license_state": "TX",
+        "relation": "spouse"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "4T1B11HK5KU7F0042",
+        "year": 2019,
+        "make": "Toyota",
+        "model": "Camry",
+        "value_cents": 1850000
+      }
+    ]
+  }
+]
