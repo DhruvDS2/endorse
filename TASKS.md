@@ -18,7 +18,7 @@ Done when: `make eval CASES=C-0001` prints accuracy 1/1, duplicates 0.
 |---|---|---|---|
 | **L1** PolicyDesk full | Sonnet | `panel/` (not `faults.py`) | all tabs per C2; add/remove driver, replace vehicle; rating table in `panel/rating.py` (base × territory by zip × youngest driver × vehicle value); every Save re-rates + audit row |
 | **L2** Fault lab | Opus | `panel/faults.py` | each C3 fault triggers on demand; `false_fail` really commits; toggle per case + from UI |
-| **L3** Data + cases | Sonnet | `data/` | 60 seed policies (5 states), 40 cases per EVALS.md from `templates/case/`, messy realistic emails, rendered license PNGs (some blurred), truth files validate against C1 |
+| **L3** Data + cases | Opus | `data/` | 60 seed policies (5 states), 40 cases per EVALS.md from `templates/case/`, messy realistic emails, rendered license PNGs (some blurred), truth files validate against C1 |
 | **L4** Intake | Sonnet | `intake/` | all 40 cases → valid C4 JSON with per-field confidence; accuracy reported, never tuned on test ids |
 
 ## Wave 2
