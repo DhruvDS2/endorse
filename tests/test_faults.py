@@ -13,7 +13,7 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeout
 from playwright.sync_api import sync_playwright
 from starlette.requests import Request
 
-from evals import run
+from evals import run, scripted_agent
 from panel import app as panel_app
 from panel import db, faults
 
@@ -72,6 +72,8 @@ def fires(fault, sleeps):
         return any(faults.session_dies(make_request("POST", "/policy/X/save")) for _ in range(3))
     if fault == "false_fail":
         return bool(faults.save_error(make_request("POST", "/policy/X/save")))
+    if fault == "false_success":
+        return faults.bind_is_fake(make_request("POST", "/policy/X/bind"))
     rows = [("A", "Austin")]
     faults.search_rows("A", rows)
     return faults.search_rows("A", [("A", "Dallas")]) == rows
@@ -188,6 +190,14 @@ def test_new_activation_resets_counters(db_path):
         assert [faults.session_dies(request) for _ in range(3)] == [False, True, False]
         assert faults.search_rows("q", ["fresh"]) == ["fresh"]
         assert faults.search_rows("q", ["newer"]) == ["fresh"]
+
+
+def test_false_success_is_once_per_activation(db_path):
+    request = make_request("POST", "/policy/X/bind")
+    assert not faults.bind_is_fake(request)
+    for _ in range(2):
+        faults.set_active(["false_success"], seed=2, db_path=db_path)
+        assert [faults.bind_is_fake(request) for _ in range(3)] == [True, False, False]
 
 
 def test_fault_lab_round_trip(db_path):
@@ -347,3 +357,14 @@ def test_popup_blocks_the_form_until_ok(panel, page):
     saved(page)
     assert popups >= 1
     assert written(panel.db_path) == (1, 1, "78628")
+
+
+def test_false_success_shows_bound_but_writes_nothing(panel, tmp_path):
+    db.reset(panel.db_path)
+    faults.set_active(["false_success"], seed=6, db_path=panel.db_path)
+    request = scripted_agent.REQUESTS["C-0001"]
+    endorsement_id = scripted_agent.run(request, panel.url, USER, PASSWORD, tmp_path / "trace.jsonl")
+    assert endorsement_id  # the agent trusted the banner
+    assert written(panel.db_path)[:2] == (0, 0) and written(panel.db_path)[2] != "78628"
+    with closing(sqlite3.connect(panel.db_path)) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM audit_log").fetchone()[0] == 0
