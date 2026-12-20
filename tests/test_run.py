@@ -23,6 +23,7 @@ def out(tmp_path, monkeypatch):
 def fake(monkeypatch, mode, *argv):
     """One run per case x fault unless the test passes --k."""
     monkeypatch.setenv("FAKE_AGENT", mode)
+    monkeypatch.setenv("WORKER_MODEL", "")  # load_dotenv won't override it, so a local .env can't leak in
     argv = list(argv) if "--k" in argv else ["--k", "1", *argv]
     return run.main(argv, agent_module="tests.fake_agent")
 
