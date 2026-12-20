@@ -4,6 +4,7 @@ import { CaseDetail, Change, ChangeRequest, LedgerRow, PANEL_URL, Snapshot, post
 import { useShell } from "../shell";
 import { useGrow } from "../grow";
 import { Pill, ResultPill } from "../components/bits";
+import Tabs from "../components/Tabs";
 import Timeline from "../components/Timeline";
 
 const CHANGE_NAME: Record<string, string> = {
@@ -341,66 +342,92 @@ export default function CaseView() {
         )}
       </div>
 
-      <div className="two">
-        <Card title="Customer email">
-          <div className="muted lines">
-            From {d.email.from}<br />To {d.email.to}<br />Subject <span className="strong">{d.email.subject}</span>
-          </div>
-          <p className="body">{d.email.body}</p>
-          {d.attachments.length === 0 ? <p className="muted">No attachments.</p> : d.attachments.map((a) => <Attachment key={a.name} id={d.case_id} a={a} />)}
-        </Card>
-        <Card title="Extracted request">
-          {!request ? (
-            <p className="state">Intake hasn't produced a request for this case yet. Run `python -m intake`.</p>
-          ) : (
-            <form onSubmit={onApprove} className="stack">
-              <TopBlock request={request} detail={d} fixes={fixes} setFix={setFix} />
-              {request.changes.map((c, i) => (
-                <ChangeBlock key={i} index={i} change={c} detail={d} result={resultFor(i)} fixes={fixes} setFix={setFix} />
-              ))}
-              {request.notes && <p className="muted">{request.notes}</p>}
-            </form>
-          )}
-        </Card>
-      </div>
-
-      <Card title="Policy before → after" aside={d.policy_after && <span className="muted small-text">Read back in a fresh session</span>}>
-        {!d.run ? (
-          <p className="state">No agent run yet.</p>
-        ) : d.policy_before && d.policy_after ? (
-          <PolicyTable before={d.policy_before} after={d.policy_after} />
-        ) : (
-          <p className="state">This run has no read-back.</p>
-        )}
-      </Card>
-
-      <Card
-        title="Agent run · verification ledger"
-        aside={<button className="btn dark" disabled={d.timeline.length === 0} onClick={() => setTimeline(true)}>View step-by-step timeline</button>}
-      >
-        {rows.length === 0 ? (
-          <p className="state">{d.run ? "The agent made no writes in this run." : "No agent run yet. The agent picks this case up once it's connected."}</p>
-        ) : (
-          <div className="table-wrap">
-            <table className="t">
-              <thead>
-                <tr><th scope="col">Change</th><th scope="col">Pre-check</th><th scope="col">Action</th><th scope="col">Read-back</th><th scope="col">Result</th></tr>
-              </thead>
-              <tbody>
-                {rows.map((r) => (
-                  <tr key={r.step}>
-                    <th scope="row">{r.change}</th>
-                    <td><Cell c={r.pre_check} /></td>
-                    <td className={r.result === "Needs review" ? "muted" : ""}>{r.action}</td>
-                    <td><Cell c={r.read_back} /></td>
-                    <td><ResultPill result={r.result} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Card>
+      <Tabs
+        name="case"
+        label="Case sections"
+        tabs={[
+          {
+            id: "email",
+            label: "Email",
+            panel: (
+              <Card title="Customer email">
+                <div className="muted lines">
+                  From {d.email.from}<br />To {d.email.to}<br />Subject <span className="strong">{d.email.subject}</span>
+                </div>
+                <p className="body">{d.email.body}</p>
+                {d.attachments.length === 0 ? <p className="muted">No attachments.</p> : d.attachments.map((a) => <Attachment key={a.name} id={d.case_id} a={a} />)}
+              </Card>
+            ),
+          },
+          {
+            id: "request",
+            label: "Request",
+            panel: (
+              <Card title="Extracted request">
+                {!request ? (
+                  <p className="state">Intake hasn't produced a request for this case yet. Run `python -m intake`.</p>
+                ) : (
+                  <form onSubmit={onApprove} className="stack">
+                    <TopBlock request={request} detail={d} fixes={fixes} setFix={setFix} />
+                    {request.changes.map((c, i) => (
+                      <ChangeBlock key={i} index={i} change={c} detail={d} result={resultFor(i)} fixes={fixes} setFix={setFix} />
+                    ))}
+                    {request.notes && <p className="muted">{request.notes}</p>}
+                  </form>
+                )}
+              </Card>
+            ),
+          },
+          {
+            id: "run",
+            label: "Agent run",
+            panel: (
+              <Card
+                title="Agent run · verification ledger"
+                aside={<button className="btn dark" disabled={d.timeline.length === 0} onClick={() => setTimeline(true)}>View step-by-step timeline</button>}
+              >
+                {rows.length === 0 ? (
+                  <p className="state">{d.run ? "The agent made no writes in this run." : "No agent run yet. The agent picks this case up once it's connected."}</p>
+                ) : (
+                  <div className="table-wrap">
+                    <table className="t ledger">
+                      <thead>
+                        <tr><th scope="col">Change</th><th scope="col">Pre-check</th><th scope="col">Action</th><th scope="col">Read-back</th><th scope="col">Result</th></tr>
+                      </thead>
+                      <tbody>
+                        {rows.map((r, i) => (
+                          <tr key={r.step} style={{ animationDelay: `${Math.min(i, 6) * 40}ms` }}>
+                            <th scope="row">{r.change}</th>
+                            <td><Cell c={r.pre_check} /></td>
+                            <td className={r.result === "Needs review" ? "muted" : ""}>{r.action}</td>
+                            <td><Cell c={r.read_back} /></td>
+                            <td><ResultPill result={r.result} /></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </Card>
+            ),
+          },
+          {
+            id: "policy",
+            label: "Policy",
+            panel: (
+              <Card title="Policy before → after" aside={d.policy_after && <span className="muted small-text">Read back in a fresh session</span>}>
+                {!d.run ? (
+                  <p className="state">No agent run yet.</p>
+                ) : d.policy_before && d.policy_after ? (
+                  <PolicyTable before={d.policy_before} after={d.policy_after} />
+                ) : (
+                  <p className="state">This run has no read-back.</p>
+                )}
+              </Card>
+            ),
+          },
+        ]}
+      />
       {timeline && <Timeline caseId={d.case_id} entries={d.timeline} hasRun={d.run !== null} onClose={() => setTimeline(false)} />}
     </>,
   );
