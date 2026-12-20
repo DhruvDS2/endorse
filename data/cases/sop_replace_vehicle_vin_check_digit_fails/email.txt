@@ -1,0 +1,14 @@
+From: wade.fuqua@postbox.example
+To: service@lonestarmutual.example
+Date: 2026-12-09 08:34
+Subject: Replacing my car
+
+Hi,
+
+I traded in my 2018 Kia Sorento for a 2025 Hyundai Tucson. The new VIN is 5NMJF3DE0SC117313. I paid cash, so there's no loan on it. The bill of sale is attached (bill_of_sale.txt).
+
+Please make this effective December 20.
+
+Thanks,
+Wade M. Fuqua
+Policy LSM-3290035

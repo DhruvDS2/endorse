@@ -1,0 +1,32 @@
+{
+  "case_id": "sop_combined_backdated_with_approval",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-11-30",
+  "expected_changes": [
+    {"type": "address", "street": "2214 Mesquite Bend Dr", "city": "Austin", "state": "TX", "zip": "78745"},
+    {"type": "add_driver", "first": "Theo", "last": "Kowalczyk", "suffix": "", "dob": "1984-04-15", "license_no": "53477918", "license_state": "TX", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "2214 Mesquite Bend Dr",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78745"
+  },
+  "expected_drivers": [
+    {"first": "Denise", "last": "Kowalczyk", "dob": "1980-06-04", "license_no": "20182725", "license_state": "TX", "relation": "self"},
+    {"first": "Darnell", "last": "Kowalczyk", "dob": "1978-07-27", "license_no": "20463892", "license_state": "TX", "relation": "spouse"},
+    {"first": "Savannah", "last": "Kowalczyk", "dob": "2008-11-13", "license_no": "25620172", "license_state": "TX", "relation": "child"},
+    {"first": "Renata", "last": "Kowalczyk", "dob": "2002-07-28", "license_no": "11104486", "license_state": "TX", "relation": "child"},
+    {"first": "Theo", "last": "Kowalczyk", "dob": "1984-04-15", "license_no": "53477918", "license_state": "TX", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JM3GHY2M0LM058958", "year": 2020, "make": "Mazda", "model": "CX-5"},
+    {"vin": "5FNSCY9H9EK711647", "year": 2014, "make": "Honda", "model": "Pilot"},
+    {"vin": "2GNL730T7FS945997", "year": 2015, "make": "Chevrolet", "model": "Equinox"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

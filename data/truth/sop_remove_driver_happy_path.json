@@ -1,0 +1,28 @@
+{
+  "case_id": "sop_remove_driver_happy_path",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-12-17",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Emilio", "last": "Romero", "reason": "moved out"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "277 Levee St",
+    "garaging_city": "Lafayette",
+    "garaging_state": "LA",
+    "garaging_zip": "70506"
+  },
+  "expected_drivers": [
+    {"first": "Rosalind", "last": "Romero", "dob": "1959-04-20", "license_no": "003228374", "license_state": "LA", "relation": "self"},
+    {"first": "Owen", "last": "Romero", "dob": "1959-02-08", "license_no": "005388492", "license_state": "LA", "relation": "spouse"},
+    {"first": "Alonzo", "last": "Romero", "dob": "2007-08-31", "license_no": "002237644", "license_state": "LA", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "2HG45PNJ4ET756350", "year": 2014, "make": "Honda", "model": "Civic"},
+    {"vin": "1C4VTYAZ9FJ744417", "year": 2015, "make": "Jeep", "model": "Grand Cherokee"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

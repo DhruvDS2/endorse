@@ -1,0 +1,28 @@
+{
+  "case_id": "sop_combined_conflicting_effective_dates",
+  "should_escalate": true,
+  "escalate_reason": "conflicting_effective_dates",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-16",
+  "expected_changes": [
+    {"type": "address", "street": "415 Dogwood Ln", "city": "Fayetteville", "state": "AR", "zip": "72701"},
+    {"type": "add_driver", "first": "Elias", "last": "Villarreal", "suffix": "", "dob": "1979-09-28", "license_no": "999960204", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "9806 Ozark View Blvd",
+    "garaging_city": "Springdale",
+    "garaging_state": "AR",
+    "garaging_zip": "72764"
+  },
+  "expected_drivers": [
+    {"first": "Rafael", "last": "Villarreal", "dob": "1954-01-19", "license_no": "930656236", "license_state": "AR", "relation": "self"},
+    {"first": "Darlene", "last": "Villarreal", "dob": "1951-12-31", "license_no": "996270421", "license_state": "AR", "relation": "spouse"},
+    {"first": "Carmen", "last": "Villarreal", "dob": "2007-11-28", "license_no": "929568459", "license_state": "AR", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5XY80MJ31KY831260", "year": 2019, "make": "Kia", "model": "Sorento"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

@@ -1,0 +1,14 @@
+From: arceneaux.c@homemail.example
+To: service@lonestarmutual.example
+Date: 2026-12-10 15:27
+Subject: Replacing my car
+
+Hi,
+
+I traded in my 2024 Kia Forte for a 2024 Subaru Forester. The new VIN is JF2SKAGC7RW353646. I paid cash, so there's no loan on it. The bill of sale is attached (bill_of_sale.txt).
+
+Please make this effective December 20.
+
+Thanks,
+Celeste Arceneaux
+Policy LSM-7293121

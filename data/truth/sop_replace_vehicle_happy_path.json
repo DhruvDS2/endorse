@@ -1,0 +1,25 @@
+{
+  "case_id": "sop_replace_vehicle_happy_path",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-12-20",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2024, "old_make": "Kia", "old_model": "Forte", "new_vin": "JF2SKAGC7RW353646", "year": 2024, "make": "Subaru", "model": "Forester", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "7716 Brazos Bend Cir",
+    "garaging_city": "Fort Worth",
+    "garaging_state": "TX",
+    "garaging_zip": "76116"
+  },
+  "expected_drivers": [
+    {"first": "Celeste", "last": "Arceneaux", "dob": "1983-09-14", "license_no": "43652805", "license_state": "TX", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JF2SKAGC7RW353646", "year": 2024, "make": "Subaru", "model": "Forester"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

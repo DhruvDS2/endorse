@@ -1,0 +1,27 @@
+{
+  "case_id": "sop_address_change_no_effective_date",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-12-10",
+  "expected_changes": [
+    {"type": "address", "street": "6407 Bluestem Trl", "city": "Fort Worth", "state": "TX", "zip": "76132"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "6407 Bluestem Trl",
+    "garaging_city": "Fort Worth",
+    "garaging_state": "TX",
+    "garaging_zip": "76132"
+  },
+  "expected_drivers": [
+    {"first": "Garrett", "last": "Vance", "dob": "1991-03-29", "license_no": "46917554", "license_state": "TX", "relation": "self"},
+    {"first": "Leticia", "last": "Vance", "dob": "1985-04-15", "license_no": "47800478", "license_state": "TX", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "3KPHCW651RD235680", "year": 2024, "make": "Kia", "model": "Forte"},
+    {"vin": "5NPFE2Y51CP774357", "year": 2012, "make": "Hyundai", "model": "Elantra"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

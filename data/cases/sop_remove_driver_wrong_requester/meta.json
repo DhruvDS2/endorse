@@ -1,0 +1,7 @@
+{
+  "case_id": "sop_remove_driver_wrong_requester",
+  "sop": "remove_driver",
+  "policy_id": "LSM-3206508",
+  "faults": [],
+  "attachments": []
+}

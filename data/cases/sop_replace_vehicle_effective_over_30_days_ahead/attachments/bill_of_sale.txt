@@ -1,0 +1,10 @@
+BILL OF SALE
+
+Date of sale: 2026-12-01
+Seller: Lakeside Auto Sales, Austin, TX
+Buyer: Imani L. Fuqua
+
+Vehicle: 2025 Mazda CX-5
+VIN: JM3KFBCM7SE671292
+Sale price: $31,450.00
+Payment: paid in full, no lien

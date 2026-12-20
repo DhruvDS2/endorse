@@ -1,0 +1,25 @@
+{
+  "case_id": "sop_replace_vehicle_lienholder_on_new_vehicle",
+  "should_escalate": true,
+  "escalate_reason": "lienholder_on_new_vehicle",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2019, "old_make": "Nissan", "old_model": "Frontier", "new_vin": "7FARS6H80SL033910", "year": 2025, "make": "Honda", "model": "CR-V", "has_lienholder": true}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "861 Levee Ave",
+    "garaging_city": "New Orleans",
+    "garaging_state": "LA",
+    "garaging_zip": "70119"
+  },
+  "expected_drivers": [
+    {"first": "Brianna", "last": "Quintero", "dob": "1984-07-09", "license_no": "006896512", "license_state": "LA", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1N6WFVR46KJ398868", "year": 2019, "make": "Nissan", "model": "Frontier"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

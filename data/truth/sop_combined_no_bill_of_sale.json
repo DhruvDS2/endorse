@@ -1,0 +1,28 @@
+{
+  "case_id": "sop_combined_no_bill_of_sale",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "review_field",
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "address", "street": "415 Dogwood Ln", "city": "Fayetteville", "state": "AR", "zip": "72701"},
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2012, "old_make": "Subaru", "old_model": "Outback", "new_vin": "JM3KFBCM7SV087572", "year": 2025, "make": "Mazda", "model": "CX-5", "has_lienholder": false}
+  ],
+  "expected_review_fields": ["documents.bill_of_sale"],
+  "expected_policy": {
+    "garaging_street": "415 Dogwood Ln",
+    "garaging_city": "Fayetteville",
+    "garaging_state": "AR",
+    "garaging_zip": "72701"
+  },
+  "expected_drivers": [
+    {"first": "Aaron", "last": "Underhill", "dob": "1968-02-11", "license_no": "910022225", "license_state": "AR", "relation": "self"},
+    {"first": "Carmen", "last": "Underhill", "dob": "1964-12-27", "license_no": "907250092", "license_state": "AR", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JM3KFBCM7SV087572", "year": 2025, "make": "Mazda", "model": "CX-5"},
+    {"vin": "JF2CL0W12CG602657", "year": 2012, "make": "Subaru", "model": "Forester"}
+  ],
+  "expected_endorsement_count_delta": 2,
+  "other_policies_untouched": true
+}

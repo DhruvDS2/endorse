@@ -1,0 +1,9 @@
+{
+  "case_id": "sop_combined_lienholder_on_new_vehicle",
+  "sop": "combined",
+  "policy_id": "LSM-2349783",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale.txt"
+  ]
+}

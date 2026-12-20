@@ -1,0 +1,28 @@
+{
+  "case_id": "sop_add_driver_driver_16_to_17",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "pending_uw",
+  "expected_effective_date": "2026-12-20",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Elias", "last": "Zamora", "suffix": "", "dob": "2009-03-13", "license_no": "007515813", "license_state": "LA", "relation": "child"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "7837 Crepe Myrtle Cir",
+    "garaging_city": "New Orleans",
+    "garaging_state": "LA",
+    "garaging_zip": "70115"
+  },
+  "expected_drivers": [
+    {"first": "Lorena", "last": "Zamora", "dob": "1983-03-25", "license_no": "002722357", "license_state": "LA", "relation": "self"},
+    {"first": "Wyatt", "last": "Zamora", "dob": "1987-05-30", "license_no": "005791224", "license_state": "LA", "relation": "spouse"},
+    {"first": "Alonzo", "last": "Zamora", "dob": "2009-03-04", "license_no": "002443586", "license_state": "LA", "relation": "child"},
+    {"first": "Emilio", "last": "Zamora", "dob": "2005-07-24", "license_no": "004817279", "license_state": "LA", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "3VWBUDKT9RD543060", "year": 2024, "make": "Volkswagen", "model": "Jetta"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

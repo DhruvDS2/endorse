@@ -1,0 +1,29 @@
+{
+  "case_id": "sop_address_change_backdated_over_30_days",
+  "should_escalate": true,
+  "escalate_reason": "backdated_over_30_days",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-10-27",
+  "expected_changes": [
+    {"type": "address", "street": "804 Redbud Ln", "city": "Norman", "state": "OK", "zip": "73071"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "7850 Wheatfield Trl",
+    "garaging_city": "Edmond",
+    "garaging_state": "OK",
+    "garaging_zip": "73034"
+  },
+  "expected_drivers": [
+    {"first": "Bradley", "last": "Dunaway", "dob": "1959-03-20", "license_no": "F896384720", "license_state": "OK", "relation": "self"},
+    {"first": "Adriana", "last": "Dunaway", "dob": "1957-05-05", "license_no": "A121077244", "license_state": "OK", "relation": "spouse"},
+    {"first": "Natalie", "last": "Dunaway", "dob": "2009-12-27", "license_no": "M457816664", "license_state": "OK", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "4T1HR8CY3FJ216934", "year": 2015, "make": "Toyota", "model": "Camry"},
+    {"vin": "2T1D5XUX2FA506443", "year": 2015, "make": "Toyota", "model": "Corolla"},
+    {"vin": "2T1VT3F87PL597529", "year": 2023, "make": "Toyota", "model": "Corolla"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

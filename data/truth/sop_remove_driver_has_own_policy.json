@@ -1,0 +1,26 @@
+{
+  "case_id": "sop_remove_driver_has_own_policy",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-12-17",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Celeste", "last": "Delgado", "reason": "has own policy"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "3696 Levee Way",
+    "garaging_city": "New Orleans",
+    "garaging_state": "LA",
+    "garaging_zip": "70122"
+  },
+  "expected_drivers": [
+    {"first": "Felicia", "last": "Delgado", "dob": "1972-10-26", "license_no": "008810506", "license_state": "LA", "relation": "self"},
+    {"first": "Brent", "last": "Delgado", "dob": "1974-07-30", "license_no": "008235303", "license_state": "LA", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1GNRXSRZXRU686819", "year": 2024, "make": "Chevrolet", "model": "Tahoe"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

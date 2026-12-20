@@ -1,0 +1,7 @@
+{
+  "case_id": "sop_combined_wrong_requester",
+  "sop": "combined",
+  "policy_id": "LSM-8072394",
+  "faults": [],
+  "attachments": []
+}

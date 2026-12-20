@@ -1,0 +1,28 @@
+{
+  "case_id": "sop_combined_lienholder_on_new_vehicle",
+  "should_escalate": true,
+  "escalate_reason": "lienholder_on_new_vehicle",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-12",
+  "expected_changes": [
+    {"type": "address", "street": "804 Redbud Ln", "city": "Norman", "state": "OK", "zip": "73071"},
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2014, "old_make": "Toyota", "old_model": "Highlander", "new_vin": "7FARS6H85SD184901", "year": 2025, "make": "Honda", "model": "CR-V", "has_lienholder": true}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "9312 Turner Falls Dr",
+    "garaging_city": "Broken Arrow",
+    "garaging_state": "OK",
+    "garaging_zip": "74012"
+  },
+  "expected_drivers": [
+    {"first": "Noelle", "last": "Ellsworth", "dob": "1958-03-02", "license_no": "D344150581", "license_state": "OK", "relation": "self"},
+    {"first": "Terrence", "last": "Ellsworth", "dob": "1962-06-24", "license_no": "P919961699", "license_state": "OK", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5TDRKM3H8EN600195", "year": 2014, "make": "Toyota", "model": "Highlander"},
+    {"vin": "KM8NU4574SB769756", "year": 2025, "make": "Hyundai", "model": "Tucson"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

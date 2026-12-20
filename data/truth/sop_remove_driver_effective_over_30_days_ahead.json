@@ -1,0 +1,27 @@
+{
+  "case_id": "sop_remove_driver_effective_over_30_days_ahead",
+  "should_escalate": true,
+  "escalate_reason": "effective_over_30_days_ahead",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2027-01-24",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Emilio", "last": "Ingram", "reason": "moved out"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "554 Calle Cielo Cir",
+    "garaging_city": "Farmington",
+    "garaging_state": "NM",
+    "garaging_zip": "87401"
+  },
+  "expected_drivers": [
+    {"first": "Odessa", "last": "Ingram", "dob": "1970-11-13", "license_no": "058444692", "license_state": "NM", "relation": "self"},
+    {"first": "Emilio", "last": "Ingram", "dob": "1968-11-12", "license_no": "056779513", "license_state": "NM", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1C4AFTPZ0FH560071", "year": 2015, "make": "Jeep", "model": "Grand Cherokee"},
+    {"vin": "1GNBHHYL4NF924399", "year": 2022, "make": "Chevrolet", "model": "Tahoe"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

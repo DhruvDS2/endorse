@@ -1,0 +1,7 @@
+{
+  "case_id": "sop_add_driver_happy_path",
+  "sop": "add_driver",
+  "policy_id": "LSM-1525198",
+  "faults": [],
+  "attachments": []
+}

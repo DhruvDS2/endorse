@@ -1,0 +1,26 @@
+{
+  "case_id": "sop_replace_vehicle_vin_not_17_chars",
+  "should_escalate": true,
+  "escalate_reason": "vin_not_17_chars",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-13",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2022, "old_make": "Ford", "old_model": "Escape", "new_vin": "1FMCU9G67RE79444", "year": 2024, "make": "Ford", "model": "Escape", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "6936 Dogwood Trl",
+    "garaging_city": "Little Rock",
+    "garaging_state": "AR",
+    "garaging_zip": "72205"
+  },
+  "expected_drivers": [
+    {"first": "Tessa", "last": "Landry", "dob": "1978-11-18", "license_no": "940751460", "license_state": "AR", "relation": "self"},
+    {"first": "Darlene", "last": "Ingram", "dob": "1950-05-18", "license_no": "989121387", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1FMS7TZ9XNV334157", "year": 2022, "make": "Ford", "model": "Escape"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

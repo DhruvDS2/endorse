@@ -1,0 +1,9 @@
+{
+  "case_id": "sop_replace_vehicle_vin_not_17_chars",
+  "sop": "replace_vehicle",
+  "policy_id": "LSM-3872773",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale.txt"
+  ]
+}

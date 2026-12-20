@@ -1,0 +1,26 @@
+{
+  "case_id": "sop_replace_vehicle_vin_check_digit_fails",
+  "should_escalate": true,
+  "escalate_reason": "vin_check_digit_fails",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-20",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2018, "old_make": "Kia", "old_model": "Sorento", "new_vin": "5NMJF3DE0SC117313", "year": 2025, "make": "Hyundai", "model": "Tucson", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "9681 Agarita Ln",
+    "garaging_city": "Corpus Christi",
+    "garaging_state": "TX",
+    "garaging_zip": "78413"
+  },
+  "expected_drivers": [
+    {"first": "Wade", "last": "Fuqua", "dob": "2002-11-13", "license_no": "27599917", "license_state": "TX", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5XY88LRH8JF389672", "year": 2018, "make": "Kia", "model": "Sorento"},
+    {"vin": "1HGDBSU35FM832884", "year": 2015, "make": "Honda", "model": "Accord"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

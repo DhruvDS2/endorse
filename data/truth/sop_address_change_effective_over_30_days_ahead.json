@@ -1,0 +1,26 @@
+{
+  "case_id": "sop_address_change_effective_over_30_days_ahead",
+  "should_escalate": true,
+  "escalate_reason": "effective_over_30_days_ahead",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2027-01-16",
+  "expected_changes": [
+    {"type": "address", "street": "67 Camino Cielo", "city": "Santa Fe", "state": "NM", "zip": "87505"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "8003 Sandia Vista Cir",
+    "garaging_city": "Farmington",
+    "garaging_state": "NM",
+    "garaging_zip": "87401"
+  },
+  "expected_drivers": [
+    {"first": "Grant", "last": "McAllister", "dob": "2004-07-19", "license_no": "066300703", "license_state": "NM", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5NPMGZN3XLS968959", "year": 2020, "make": "Hyundai", "model": "Elantra"},
+    {"vin": "2HGDSGNV8LT260721", "year": 2020, "make": "Honda", "model": "Civic"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

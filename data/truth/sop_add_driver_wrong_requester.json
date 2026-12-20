@@ -1,0 +1,28 @@
+{
+  "case_id": "sop_add_driver_wrong_requester",
+  "should_escalate": true,
+  "escalate_reason": "wrong_requester",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-08",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Theo", "last": "Ellsworth", "suffix": "", "dob": "1985-09-09", "license_no": "21113806", "license_state": "TX", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "7928 Hill Country Trl",
+    "garaging_city": "Houston",
+    "garaging_state": "TX",
+    "garaging_zip": "77084"
+  },
+  "expected_drivers": [
+    {"first": "Imani", "last": "Ellsworth", "dob": "1981-09-15", "license_no": "26379106", "license_state": "TX", "relation": "self"},
+    {"first": "Jerome", "last": "Ellsworth", "dob": "1984-11-06", "license_no": "26868269", "license_state": "TX", "relation": "spouse"},
+    {"first": "Jolene", "last": "Ellsworth", "dob": "2003-03-06", "license_no": "12464403", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "4T1P7AVB5ML824828", "year": 2021, "make": "Toyota", "model": "Camry"},
+    {"vin": "2T15N0166FV871031", "year": 2015, "make": "Toyota", "model": "Corolla"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

@@ -1,0 +1,27 @@
+{
+  "case_id": "sop_combined_backdated_without_approval",
+  "should_escalate": true,
+  "escalate_reason": "backdated_without_approval",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-11-27",
+  "expected_changes": [
+    {"type": "address", "street": "804 Redbud Ln", "city": "Norman", "state": "OK", "zip": "73071"},
+    {"type": "add_driver", "first": "Lucia", "last": "Cantu", "suffix": "", "dob": "1988-08-13", "license_no": "P385699833", "license_state": "OK", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "8412 Cimarron Blvd",
+    "garaging_city": "Oklahoma City",
+    "garaging_state": "OK",
+    "garaging_zip": "73120"
+  },
+  "expected_drivers": [
+    {"first": "Preston", "last": "Cantu", "dob": "1979-09-18", "license_no": "D580356014", "license_state": "OK", "relation": "self"},
+    {"first": "Vernon", "last": "Dowling", "dob": "1987-06-11", "license_no": "S529685442", "license_state": "OK", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5TDD26M71PR445352", "year": 2023, "make": "Toyota", "model": "Highlander"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

@@ -1,0 +1,10 @@
+BILL OF SALE
+
+Date of sale: 2026-11-21
+Seller: Lakeside Auto Sales, Rio Rancho, NM
+Buyer: Nolan Flanagan
+
+Vehicle: 2025 Hyundai Tucson
+VIN: 5NMJF3DE8SM059186
+Sale price: $30,100.00
+Payment: paid in full, no lien

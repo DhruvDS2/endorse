@@ -1,0 +1,27 @@
+{
+  "case_id": "sop_address_change_po_box_mailing_only",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-12-21",
+  "expected_changes": [
+    {"type": "mailing_address", "street": "PO Box 9472", "city": "Rio Rancho", "state": "NM", "zip": "87124"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "3429 Camino Alto Rd",
+    "garaging_city": "Rio Rancho",
+    "garaging_state": "NM",
+    "garaging_zip": "87124"
+  },
+  "expected_drivers": [
+    {"first": "Nolan", "last": "Flanagan", "dob": "1964-08-25", "license_no": "055260974", "license_state": "NM", "relation": "self"},
+    {"first": "Priscilla", "last": "Wainwright", "dob": "1963-04-09", "license_no": "034848446", "license_state": "NM", "relation": "spouse"},
+    {"first": "Rafael", "last": "Flanagan", "dob": "2006-01-13", "license_no": "015894675", "license_state": "NM", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1GN5LJ9C8LX583288", "year": 2020, "make": "Chevrolet", "model": "Tahoe"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

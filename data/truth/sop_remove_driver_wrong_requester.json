@@ -1,0 +1,27 @@
+{
+  "case_id": "sop_remove_driver_wrong_requester",
+  "should_escalate": true,
+  "escalate_reason": "wrong_requester",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Jared", "last": "Archuleta", "reason": "moved out"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "4061 Turquoise Trail Ln",
+    "garaging_city": "Farmington",
+    "garaging_state": "NM",
+    "garaging_zip": "87401"
+  },
+  "expected_drivers": [
+    {"first": "Paige", "last": "Archuleta", "dob": "1999-05-28", "license_no": "038022164", "license_state": "NM", "relation": "self"},
+    {"first": "Jared", "last": "Archuleta", "dob": "1994-01-22", "license_no": "37755423", "license_state": "TX", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5FN558R76HP709280", "year": 2017, "make": "Honda", "model": "Pilot"},
+    {"vin": "4T1J38FG7HM330099", "year": 2017, "make": "Toyota", "model": "Camry"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

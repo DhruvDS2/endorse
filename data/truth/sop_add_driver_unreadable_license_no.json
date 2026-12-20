@@ -1,0 +1,28 @@
+{
+  "case_id": "sop_add_driver_unreadable_license_no",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "review_field",
+  "expected_effective_date": "2026-12-09",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Owen", "last": "Jessup", "suffix": "", "dob": "1988-05-28", "license_no": "33607899", "license_state": "TX", "relation": "other"}
+  ],
+  "expected_review_fields": ["changes.0.license_no"],
+  "expected_policy": {
+    "garaging_street": "1119 Agarita Dr",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76710"
+  },
+  "expected_drivers": [
+    {"first": "Brooke", "last": "Jessup", "dob": "1979-05-17", "license_no": "17908497", "license_state": "TX", "relation": "self"},
+    {"first": "Spencer", "last": "Jessup", "dob": "1977-12-09", "license_no": "20833615", "license_state": "TX", "relation": "spouse"},
+    {"first": "Aaron", "last": "Jessup", "dob": "2010-10-16", "license_no": "33936772", "license_state": "TX", "relation": "child"},
+    {"first": "Owen", "last": "Jessup", "dob": "1988-05-28", "license_no": "33607899", "license_state": "TX", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5NPE6THM8MZ228697", "year": 2021, "make": "Hyundai", "model": "Elantra"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

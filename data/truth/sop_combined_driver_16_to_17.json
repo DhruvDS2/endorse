@@ -1,0 +1,29 @@
+{
+  "case_id": "sop_combined_driver_16_to_17",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "pending_uw",
+  "expected_effective_date": "2026-12-19",
+  "expected_changes": [
+    {"type": "address", "street": "2208 Arroyo Seco Rd NE", "city": "Albuquerque", "state": "NM", "zip": "87112"},
+    {"type": "add_driver", "first": "Lucia", "last": "Kowalczyk", "suffix": "", "dob": "2009-07-01", "license_no": "013138157", "license_state": "NM", "relation": "child"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "9429 Chamisa Pl",
+    "garaging_city": "Albuquerque",
+    "garaging_state": "NM",
+    "garaging_zip": "87112"
+  },
+  "expected_drivers": [
+    {"first": "Heather", "last": "Kowalczyk", "dob": "1965-10-01", "license_no": "078950547", "license_state": "NM", "relation": "self"},
+    {"first": "Clint", "last": "Jaramillo", "dob": "1970-09-10", "license_no": "037683152", "license_state": "NM", "relation": "spouse"},
+    {"first": "Kendra", "last": "Kowalczyk", "dob": "2005-07-25", "license_no": "010490535", "license_state": "NM", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5XY2U7W23FP942044", "year": 2015, "make": "Kia", "model": "Sorento"},
+    {"vin": "3KPRKGHE6MC274712", "year": 2021, "make": "Kia", "model": "Forte"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

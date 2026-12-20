@@ -1,0 +1,29 @@
+{
+  "case_id": "sop_combined_happy_path",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "address", "street": "1906 Pinnacle View Dr", "city": "Little Rock", "state": "AR", "zip": "72205"},
+    {"type": "add_driver", "first": "Maya", "last": "Zelinski", "suffix": "", "dob": "1991-05-08", "license_no": "923975418", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1906 Pinnacle View Dr",
+    "garaging_city": "Little Rock",
+    "garaging_state": "AR",
+    "garaging_zip": "72205"
+  },
+  "expected_drivers": [
+    {"first": "Brianna", "last": "Zelinski", "dob": "1985-03-25", "license_no": "946468885", "license_state": "AR", "relation": "self"},
+    {"first": "Ivan", "last": "Corrigan", "dob": "1990-01-24", "license_no": "934976754", "license_state": "AR", "relation": "other"},
+    {"first": "Maya", "last": "Zelinski", "dob": "1991-05-08", "license_no": "923975418", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "3KP1J8M18NM307617", "year": 2022, "make": "Kia", "model": "Forte"},
+    {"vin": "JN8UBFD0XKA063293", "year": 2019, "make": "Nissan", "model": "Rogue"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

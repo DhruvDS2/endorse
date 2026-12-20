@@ -1,0 +1,28 @@
+{
+  "case_id": "sop_combined_wrong_requester",
+  "should_escalate": true,
+  "escalate_reason": "wrong_requester",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-19",
+  "expected_changes": [
+    {"type": "address", "street": "2208 Arroyo Seco Rd NE", "city": "Albuquerque", "state": "NM", "zip": "87112"},
+    {"type": "add_driver", "first": "Maya", "last": "Ledoux", "suffix": "", "dob": "1985-10-13", "license_no": "066231046", "license_state": "NM", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "609 Sandia Vista Way",
+    "garaging_city": "Roswell",
+    "garaging_state": "NM",
+    "garaging_zip": "88203"
+  },
+  "expected_drivers": [
+    {"first": "Rosalind", "last": "Ledoux", "dob": "1977-07-03", "license_no": "047815572", "license_state": "NM", "relation": "self"},
+    {"first": "Clint", "last": "Ledoux", "dob": "1981-04-02", "license_no": "031956094", "license_state": "NM", "relation": "spouse"},
+    {"first": "Landon", "last": "Ledoux", "dob": "2009-10-27", "license_no": "012383057", "license_state": "NM", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5YJ6V94P1SF356825", "year": 2025, "make": "Tesla", "model": "Model 3"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

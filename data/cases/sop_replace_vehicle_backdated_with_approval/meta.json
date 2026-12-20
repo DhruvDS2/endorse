@@ -1,0 +1,9 @@
+{
+  "case_id": "sop_replace_vehicle_backdated_with_approval",
+  "sop": "replace_vehicle",
+  "policy_id": "LSM-1841659",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale.txt"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "sop_replace_vehicle_missing_new_vin",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "review_field",
+  "expected_effective_date": "2026-12-16",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2010, "old_make": "Chevrolet", "old_model": "Silverado 1500", "new_vin": "1FMCU9G60RZ370382", "year": 2024, "make": "Ford", "model": "Escape", "has_lienholder": false}
+  ],
+  "expected_review_fields": ["changes.0.new_vin", "documents.bill_of_sale"],
+  "expected_policy": {
+    "garaging_street": "5831 Pecan Grove Rd",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78759"
+  },
+  "expected_drivers": [
+    {"first": "Celeste", "last": "Vance", "dob": "1978-03-17", "license_no": "31441787", "license_state": "TX", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1HG2AT5U1KA727195", "year": 2019, "make": "Honda", "model": "Accord"},
+    {"vin": "1FMCU9G60RZ370382", "year": 2024, "make": "Ford", "model": "Escape"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

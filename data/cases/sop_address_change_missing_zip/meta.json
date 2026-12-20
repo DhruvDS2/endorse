@@ -1,0 +1,7 @@
+{
+  "case_id": "sop_address_change_missing_zip",
+  "sop": "address_change",
+  "policy_id": "LSM-3872177",
+  "faults": [],
+  "attachments": []
+}

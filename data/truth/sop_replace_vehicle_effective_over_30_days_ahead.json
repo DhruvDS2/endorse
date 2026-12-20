@@ -1,0 +1,29 @@
+{
+  "case_id": "sop_replace_vehicle_effective_over_30_days_ahead",
+  "should_escalate": true,
+  "escalate_reason": "effective_over_30_days_ahead",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2027-01-17",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2014, "old_make": "Kia", "old_model": "Forte", "new_vin": "JM3KFBCM7SE671292", "year": 2025, "make": "Mazda", "model": "CX-5", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "4199 Hill Country Way",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78759"
+  },
+  "expected_drivers": [
+    {"first": "Imani", "last": "Fuqua", "dob": "1987-05-28", "license_no": "40900603", "license_state": "TX", "relation": "self"},
+    {"first": "Hollis", "last": "Fuqua", "dob": "1986-11-05", "license_no": "45343954", "license_state": "TX", "relation": "spouse"},
+    {"first": "Danielle", "last": "Fuqua", "dob": "2009-06-13", "license_no": "28380856", "license_state": "TX", "relation": "child"},
+    {"first": "Krista", "last": "Fuqua", "dob": "2009-05-17", "license_no": "33697336", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "3KPTAA4T3EL107168", "year": 2014, "make": "Kia", "model": "Forte"},
+    {"vin": "2T1EPMM31AZ500198", "year": 2010, "make": "Toyota", "model": "Corolla"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

@@ -1,0 +1,14 @@
+From: marcus.v6@inbox.example
+To: service@lonestarmutual.example
+Date: 2026-12-12 09:21
+Subject: Replacing my car
+
+Hi,
+
+I traded in my 2013 Nissan Altima for a 2025 Mazda CX-5. The new VIN is JM3KFBCM0SN530063. I paid cash, so there's no loan on it. The bill of sale is attached (bill_of_sale.txt).
+
+Please make this effective December 18.
+
+Thanks,
+Marcus Vance
+Policy LSM-6167798
