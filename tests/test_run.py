@@ -69,6 +69,18 @@ def test_ask_human_gets_the_truth_value_and_counts_for_review_recall(out, monkey
     assert data["aggregates"]["overall"]["review_recall"] == 1.0
 
 
+def test_spend_cap_stops_starting_new_runs(out, monkeypatch, capsys):
+    faults = "none,popup,timeout,false_fail,false_success,stale"
+    code = fake(monkeypatch, "costly", "--cases", "C-0001", "--faults", faults, "--workers", "1", "--max-spend", "2.5")
+    assert code == 1
+    data = results(out)
+    config = data["config"]
+    assert config["stopped_at_spend_cap"] and config["planned_runs"] == 6
+    assert 3 <= len(data["runs"]) < 6  # the run in flight when the cap trips may still finish
+    assert config["spent_usd"] >= 2.5
+    assert "stopped at the spend cap" in capsys.readouterr().out
+
+
 def test_a_run_past_the_timeout_is_killed_with_its_children(out, monkeypatch):
     start = time.monotonic()
     assert fake(monkeypatch, "sleep", "--cases", "C-0001", "--timeout", "4") == 1

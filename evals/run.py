@@ -384,6 +384,8 @@ def main(argv=None, agent_module=None):
     parser.add_argument("--timeout", type=float, default=300, help="seconds per run")
     parser.add_argument("--requests", type=Path, help="folder of <case_id>.json from python -m intake")
     parser.add_argument("--compare", type=Path, help="earlier results/<run_id>.json")
+    parser.add_argument("--max-spend", type=float, default=float(os.environ.get("SPEND_CAP_USD") or 5),
+                        help="stop starting runs once intake + run cost reaches this many dollars (default SPEND_CAP_USD)")
     args = parser.parse_args(argv)
 
     named = parse_case_ids(args.cases)
@@ -435,14 +437,26 @@ def main(argv=None, agent_module=None):
         return 2
 
     jobs = [(m, c, f, k) for m in models for c in case_ids for f in conditions for k in range(args.k)]
+    if args.agent != "scripted":
+        print(f"{len(jobs)} runs planned, spend cap ${args.max_spend:.2f}", flush=True)
     rows = []
+    spent = intake_cost
+    stopped = False
     with ThreadPoolExecutor(max_workers=max(1, min(args.workers, len(jobs)))) as pool:
         futures = [
             pool.submit(run_one, run_id, args.agent, module_name, model, requests[case_id], fault, k, args.timeout)
             for model, case_id, fault, k in jobs
         ]
         for future in as_completed(futures):
+            if future.cancelled():
+                continue
             row = future.result()
+            spent += row["cost_usd"]
+            if spent >= args.max_spend and not stopped:
+                stopped = True
+                for pending in futures:
+                    pending.cancel()
+                print(f"spend cap ${args.max_spend:.2f} reached at ${spent:.2f}: no new runs started", flush=True)
             rows.append(row)
             verdict = "PASS" if row["passed"] else "FAIL"
             model = f" {row['model']}" if len(models) > 1 else ""
@@ -469,6 +483,10 @@ def main(argv=None, agent_module=None):
         "timeout": args.timeout,
         "requests": str(args.requests or ""),
         "intake_cost_usd": intake_cost,
+        "max_spend_usd": args.max_spend,
+        "spent_usd": round(spent, 4),
+        "planned_runs": len(jobs),
+        "stopped_at_spend_cap": stopped,
         "git_sha": git_sha(),
     }
 
@@ -489,6 +507,8 @@ def main(argv=None, agent_module=None):
     print(f"duplicates {overall['duplicates']}")
     print(f"pass^{args.k} {overall['pass_k_passed']}/{overall['pass_k_groups']}")
     print(f"results {shown(json_path)} (+ .md)")
+    if stopped:
+        print(f"stopped at the spend cap: {len(rows)} of {len(jobs)} runs, ${spent:.2f} spent")
 
     regressed = False
     if args.compare:
@@ -498,7 +518,7 @@ def main(argv=None, agent_module=None):
         if not regressions:
             print(f"no regressions vs {args.compare} over {shared} shared runs")
         regressed = bool(regressions)
-    return 0 if overall["passed"] == len(rows) and not regressed else 1
+    return 0 if overall["passed"] == len(rows) and not regressed and not stopped else 1
 
 
 if __name__ == "__main__":
