@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Endorse – Fault lab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F3F3F1}a{color:#111111}</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #F3F3F1; padding: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 0 0 220px"><dc-import name="Sidebar" active="faults" hint-size="100%,540px"></dc-import></div>
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+  <dc-import name="Topbar" hint-size="100%,62px"></dc-import>
+  <div style="padding: 4px 4px 0"><h1 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Fault lab</h1><div style="font-size: 14px; color: #5F5F5A">Break PolicyDesk on purpose and watch the agent recover</div></div>
+
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+    <sc-for list="{{faults}}" as="f" hint-placeholder-count="5">
+      <div style="background: {{f.bg}}; border: 1px solid #E7E7E4; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+          <span style="font: 600 14px 'JetBrains Mono', monospace">{{f.id}}</span>
+          <button onClick="{{f.toggle}}" aria-label="Toggle {{f.id}}" style="width: 46px; height: 26px; border-radius: 999px; border: 0; padding: 3px; background: {{f.track}}; display: flex; justify-content: {{f.side}}; cursor: pointer"><span style="width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF"></span></button>
+        </div>
+        <div style="font-size: 15px; font-weight: 600">{{f.name}}</div>
+        <div style="font-size: 14px; color: #3F3F3A; line-height: 1.5">{{f.what}}</div>
+        <div style="font-size: 13px; color: #5F5F5A">Agent's answer: {{f.fix}}</div>
+      </div>
+    </sc-for>
+  </section>
+
+  <section style="background: #111111; color: #FFFFFF; border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+    <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 13px; color: #C9C9C4">Try it</div><div style="font-size: 18px; font-weight: 600">Run one case with {{onCount}} fault(s) on</div></div>
+    <span style="border: 1px solid #3F3F3A; border-radius: 10px; padding: 10px 14px; font-size: 14px">Case: C-0142</span>
+    <span style="border: 1px solid #3F3F3A; border-radius: 10px; padding: 10px 14px; font-size: 14px">Model: Sonnet 5.5</span>
+    <button style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #C8F06A; color: #111111; font: 600 14px Inter, sans-serif">Run case</button>
+  </section>
+  <div style="background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 14px 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14px"><span style="padding: 3px 9px; border-radius: 999px; background: #C8F06A; font-size: 12px; font-weight: 600">Last run</span><span>C-0142 with false_fail → recovered by re-reading · 0 duplicate writes · 1m 52s</span><a href="#" style="margin-left: auto; font-weight: 500">Open trace →</a></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":740}}'>
+class Component extends DCLogic {
+  state = { on: { false_fail: true } };
+  renderVals() {
+    const list = [
+      ['slow', 'Slow pages', 'Every load takes 2–8 seconds.', 'waits for the page, never clicks twice'],
+      ['popup', 'Surprise popup', 'A modal covers the form mid-edit.', 'dismisses it, re-reads the form'],
+      ['timeout', 'Session timeout', 'Logged out halfway through a form.', 're-login, re-check state, resume'],
+      ['false_fail', 'False save error', 'Save shows an error but the write went through.', 're-read before retrying; no duplicate'],
+      ['stale', 'Stale search', 'Search results lag one load behind.', 'opens the record directly to confirm']
+    ];
+    const on = this.state.on;
+    return {
+      onCount: Object.values(on).filter(Boolean).length,
+      faults: list.map(([id, name, what, fix]) => ({
+        id, name, what, fix,
+        bg: on[id] ? '#FDF6D8' : '#FFFFFF',
+        track: on[id] ? '#111111' : '#D6D6D0',
+        side: on[id] ? 'flex-end' : 'flex-start',
+        toggle: () => this.setState({ on: { ...on, [id]: !on[id] } })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

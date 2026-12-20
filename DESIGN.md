@@ -2,7 +2,8 @@
 
 Approved mock (case view): https://claude.ai/artifact/CUWdheD92CVtyrnSJaKSBu
 Local copies for agents: `references/mock/` — `Main.dc.html` (case view, approved), `Sidebar`/`Topbar` (shell), `AgentRunOptions` (option C = the ledger, option A = the timeline), `Transitions` + `MotionSpec` (motion). Copy layout, colors and card types, not the sample customer data.
-Other pages: **mock first, Dhruv approves, then build.** Their boards exist on the canvas but are not approved yet.
+All v1 page mocks approved (Dec 19): Overview, Inbox, Case view, Review queue, Traces, Evals, SOPs, Fault lab. Policies + Settings = v2, not built.
+Local copies of every v1 page board are in `references/mock/` (`Overview`, `Inbox`, `ReviewQueue`, `Traces`, `Evals`, `Sops`, `FaultLab`). Match layout, colors and copy.
 
 ## Dashboard (`web/`) — light, colorful cards
 - **Background** `#F3F3F1` · **cards** white, `1px #E7E7E4` border, 16px radius, 16px gaps
