@@ -1,4 +1,4 @@
-From: danielle.oakes@mailbox.example
+From: morgan.delacroix@mailbox.example
 To: service@lonestarmutual.example
 Date: 2026-12-10 08:00
 Subject: A few changes to our policy
@@ -7,11 +7,11 @@ Hi,
 
 We have a few changes:
 
-- We moved. The new address is 2208 Arroyo Seco Rd NE, Albuquerque, NM 87112, and that's where the cars are parked now.
-- Please add my sister Maya Oakes to the policy. Maya was born 10/13/1985 and has a New Mexico license, number 066231046.
+- We moved. The new address is 918 Live Oak St, Waco, TX 76706, and that's where the cars are parked now.
+- Please add my sister Maya Delacroix to the policy. Maya was born 10/13/1985 and has a Texas license, number 76231046.
 
 Please make these changes effective December 19.
 
 Thanks,
-Danielle Oakes
-Policy LSM-6069988
+Morgan Delacroix
+Policy LSM-7056102

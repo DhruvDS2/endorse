@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-12",
   "expected_changes": [
     {"type": "remove_driver", "first": "Natalie", "last": "Castellanos", "reason": "moved out"},

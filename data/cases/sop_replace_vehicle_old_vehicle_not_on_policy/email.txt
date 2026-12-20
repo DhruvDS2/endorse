@@ -1,4 +1,4 @@
-From: briannazelinski61@postbox.example
+From: colby.whitfield@homemail.example
 To: service@lonestarmutual.example
 Date: 2026-12-12 09:21
 Subject: Replacing my car
@@ -10,5 +10,5 @@ I traded in my 2013 Nissan Altima for a 2025 Mazda CX-5. The new VIN is JM3KFBCM
 Please make this effective December 18.
 
 Thanks,
-Brianna Zelinski
-Policy LSM-3835066
+Colby Whitfield
+Policy LSM-6374304

@@ -3,27 +3,31 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-11-29",
   "expected_changes": [
-    {"type": "address", "street": "1520 NW 39th St", "city": "Oklahoma City", "state": "OK", "zip": "73118"}
+    {"type": "address", "street": "3115 Magnolia Ave", "city": "Baton Rouge", "state": "LA", "zip": "70808"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "1520 NW 39th St",
-    "garaging_city": "Oklahoma City",
-    "garaging_state": "OK",
-    "garaging_zip": "73118",
+    "garaging_street": "3115 Magnolia Ave",
+    "garaging_city": "Baton Rouge",
+    "garaging_state": "LA",
+    "garaging_zip": "70808",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Valerie", "last": "Holloway", "suffix": "", "dob": "1958-02-16", "license_no": "P207251471", "license_state": "OK", "relation": "self"}
+    {"first": "Rosalind", "last": "Romero", "suffix": "", "dob": "1959-04-20", "license_no": "003228374", "license_state": "LA", "relation": "self"},
+    {"first": "Owen", "last": "Romero", "suffix": "", "dob": "1959-02-08", "license_no": "005388492", "license_state": "LA", "relation": "spouse"},
+    {"first": "Alonzo", "last": "Romero", "suffix": "", "dob": "2007-08-31", "license_no": "002237644", "license_state": "LA", "relation": "child"},
+    {"first": "Emilio", "last": "Romero", "suffix": "", "dob": "2002-08-09", "license_no": "008325113", "license_state": "LA", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "2T3UU0MLXNX552502", "year": 2022, "make": "Toyota", "model": "RAV4"},
-    {"vin": "1FM5WJZ70LD055452", "year": 2020, "make": "Ford", "model": "Escape"}
+    {"vin": "2HG45PNJ4ET756350", "year": 2014, "make": "Honda", "model": "Civic"},
+    {"vin": "1C4VTYAZ9FJ744417", "year": 2015, "make": "Jeep", "model": "Grand Cherokee"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

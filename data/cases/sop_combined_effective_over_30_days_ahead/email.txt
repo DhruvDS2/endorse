@@ -1,4 +1,4 @@
-From: marcus.delacroix@netmail.example
+From: maribel_pruitt@netmail.example
 To: service@lonestarmutual.example
 Date: 2026-12-02 10:07
 Subject: A few changes to our policy
@@ -7,11 +7,11 @@ Hi,
 
 We have a few changes:
 
-- We moved. The new address is 918 Live Oak St, Waco, TX 76706, and that's where the cars are parked now.
-- Please add my brother Theo Delacroix to the policy. Theo was born 5/25/1992 and has a Texas license, number 76458456.
+- We moved. The new address is 1520 NW 39th St, Oklahoma City, OK 73118, and that's where the cars are parked now.
+- Please add my brother Theo Pruitt to the policy. Theo was born 5/25/1992 and has an Oklahoma license, number K008106889.
 
 Please make these changes effective January 16, 2027.
 
 Thanks,
-Marcus Delacroix
-Policy LSM-7056102
+Maribel T. Pruitt
+Policy LSM-3175036

@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-15",
   "expected_changes": [
     {"type": "address", "street": "1847 Heights Blvd", "city": "Houston", "state": "TX", "zip": "77008"}

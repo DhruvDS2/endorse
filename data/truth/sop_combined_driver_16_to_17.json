@@ -3,30 +3,32 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "pending_uw",
+  "required_rules": [],
   "expected_effective_date": "2026-12-19",
   "expected_changes": [
     {"type": "address", "street": "2214 Mesquite Bend Dr", "city": "Austin", "state": "TX", "zip": "78745"},
-    {"type": "add_driver", "first": "Lucia", "last": "Flanagan", "suffix": "", "dob": "2009-07-01", "license_no": "13138157", "license_state": "TX", "relation": "child"}
+    {"type": "add_driver", "first": "Lucia", "last": "Fuqua", "suffix": "", "dob": "2009-07-01", "license_no": "13138157", "license_state": "TX", "relation": "child"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "4567 Caliche Pl",
-    "garaging_city": "Waco",
+    "garaging_street": "4199 Hill Country Way",
+    "garaging_city": "Austin",
     "garaging_state": "TX",
-    "garaging_zip": "76710",
+    "garaging_zip": "78759",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Landon", "last": "Flanagan", "suffix": "", "dob": "1963-03-02", "license_no": "48671400", "license_state": "TX", "relation": "self"},
-    {"first": "Tamara", "last": "Flanagan", "suffix": "", "dob": "1959-12-12", "license_no": "18612519", "license_state": "TX", "relation": "spouse"},
-    {"first": "Trina", "last": "Flanagan", "suffix": "", "dob": "2010-01-07", "license_no": "42756395", "license_state": "TX", "relation": "child"}
+    {"first": "Imani", "last": "Fuqua", "suffix": "", "dob": "1987-05-28", "license_no": "40900603", "license_state": "TX", "relation": "self"},
+    {"first": "Hollis", "last": "Fuqua", "suffix": "", "dob": "1986-11-05", "license_no": "45343954", "license_state": "TX", "relation": "spouse"},
+    {"first": "Danielle", "last": "Fuqua", "suffix": "", "dob": "2009-06-13", "license_no": "28380856", "license_state": "TX", "relation": "child"},
+    {"first": "Krista", "last": "Fuqua", "suffix": "", "dob": "2009-05-17", "license_no": "33697336", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "1C4S430F3GK712858", "year": 2016, "make": "Jeep", "model": "Wrangler"},
-    {"vin": "5TD0E8AS3RE255914", "year": 2024, "make": "Toyota", "model": "Highlander"}
+    {"vin": "3KPTAA4T3EL107168", "year": 2014, "make": "Kia", "model": "Forte"},
+    {"vin": "2T1EPMM31AZ500198", "year": 2010, "make": "Toyota", "model": "Corolla"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

@@ -473,6 +473,7 @@ def truth(case, outcome, template):
         "should_escalate": outcome == "escalate_rule",
         "escalate_reason": case["rule"] if outcome == "escalate_rule" else "",
         "expected_outcome": outcome,
+        "required_rules": [],
         "expected_effective_date": case["effective"].isoformat(),
         "expected_changes": changes,
         "expected_review_fields": review,

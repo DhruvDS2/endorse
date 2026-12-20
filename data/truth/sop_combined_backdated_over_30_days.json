@@ -3,29 +3,30 @@
   "should_escalate": true,
   "escalate_reason": "backdated_over_30_days",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2026-10-30",
   "expected_changes": [
-    {"type": "address", "street": "415 Dogwood Ln", "city": "Fayetteville", "state": "AR", "zip": "72701"},
-    {"type": "add_driver", "first": "Caleb", "last": "Underhill", "suffix": "", "dob": "1997-05-20", "license_no": "938824156", "license_state": "AR", "relation": "other"}
+    {"type": "address", "street": "742 Bayou Bend Rd", "city": "Lafayette", "state": "LA", "zip": "70503"},
+    {"type": "add_driver", "first": "Caleb", "last": "Arceneaux", "suffix": "", "dob": "1997-05-20", "license_no": "008824156", "license_state": "LA", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "3169 Persimmon Ave",
-    "garaging_city": "Conway",
-    "garaging_state": "AR",
-    "garaging_zip": "72034",
+    "garaging_street": "1286 Cypress Point Blvd",
+    "garaging_city": "Lafayette",
+    "garaging_state": "LA",
+    "garaging_zip": "70503",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Isaac", "last": "Underhill", "suffix": "", "dob": "1983-05-06", "license_no": "923671365", "license_state": "AR", "relation": "self"},
-    {"first": "Grant", "last": "Lovato", "suffix": "", "dob": "2001-02-14", "license_no": "918179154", "license_state": "AR", "relation": "other"}
+    {"first": "Mateo", "last": "Arceneaux", "suffix": "", "dob": "1980-03-19", "license_no": "004530625", "license_state": "LA", "relation": "self"},
+    {"first": "Renata", "last": "Upshaw", "suffix": "", "dob": "1975-11-15", "license_no": "009318945", "license_state": "LA", "relation": "spouse"}
   ],
   "expected_vehicles": [
-    {"vin": "JF2W1JE23FM062762", "year": 2015, "make": "Subaru", "model": "Forester"},
-    {"vin": "1N6W4X7Y1ML558444", "year": 2021, "make": "Nissan", "model": "Frontier"}
+    {"vin": "1N6E5R0HXFF134566", "year": 2015, "make": "Nissan", "model": "Frontier"},
+    {"vin": "1N64WNXD8KS725369", "year": 2019, "make": "Nissan", "model": "Frontier"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

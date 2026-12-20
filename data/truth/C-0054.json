@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-04",
   "expected_changes": [
     {"type": "replace_vehicle", "old_vin": "", "old_year": null, "old_make": "Toyota", "old_model": "Camry", "new_vin": "4S4BTAFC6N3164829", "year": 2022, "make": "Subaru", "model": "Outback", "has_lienholder": false}

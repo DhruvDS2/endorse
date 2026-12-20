@@ -3,29 +3,32 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "review_field",
+  "required_rules": [],
   "expected_effective_date": "2026-12-19",
   "expected_changes": [
-    {"type": "add_driver", "first": "Maya", "last": "Rasmussen", "suffix": "", "dob": "1977-06-24", "license_no": "005634039", "license_state": "LA", "relation": "other"}
+    {"type": "add_driver", "first": "Maya", "last": "Fairbanks", "suffix": "", "dob": "1977-06-24", "license_no": "85634039", "license_state": "TX", "relation": "other"}
   ],
   "expected_review_fields": ["changes.0.dob"],
   "expected_policy": {
-    "garaging_street": "3155 Azalea Cir",
-    "garaging_city": "Metairie",
-    "garaging_state": "LA",
-    "garaging_zip": "70005",
+    "garaging_street": "8632 Prairie Dawn St",
+    "garaging_city": "Fort Worth",
+    "garaging_state": "TX",
+    "garaging_zip": "76116",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Grant", "last": "Rasmussen", "suffix": "", "dob": "1968-05-07", "license_no": "003026900", "license_state": "LA", "relation": "self"},
-    {"first": "Gideon", "last": "Ellsworth", "suffix": "", "dob": "2001-02-16", "license_no": "000282429", "license_state": "LA", "relation": "other"},
-    {"first": "Maya", "last": "Rasmussen", "suffix": "", "dob": "1977-06-24", "license_no": "005634039", "license_state": "LA", "relation": "other"}
+    {"first": "Dustin", "last": "Fairbanks", "suffix": "", "dob": "1954-03-06", "license_no": "20514354", "license_state": "TX", "relation": "self"},
+    {"first": "Priscilla", "last": "Benavides", "suffix": "", "dob": "1958-02-04", "license_no": "13593118", "license_state": "TX", "relation": "spouse"},
+    {"first": "Jared", "last": "Fairbanks", "suffix": "", "dob": "2003-07-20", "license_no": "28060678", "license_state": "TX", "relation": "child"},
+    {"first": "Savannah", "last": "Fairbanks", "suffix": "", "dob": "2001-04-13", "license_no": "23132209", "license_state": "TX", "relation": "child"},
+    {"first": "Maya", "last": "Fairbanks", "suffix": "", "dob": "1977-06-24", "license_no": "85634039", "license_state": "TX", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "5J6X1V938LN373682", "year": 2020, "make": "Honda", "model": "CR-V"},
-    {"vin": "5FNJJUK1XRM568774", "year": 2024, "make": "Honda", "model": "Pilot"}
+    {"vin": "KM8RT2R88RW738007", "year": 2024, "make": "Hyundai", "model": "Tucson"},
+    {"vin": "1C4PMV9N9GZ991333", "year": 2016, "make": "Jeep", "model": "Wrangler"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

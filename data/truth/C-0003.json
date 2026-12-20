@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2027-01-01",
   "expected_changes": [
     {"type": "remove_driver", "first": "Celeste", "last": "Whitfield", "reason": "moved out of state, has her own policy"}

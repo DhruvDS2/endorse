@@ -3,28 +3,29 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "pending_uw",
+  "required_rules": [],
   "expected_effective_date": "2026-12-20",
   "expected_changes": [
-    {"type": "add_driver", "first": "Elias", "last": "Whitfield", "suffix": "", "dob": "2009-03-13", "license_no": "097515813", "license_state": "NM", "relation": "child"}
+    {"type": "add_driver", "first": "Elias", "last": "Underhill", "suffix": "", "dob": "2009-03-13", "license_no": "997515813", "license_state": "AR", "relation": "child"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "8898 Rio Bravo Rd",
-    "garaging_city": "Las Cruces",
-    "garaging_state": "NM",
-    "garaging_zip": "88007",
+    "garaging_street": "3169 Persimmon Ave",
+    "garaging_city": "Conway",
+    "garaging_state": "AR",
+    "garaging_zip": "72034",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Colby", "last": "Whitfield", "suffix": "", "dob": "1999-09-26", "license_no": "091481883", "license_state": "NM", "relation": "self"},
-    {"first": "Natalie", "last": "Castellanos", "suffix": "", "dob": "1987-03-17", "license_no": "072025340", "license_state": "NM", "relation": "other"}
+    {"first": "Isaac", "last": "Underhill", "suffix": "", "dob": "1983-05-06", "license_no": "923671365", "license_state": "AR", "relation": "self"},
+    {"first": "Grant", "last": "Lovato", "suffix": "", "dob": "2001-02-14", "license_no": "918179154", "license_state": "AR", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "1G12WTWG7EZ858963", "year": 2014, "make": "Chevrolet", "model": "Malibu"},
-    {"vin": "4T1X32X65PU460684", "year": 2023, "make": "Toyota", "model": "Camry"}
+    {"vin": "JF2W1JE23FM062762", "year": 2015, "make": "Subaru", "model": "Forester"},
+    {"vin": "1N6W4X7Y1ML558444", "year": 2021, "make": "Nissan", "model": "Frontier"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "review_field",
+  "required_rules": [],
   "expected_effective_date": "2026-12-07",
   "expected_changes": [
     {"type": "add_driver", "first": "Julian", "last": "Batiste", "suffix": "", "dob": "1986-02-19", "license_no": "007351986", "license_state": "LA", "relation": "other"}

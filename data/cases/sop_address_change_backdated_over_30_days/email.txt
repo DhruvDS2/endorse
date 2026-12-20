@@ -1,4 +1,4 @@
-From: gideon.cantu@homemail.example
+From: wade.fuqua@postbox.example
 To: service@lonestarmutual.example
 Date: 2026-12-06 08:06
 Subject: New address
@@ -12,5 +12,5 @@ Sorry for the late notice. Please make this effective October 27, when it actual
 Underwriting already approved the backdate, approval code UW-99166.
 
 Thanks,
-Gideon D. Cantu
-Policy LSM-6372227
+Wade M. Fuqua
+Policy LSM-3290035

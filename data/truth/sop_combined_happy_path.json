@@ -3,30 +3,31 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-15",
   "expected_changes": [
-    {"type": "address", "street": "1520 NW 39th St", "city": "Oklahoma City", "state": "OK", "zip": "73118"},
-    {"type": "add_driver", "first": "Maya", "last": "Upshaw", "suffix": "", "dob": "1991-05-08", "license_no": "J844520670", "license_state": "OK", "relation": "other"}
+    {"type": "address", "street": "2208 Arroyo Seco Rd NE", "city": "Albuquerque", "state": "NM", "zip": "87112"},
+    {"type": "add_driver", "first": "Maya", "last": "Archuleta", "suffix": "", "dob": "1991-05-08", "license_no": "023975418", "license_state": "NM", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "1520 NW 39th St",
-    "garaging_city": "Oklahoma City",
-    "garaging_state": "OK",
-    "garaging_zip": "73118",
+    "garaging_street": "2208 Arroyo Seco Rd NE",
+    "garaging_city": "Albuquerque",
+    "garaging_state": "NM",
+    "garaging_zip": "87112",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Kayla", "last": "Upshaw", "suffix": "", "dob": "1981-07-30", "license_no": "F187845365", "license_state": "OK", "relation": "self"},
-    {"first": "Preston", "last": "Upshaw", "suffix": "", "dob": "1980-05-07", "license_no": "J095636872", "license_state": "OK", "relation": "spouse"},
-    {"first": "Gabriela", "last": "Upshaw", "suffix": "", "dob": "2009-06-29", "license_no": "Y237137041", "license_state": "OK", "relation": "child"},
-    {"first": "Maya", "last": "Upshaw", "suffix": "", "dob": "1991-05-08", "license_no": "J844520670", "license_state": "OK", "relation": "other"}
+    {"first": "Paige", "last": "Archuleta", "suffix": "", "dob": "1999-05-28", "license_no": "038022164", "license_state": "NM", "relation": "self"},
+    {"first": "Jared", "last": "Archuleta", "suffix": "", "dob": "1994-01-22", "license_no": "37755423", "license_state": "TX", "relation": "spouse"},
+    {"first": "Maya", "last": "Archuleta", "suffix": "", "dob": "1991-05-08", "license_no": "023975418", "license_state": "NM", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "5TFA4J2W0NN973504", "year": 2022, "make": "Toyota", "model": "Tundra"}
+    {"vin": "5FN558R76HP709280", "year": 2017, "make": "Honda", "model": "Pilot"},
+    {"vin": "4T1J38FG7HM330099", "year": 2017, "make": "Toyota", "model": "Camry"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

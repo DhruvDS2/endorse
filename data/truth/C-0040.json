@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-18",
   "expected_changes": [
     {"type": "remove_driver", "first": "Darlene", "last": "Ingram", "reason": "moved to assisted living, stopped driving"}

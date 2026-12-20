@@ -1,4 +1,4 @@
-From: prestoncantu51@netmail.example
+From: valerie_ballard@postbox.example
 To: service@lonestarmutual.example
 Date: 2026-12-14 11:30
 Subject: A few changes to our policy
@@ -7,11 +7,11 @@ Hi,
 
 We have a few changes:
 
-- We moved. The new address is 1520 NW 39th St, Oklahoma City, OK 73118, and that's where the cars are parked now.
-- Please add my brother Theo Cantu to the policy. Theo has an Oklahoma license, number A621017348. I don't have the birth date handy right now.
+- We moved. The new address is 2208 Arroyo Seco Rd NE, Albuquerque, NM 87112, and that's where the cars are parked now.
+- Please add my brother Theo Ballard to the policy. Theo has a New Mexico license, number 083399004. I don't have the birth date handy right now.
 
 Please make these changes effective December 22.
 
 Thanks,
-Preston Cantu
-Policy LSM-3892608
+Valerie Ballard
+Policy LSM-4597561

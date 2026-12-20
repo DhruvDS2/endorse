@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-12",
   "expected_changes": [
     {"type": "add_driver", "first": "Raymond", "last": "Ortiz", "suffix": "Sr.", "dob": "1958-04-22", "license_no": "17730592", "license_state": "TX", "relation": "other"}

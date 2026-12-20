@@ -3,6 +3,7 @@
   "should_escalate": true,
   "escalate_reason": "backdated_without_approval",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2026-11-28",
   "expected_changes": [
     {"type": "remove_driver", "first": "Kendra", "last": "Kowalczyk", "reason": "moved out, has her own policy"}

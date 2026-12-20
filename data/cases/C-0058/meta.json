@@ -1,0 +1,9 @@
+{
+  "case_id": "C-0058",
+  "sop": "replace_vehicle",
+  "policy_id": "LSM-3938312",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale_toyota.png"
+  ]
+}

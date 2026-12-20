@@ -3,27 +3,29 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-17",
   "expected_changes": [
-    {"type": "remove_driver", "first": "Gabriela", "last": "Upshaw", "reason": "has own policy"}
+    {"type": "remove_driver", "first": "Clint", "last": "Pruitt", "reason": "has own policy"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "5918 Blackjack Oak Cir",
-    "garaging_city": "Broken Arrow",
+    "garaging_street": "4700 Prairie Wind Ln",
+    "garaging_city": "Norman",
     "garaging_state": "OK",
-    "garaging_zip": "74014",
+    "garaging_zip": "73071",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Kayla", "last": "Upshaw", "suffix": "", "dob": "1981-07-30", "license_no": "F187845365", "license_state": "OK", "relation": "self"},
-    {"first": "Preston", "last": "Upshaw", "suffix": "", "dob": "1980-05-07", "license_no": "J095636872", "license_state": "OK", "relation": "spouse"}
+    {"first": "Maribel", "last": "Pruitt", "suffix": "", "dob": "1963-08-27", "license_no": "B342203432", "license_state": "OK", "relation": "self"},
+    {"first": "Kirby", "last": "Pruitt", "suffix": "", "dob": "1969-11-06", "license_no": "U242541177", "license_state": "OK", "relation": "spouse"}
   ],
   "expected_vehicles": [
-    {"vin": "5TFA4J2W0NN973504", "year": 2022, "make": "Toyota", "model": "Tundra"}
+    {"vin": "1C48XCY35NP834472", "year": 2022, "make": "Jeep", "model": "Grand Cherokee"},
+    {"vin": "4S4C3YUD2LH931701", "year": 2020, "make": "Subaru", "model": "Outback"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

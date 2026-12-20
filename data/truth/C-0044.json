@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-19",
   "expected_changes": [
     {"type": "add_driver", "first": "Gideon", "last": "Cantu", "suffix": "Jr.", "dob": "2005-06-14", "license_no": "41382096", "license_state": "TX", "relation": "child"}

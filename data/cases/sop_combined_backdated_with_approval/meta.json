@@ -1,7 +1,7 @@
 {
   "case_id": "sop_combined_backdated_with_approval",
   "sop": "combined",
-  "policy_id": "LSM-1808955",
+  "policy_id": "LSM-8703376",
   "faults": [],
   "attachments": []
 }

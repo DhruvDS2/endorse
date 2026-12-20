@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "pending_uw",
+  "required_rules": [],
   "expected_effective_date": "2026-12-08",
   "expected_changes": [
     {"type": "add_driver", "first": "Maya", "last": "Wainwright", "suffix": "", "dob": "2009-03-11", "license_no": "092648315", "license_state": "NM", "relation": "child"}

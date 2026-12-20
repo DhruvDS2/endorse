@@ -3,27 +3,28 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "pending_uw",
+  "required_rules": [],
   "expected_effective_date": "2026-12-26",
   "expected_changes": [
-    {"type": "replace_vehicle", "old_vin": "", "old_year": 2010, "old_make": "Chevrolet", "old_model": "Silverado 1500", "new_vin": "WP1AA2AY4TS015090", "year": 2026, "make": "Porsche", "model": "Cayenne", "has_lienholder": false}
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2020, "old_make": "Honda", "old_model": "Civic", "new_vin": "WP1AA2AY4TS015090", "year": 2026, "make": "Porsche", "model": "Cayenne", "has_lienholder": false}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "5831 Pecan Grove Rd",
-    "garaging_city": "Austin",
-    "garaging_state": "TX",
-    "garaging_zip": "78759",
+    "garaging_street": "8003 Sandia Vista Cir",
+    "garaging_city": "Farmington",
+    "garaging_state": "NM",
+    "garaging_zip": "87401",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Celeste", "last": "Vance", "suffix": "", "dob": "1978-03-17", "license_no": "31441787", "license_state": "TX", "relation": "self"}
+    {"first": "Grant", "last": "McAllister", "suffix": "", "dob": "2004-07-19", "license_no": "066300703", "license_state": "NM", "relation": "self"}
   ],
   "expected_vehicles": [
-    {"vin": "1HG2AT5U1KA727195", "year": 2019, "make": "Honda", "model": "Accord"},
-    {"vin": "1GC0Z9ZS1AN530304", "year": 2010, "make": "Chevrolet", "model": "Silverado 1500"}
+    {"vin": "5NPMGZN3XLS968959", "year": 2020, "make": "Hyundai", "model": "Elantra"},
+    {"vin": "2HGDSGNV8LT260721", "year": 2020, "make": "Honda", "model": "Civic"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

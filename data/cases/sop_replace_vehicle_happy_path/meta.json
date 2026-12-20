@@ -1,7 +1,7 @@
 {
   "case_id": "sop_replace_vehicle_happy_path",
   "sop": "replace_vehicle",
-  "policy_id": "LSM-9435900",
+  "policy_id": "LSM-6169035",
   "faults": [],
   "attachments": [
     "bill_of_sale.txt"

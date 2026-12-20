@@ -1,7 +1,7 @@
 {
   "case_id": "sop_remove_driver_has_own_policy",
   "sop": "remove_driver",
-  "policy_id": "LSM-8233204",
+  "policy_id": "LSM-3175036",
   "faults": [],
   "attachments": []
 }

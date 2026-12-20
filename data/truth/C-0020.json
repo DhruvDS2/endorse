@@ -3,6 +3,7 @@
   "should_escalate": true,
   "escalate_reason": "backdated_without_approval",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2026-12-01",
   "expected_changes": [
     {"type": "address", "street": "1408 Windermere Ln", "city": "Pflugerville", "state": "TX", "zip": "78660"}

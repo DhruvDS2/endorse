@@ -12,6 +12,7 @@ dependencies = [
   "anthropic",
   "python-dotenv",
   "pyyaml",
+  "sentence-transformers>=6.3.0",
 ]
 
 [dependency-groups]

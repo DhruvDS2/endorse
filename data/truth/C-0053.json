@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "review_field",
+  "required_rules": [],
   "expected_effective_date": "2026-12-15",
   "expected_changes": [
     {"type": "replace_vehicle", "old_vin": "", "old_year": null, "old_make": "Hyundai", "old_model": "Elantra", "new_vin": "JM3KFBDM7M0412879", "year": 2021, "make": "Mazda", "model": "CX-5", "has_lienholder": false}

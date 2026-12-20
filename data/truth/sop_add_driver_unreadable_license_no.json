@@ -3,29 +3,31 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "review_field",
+  "required_rules": [],
   "expected_effective_date": "2026-12-09",
   "expected_changes": [
-    {"type": "add_driver", "first": "Owen", "last": "Flanagan", "suffix": "", "dob": "1988-05-28", "license_no": "003607899", "license_state": "NM", "relation": "other"}
+    {"type": "add_driver", "first": "Owen", "last": "Pruitt", "suffix": "", "dob": "1988-05-28", "license_no": "J008852517", "license_state": "OK", "relation": "other"}
   ],
   "expected_review_fields": ["changes.0.license_no"],
   "expected_policy": {
-    "garaging_street": "3429 Camino Alto Rd",
-    "garaging_city": "Rio Rancho",
-    "garaging_state": "NM",
-    "garaging_zip": "87124",
+    "garaging_street": "4700 Prairie Wind Ln",
+    "garaging_city": "Norman",
+    "garaging_state": "OK",
+    "garaging_zip": "73071",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Nolan", "last": "Flanagan", "suffix": "", "dob": "1964-08-25", "license_no": "055260974", "license_state": "NM", "relation": "self"},
-    {"first": "Priscilla", "last": "Wainwright", "suffix": "", "dob": "1963-04-09", "license_no": "034848446", "license_state": "NM", "relation": "spouse"},
-    {"first": "Rafael", "last": "Flanagan", "suffix": "", "dob": "2006-01-13", "license_no": "015894675", "license_state": "NM", "relation": "child"},
-    {"first": "Owen", "last": "Flanagan", "suffix": "", "dob": "1988-05-28", "license_no": "003607899", "license_state": "NM", "relation": "other"}
+    {"first": "Maribel", "last": "Pruitt", "suffix": "", "dob": "1963-08-27", "license_no": "B342203432", "license_state": "OK", "relation": "self"},
+    {"first": "Kirby", "last": "Pruitt", "suffix": "", "dob": "1969-11-06", "license_no": "U242541177", "license_state": "OK", "relation": "spouse"},
+    {"first": "Clint", "last": "Pruitt", "suffix": "", "dob": "2006-11-18", "license_no": "Y946646062", "license_state": "OK", "relation": "child"},
+    {"first": "Owen", "last": "Pruitt", "suffix": "", "dob": "1988-05-28", "license_no": "J008852517", "license_state": "OK", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "1GN5LJ9C8LX583288", "year": 2020, "make": "Chevrolet", "model": "Tahoe"}
+    {"vin": "1C48XCY35NP834472", "year": 2022, "make": "Jeep", "model": "Grand Cherokee"},
+    {"vin": "4S4C3YUD2LH931701", "year": 2020, "make": "Subaru", "model": "Outback"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

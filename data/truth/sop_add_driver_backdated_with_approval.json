@@ -3,29 +3,30 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-03",
   "expected_changes": [
-    {"type": "add_driver", "first": "Caleb", "last": "Dunaway", "suffix": "", "dob": "1975-06-28", "license_no": "007019891", "license_state": "LA", "relation": "other"}
+    {"type": "add_driver", "first": "Caleb", "last": "Ellsworth", "suffix": "", "dob": "1975-06-28", "license_no": "X001174777", "license_state": "OK", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "2359 Spanish Moss St",
-    "garaging_city": "Baton Rouge",
-    "garaging_state": "LA",
-    "garaging_zip": "70810",
+    "garaging_street": "9312 Turner Falls Dr",
+    "garaging_city": "Broken Arrow",
+    "garaging_state": "OK",
+    "garaging_zip": "74012",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Terrence", "last": "Dunaway", "suffix": "", "dob": "1978-09-06", "license_no": "003098410", "license_state": "LA", "relation": "self"},
-    {"first": "Shelby", "last": "Dunaway", "suffix": "", "dob": "1982-07-08", "license_no": "006349245", "license_state": "LA", "relation": "spouse"},
-    {"first": "Neil", "last": "Dunaway", "suffix": "", "dob": "2005-12-22", "license_no": "000467670", "license_state": "LA", "relation": "child"},
-    {"first": "Caleb", "last": "Dunaway", "suffix": "", "dob": "1975-06-28", "license_no": "007019891", "license_state": "LA", "relation": "other"}
+    {"first": "Noelle", "last": "Ellsworth", "suffix": "", "dob": "1958-03-02", "license_no": "D344150581", "license_state": "OK", "relation": "self"},
+    {"first": "Terrence", "last": "Ellsworth", "suffix": "", "dob": "1962-06-24", "license_no": "P919961699", "license_state": "OK", "relation": "spouse"},
+    {"first": "Caleb", "last": "Ellsworth", "suffix": "", "dob": "1975-06-28", "license_no": "X001174777", "license_state": "OK", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "3TM5DS6SXHF415208", "year": 2017, "make": "Toyota", "model": "Tacoma"}
+    {"vin": "5TDRKM3H8EN600195", "year": 2014, "make": "Toyota", "model": "Highlander"},
+    {"vin": "KM8NU4574SB769756", "year": 2025, "make": "Hyundai", "model": "Tucson"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

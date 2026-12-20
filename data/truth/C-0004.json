@@ -3,6 +3,7 @@
   "should_escalate": true,
   "escalate_reason": "out_of_state_move",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2027-01-08",
   "expected_changes": [
     {"type": "address", "street": "212 Quapaw Ridge Rd", "city": "Hot Springs", "state": "AR", "zip": "71901"}

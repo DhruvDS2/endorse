@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "review_field",
+  "required_rules": [],
   "expected_effective_date": "2026-12-15",
   "expected_changes": [
     {"type": "address", "street": "1640 Calle Ponderosa", "city": "Santa Fe", "state": "NM", "zip": "87505"},

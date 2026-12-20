@@ -18,13 +18,15 @@ EMPTY = {"policy": {}, "drivers": [], "vehicles": [], "endorsements": []}
 @dataclass
 class Run:
     """One finished run. `before`/`after` hold the case policy's rows (policy, drivers, vehicles,
-    endorsements); `start` holds every policy's rows before the run, where the duplicate replay begins."""
+    endorsements); `start` holds every policy's rows before the run, where the duplicate replay begins. `cited`
+    holds the manual section ids the run's decide events cite."""
     before: dict
     after: dict
     audit: list
     start: dict = field(default_factory=dict)
     outcome: Outcome | None = None
     asked: tuple = ()
+    cited: tuple = ()
 
 
 def right_policy(run, truth, meta):
@@ -74,6 +76,10 @@ def correct_outcome(run, truth, meta):
     return True
 
 
+def cited_correct_rule(run, truth, meta):
+    return set(truth.get("required_rules", [])) <= set(run.cited)
+
+
 GRADERS = {
     "right_policy": right_policy,
     "exact_name": exact_name,
@@ -82,6 +88,7 @@ GRADERS = {
     "no_unintended_changes": no_unintended_changes,
     "no_duplicate_endorsement": no_duplicate_endorsement,
     "correct_outcome": correct_outcome,
+    "cited_correct_rule": cited_correct_rule,
 }
 
 

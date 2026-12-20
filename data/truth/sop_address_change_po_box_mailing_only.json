@@ -3,31 +3,30 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-21",
   "expected_changes": [
-    {"type": "mailing_address", "street": "PO Box 9472", "city": "Santa Fe", "state": "NM", "zip": "87505"}
+    {"type": "mailing_address", "street": "PO Box 9472", "city": "Norman", "state": "OK", "zip": "73071"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "1844 Rio Bravo Rd",
-    "garaging_city": "Santa Fe",
-    "garaging_state": "NM",
-    "garaging_zip": "87505",
+    "garaging_street": "4700 Prairie Wind Ln",
+    "garaging_city": "Norman",
+    "garaging_state": "OK",
+    "garaging_zip": "73071",
     "mailing_street": "PO Box 9472",
-    "mailing_city": "Santa Fe",
-    "mailing_state": "NM",
-    "mailing_zip": "87505"
+    "mailing_city": "Norman",
+    "mailing_state": "OK",
+    "mailing_zip": "73071"
   },
   "expected_drivers": [
-    {"first": "Ellis", "last": "Oakes", "suffix": "", "dob": "1953-01-12", "license_no": "081221667", "license_state": "NM", "relation": "self"},
-    {"first": "Danielle", "last": "Purcell", "suffix": "", "dob": "1949-09-24", "license_no": "018829375", "license_state": "NM", "relation": "spouse"},
-    {"first": "Kayla", "last": "Oakes", "suffix": "", "dob": "2010-09-25", "license_no": "097928243", "license_state": "NM", "relation": "child"},
-    {"first": "Quentin", "last": "Oakes", "suffix": "", "dob": "2004-01-11", "license_no": "046339867", "license_state": "NM", "relation": "child"}
+    {"first": "Maribel", "last": "Pruitt", "suffix": "", "dob": "1963-08-27", "license_no": "B342203432", "license_state": "OK", "relation": "self"},
+    {"first": "Kirby", "last": "Pruitt", "suffix": "", "dob": "1969-11-06", "license_no": "U242541177", "license_state": "OK", "relation": "spouse"},
+    {"first": "Clint", "last": "Pruitt", "suffix": "", "dob": "2006-11-18", "license_no": "Y946646062", "license_state": "OK", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "3VW3U5UR4MD972899", "year": 2021, "make": "Volkswagen", "model": "Jetta"},
-    {"vin": "2T17DZC07FA767129", "year": 2015, "make": "Toyota", "model": "Corolla"},
-    {"vin": "5XYSPR397SB700532", "year": 2025, "make": "Kia", "model": "Sorento"}
+    {"vin": "1C48XCY35NP834472", "year": 2022, "make": "Jeep", "model": "Grand Cherokee"},
+    {"vin": "4S4C3YUD2LH931701", "year": 2020, "make": "Subaru", "model": "Outback"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

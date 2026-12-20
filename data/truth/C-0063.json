@@ -1,0 +1,32 @@
+{
+  "case_id": "C-0063",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": ["§9.5.4"],
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "address", "street": "6012 Mesa Grande Dr", "city": "El Paso", "state": "TX", "zip": "79912"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "6012 Mesa Grande Dr",
+    "garaging_city": "El Paso",
+    "garaging_state": "TX",
+    "garaging_zip": "79912",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Rosalind", "last": "Ledoux", "suffix": "", "dob": "1977-07-03", "license_no": "047815572", "license_state": "NM", "relation": "self"},
+    {"first": "Clint", "last": "Ledoux", "suffix": "", "dob": "1981-04-02", "license_no": "031956094", "license_state": "NM", "relation": "spouse"},
+    {"first": "Landon", "last": "Ledoux", "suffix": "", "dob": "2009-10-27", "license_no": "012383057", "license_state": "NM", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5YJ6V94P1SF356825", "year": 2025, "make": "Tesla", "model": "Model 3"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

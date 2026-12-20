@@ -3,30 +3,32 @@
   "should_escalate": true,
   "escalate_reason": "driver_under_16",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2026-12-16",
   "expected_changes": [
-    {"type": "address", "street": "415 Dogwood Ln", "city": "Fayetteville", "state": "AR", "zip": "72701"},
-    {"type": "add_driver", "first": "Nora", "last": "Esparza", "suffix": "", "dob": "2011-03-16", "license_no": "934990090", "license_state": "AR", "relation": "child"}
+    {"type": "address", "street": "2214 Mesquite Bend Dr", "city": "Austin", "state": "TX", "zip": "78745"},
+    {"type": "add_driver", "first": "Maya", "last": "Fairbanks", "suffix": "", "dob": "2011-03-16", "license_no": "74990090", "license_state": "TX", "relation": "child"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "4383 Dogwood Way",
-    "garaging_city": "Jonesboro",
-    "garaging_state": "AR",
-    "garaging_zip": "72404",
+    "garaging_street": "8632 Prairie Dawn St",
+    "garaging_city": "Fort Worth",
+    "garaging_state": "TX",
+    "garaging_zip": "76116",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Spencer", "last": "Esparza", "suffix": "", "dob": "1972-04-07", "license_no": "956835474", "license_state": "AR", "relation": "self"},
-    {"first": "Jolene", "last": "Esparza", "suffix": "", "dob": "1974-08-15", "license_no": "946302908", "license_state": "AR", "relation": "spouse"},
-    {"first": "Owen", "last": "Esparza", "suffix": "", "dob": "2008-08-15", "license_no": "931954945", "license_state": "AR", "relation": "child"}
+    {"first": "Dustin", "last": "Fairbanks", "suffix": "", "dob": "1954-03-06", "license_no": "20514354", "license_state": "TX", "relation": "self"},
+    {"first": "Priscilla", "last": "Benavides", "suffix": "", "dob": "1958-02-04", "license_no": "13593118", "license_state": "TX", "relation": "spouse"},
+    {"first": "Jared", "last": "Fairbanks", "suffix": "", "dob": "2003-07-20", "license_no": "28060678", "license_state": "TX", "relation": "child"},
+    {"first": "Savannah", "last": "Fairbanks", "suffix": "", "dob": "2001-04-13", "license_no": "23132209", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "4T105TGM9GA707061", "year": 2016, "make": "Toyota", "model": "Camry"},
-    {"vin": "3TMXXFR12PL329790", "year": 2023, "make": "Toyota", "model": "Tacoma"}
+    {"vin": "KM8RT2R88RW738007", "year": 2024, "make": "Hyundai", "model": "Tucson"},
+    {"vin": "1C4PMV9N9GZ991333", "year": 2016, "make": "Jeep", "model": "Wrangler"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

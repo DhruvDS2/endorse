@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "review_field",
+  "required_rules": [],
   "expected_effective_date": "2026-12-19",
   "expected_changes": [
     {"type": "add_driver", "first": "Wendy", "last": "Haskins", "suffix": "", "dob": "1972-01-26", "license_no": "935118204", "license_state": "AR", "relation": "other"}

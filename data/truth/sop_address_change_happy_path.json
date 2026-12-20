@@ -3,28 +3,31 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-23",
   "expected_changes": [
-    {"type": "address", "street": "2208 Arroyo Seco Rd NE", "city": "Albuquerque", "state": "NM", "zip": "87112"}
+    {"type": "address", "street": "3115 Magnolia Ave", "city": "Baton Rouge", "state": "LA", "zip": "70808"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "2208 Arroyo Seco Rd NE",
-    "garaging_city": "Albuquerque",
-    "garaging_state": "NM",
-    "garaging_zip": "87112",
+    "garaging_street": "3115 Magnolia Ave",
+    "garaging_city": "Baton Rouge",
+    "garaging_state": "LA",
+    "garaging_zip": "70808",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Odessa", "last": "Ingram", "suffix": "", "dob": "1970-11-13", "license_no": "058444692", "license_state": "NM", "relation": "self"},
-    {"first": "Emilio", "last": "Ingram", "suffix": "", "dob": "1968-11-12", "license_no": "056779513", "license_state": "NM", "relation": "spouse"}
+    {"first": "Rosalind", "last": "Romero", "suffix": "", "dob": "1959-04-20", "license_no": "003228374", "license_state": "LA", "relation": "self"},
+    {"first": "Owen", "last": "Romero", "suffix": "", "dob": "1959-02-08", "license_no": "005388492", "license_state": "LA", "relation": "spouse"},
+    {"first": "Alonzo", "last": "Romero", "suffix": "", "dob": "2007-08-31", "license_no": "002237644", "license_state": "LA", "relation": "child"},
+    {"first": "Emilio", "last": "Romero", "suffix": "", "dob": "2002-08-09", "license_no": "008325113", "license_state": "LA", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "1C4AFTPZ0FH560071", "year": 2015, "make": "Jeep", "model": "Grand Cherokee"},
-    {"vin": "1GNBHHYL4NF924399", "year": 2022, "make": "Chevrolet", "model": "Tahoe"}
+    {"vin": "2HG45PNJ4ET756350", "year": 2014, "make": "Honda", "model": "Civic"},
+    {"vin": "1C4VTYAZ9FJ744417", "year": 2015, "make": "Jeep", "model": "Grand Cherokee"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true
