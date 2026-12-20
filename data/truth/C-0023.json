@@ -2,9 +2,10 @@
   "case_id": "C-0023",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "review_field",
   "expected_effective_date": "2026-12-16",
   "expected_changes": [
-    {"type": "add_driver", "first": "Logan", "last": "Pryor", "dob": "2006-05-17", "license_no": "P718205364", "license_state": "OK", "relation": "other"},
+    {"type": "add_driver", "first": "Logan", "last": "Pryor", "suffix": "", "dob": "2006-05-17", "license_no": "P718205364", "license_state": "OK", "relation": "other"},
     {"type": "replace_vehicle", "old_vin": "", "old_year": 2014, "old_make": "Toyota", "old_model": "Highlander", "new_vin": "5TDKDRBH8RS052281", "year": 2024, "make": "Toyota", "model": "Highlander", "has_lienholder": false}
   ],
   "expected_review_fields": ["changes.0.dob"],

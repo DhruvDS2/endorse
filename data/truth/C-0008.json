@@ -2,6 +2,7 @@
   "case_id": "C-0008",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2026-12-09",
   "expected_changes": [
     {"type": "address", "street": "2215 S Juniper Ave", "city": "Broken Arrow", "state": "OK", "zip": "74012"}

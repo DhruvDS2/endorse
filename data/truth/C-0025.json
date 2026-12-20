@@ -2,6 +2,7 @@
   "case_id": "C-0025",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2026-12-28",
   "expected_changes": [
     {"type": "address", "street": "3818 Haring Rd Apt 214", "city": "Metairie", "state": "LA", "zip": "70006"}

@@ -2,6 +2,7 @@
   "case_id": "C-0015",
   "should_escalate": true,
   "escalate_reason": "lienholder_on_new_vehicle",
+  "expected_outcome": "escalate_rule",
   "expected_effective_date": "2026-12-22",
   "expected_changes": [
     {"type": "address", "street": "917 Hidden Creek Dr", "city": "Waco", "state": "TX", "zip": "76710"},

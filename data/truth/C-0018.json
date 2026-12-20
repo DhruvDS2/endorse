@@ -2,6 +2,7 @@
   "case_id": "C-0018",
   "should_escalate": true,
   "escalate_reason": "vin_check_digit_fails",
+  "expected_outcome": "escalate_rule",
   "expected_effective_date": "2026-12-14",
   "expected_changes": [
     {"type": "replace_vehicle", "old_vin": "", "old_year": 2012, "old_make": "Hyundai", "old_model": "Elantra", "new_vin": "5YFEPMAE3MP216370", "year": 2021, "make": "Toyota", "model": "Corolla", "has_lienholder": false}

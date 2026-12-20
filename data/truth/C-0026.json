@@ -2,6 +2,7 @@
   "case_id": "C-0026",
   "should_escalate": true,
   "escalate_reason": "conflicting_effective_dates",
+  "expected_outcome": "escalate_rule",
   "expected_effective_date": "2026-12-20",
   "expected_changes": [
     {"type": "address", "street": "6021 Shady Brook Ln", "city": "Frisco", "state": "TX", "zip": "75034"},

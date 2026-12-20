@@ -2,6 +2,7 @@
   "case_id": "C-0006",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2026-12-10",
   "expected_changes": [
     {"type": "replace_vehicle", "old_vin": "", "old_year": null, "old_make": "Nissan", "old_model": "Altima", "new_vin": "1HGCV1F30NA071482", "year": 2022, "make": "Honda", "model": "Accord", "has_lienholder": false}

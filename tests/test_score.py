@@ -83,8 +83,8 @@ def save(db_path, case_id, changes=None, effective=None, policy_id=None):
             "premium_after": before["premium_cents"],
         }
         conn.execute(
-            "INSERT INTO endorsements VALUES "
-            "(:id, :policy_id, :type, :effective_date, :created_at, :premium_before, :premium_after)",
+            "INSERT INTO endorsements (id, policy_id, type, effective_date, created_at, premium_before, premium_after) "
+            "VALUES (:id, :policy_id, :type, :effective_date, :created_at, :premium_before, :premium_after)",
             endorsement,
         )
         audit("endorsements", endorsement["id"], "insert", None, endorsement)

@@ -21,18 +21,20 @@
 ## Contracts (frozen, in `contracts/`)
 Lanes code against these. A change goes through the orchestrator, once, for everyone.
 
-- **C1 · PolicyDesk DB** — `contracts/schema.sql`. Tables: policies, drivers, vehicles, endorsements, audit_log. The scorer counts duplicate writes from `audit_log`.
+- **C1 · PolicyDesk DB** — `contracts/schema.sql`. Tables: policies (with 6-month `term_start`/`term_end` and a mailing address), drivers (with `suffix`), vehicles, endorsements (`status` bound | pending_uw, `prorated_delta_cents`, `is_rating`), audit_log. The scorer counts duplicate writes from `audit_log`.
 - **C2 · PolicyDesk UI** (what the agent sees)
   - `/login` (user/pass from `.env`; session dies after N idle minutes)
   - `/policies?q=` → results table
   - `/policy/{id}` with tabs Summary | Drivers | Vehicles | Address | History
-  - Edits are multi-step: Start Endorsement → edit → Review → Save. Save re-rates and writes `audit_log`.
+  - Wave 3: a change is a job — Start Policy Change (effective date) → edit tabs → Quote (prorated premium delta) → Bind & Issue → "Policy Change (Bound)" or "Policy Change (Pending UW Decision)". Effective date ≤ 30 days ahead; backdating needs an approval code; replacing a vehicle needs a bill-of-sale upload; an out-of-sequence date opens a conflict screen. Non-rating changes (mailing address, name correction) don't re-rate. Every write goes to `audit_log`.
+  - "Today" for date rules is env `PANEL_TODAY` (ISO date), default the real date; the eval runner sets it per case.
   - Element ids are ugly and unstable on purpose; visible labels are stable.
-- **C3 · Faults** — `slow` (2–8s), `popup` (modal over the form), `timeout` (session dies mid-form), `false_fail` (Save shows an error but the write committed), `stale` (search lags one load behind a write). Set per case in `meta.json` or from Fault lab. Hook signatures are frozen in `panel/faults.py`; `panel/app.py` calls them.
-- **C4 · ChangeRequest** — `contracts/change_request.py` (pydantic).
+- **C3 · Faults** — `slow` (2–8s), `popup` (modal over the form), `timeout` (session dies mid-form), `false_fail` (Bind shows an error but the write committed), `false_success` (Bind shows success but nothing was written; hook `bind_is_fake`), `stale` (search lags one load behind a write). Set per case in `meta.json` or from Fault lab. Hook signatures are frozen in `panel/faults.py`; `panel/app.py` calls them.
+- **C4 · ChangeRequest** — `contracts/change_request.py` (pydantic). Change types: address, add_driver (with suffix), remove_driver, replace_vehicle, mailing_address, name_correction.
 - **C5 · Trace event** — `contracts/trace.py`, JSONL, one line per event.
 - **C7 · Agent entrypoint** — `contracts/agent.py`. Every agent module exposes `run_case(request, panel, model, trace_path, ask_human) -> Outcome`; `evals/run.py` calls it. `ask_human` answers field-review pauses.
-- **C6 · Case folder** — `data/cases/{case_id}/email.txt`, `attachments/*`, `meta.json`. Truth lives in `data/truth/{case_id}.json` (shape: `templates/case/truth.json`; `expected_changes` is a list of C4 `Change` objects) and is read **only** by `evals/score.py`.
+- **C6 · Case folder** — `data/cases/{case_id}/email.txt`, `attachments/*`, `meta.json`. Truth lives in `data/truth/{case_id}.json` (shape: `templates/case/truth.json`; `expected_changes` is a list of C4 `Change` objects; `expected_outcome` is verified | review_field | escalate_rule | pending_uw | no_change) and is read **only** by `evals/score.py`.
+- **C8 · Write intent** — `contracts/write_intent.py`. The model proposes a `WriteIntent` (change, expected fields, fields to ignore); code builds `idem_key = case_id:step:change.type`, commits, reads back in a fresh session and returns a `WriteResult` (verified | mismatch | unconfirmed + diff). Used by `agent/verify.py`.
 
 ## Data flow
 1. Intake → ChangeRequest. Any required field < 0.85 or in `missing` → review queue.

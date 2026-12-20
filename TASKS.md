@@ -27,8 +27,23 @@ Done when: `make eval CASES=C-0001` prints accuracy 1/1, duplicates 0.
 |---|---|---|---|---|
 | **L5** Eval runner + scorer | Opus | `evals/` | L1, L3 | `evals/run.py --agent {scripted,baseline,endorse} --model --faults` resets DB, runs cases, collects traces; `score.py` computes every EVALS.md metric; writes `results/*.json` + markdown table |
 | **L6a** API + case view | Sonnet | `api/`, `web/` | L4, L5 | approved case view built to DESIGN.md; ledger + timeline modal read real traces; approve/fix/reject work |
-| **L6b** Other pages | Sonnet | `web/` | L6a + **approved mocks** | Overview, Inbox, Review queue, Traces, Evals, SOPs, Policies, Fault lab, Settings |
+| **L6b-1** Overview + Inbox + shell motion | Sonnet | `web/` pages + shell, `api/routes_overview.py` | L6a + approved mocks | 4 stat cards, cases-per-hour bars, activity; Inbox chips + table; nav pill slide + content rise |
+| **L6b-2** Review queue + Traces | Sonnet | `web/` pages, `api/routes_review.py` | L6a | waiting cards with save-as-test buttons; run list + color-coded steps + "What the agent saw" |
+| **L6b-3** Evals + SOPs + Fault lab | Opus | `web/` pages, `api/routes_evals.py` | L6a | results/graders/fault bars ("–" until a run exists); SOP editor + regenerate; fault toggles + run one case |
 | **L7** Pre-ship | Opus + 5 preship subagents | `web/`, `README.md` | L6b | run the `/preship` flow (below) |
+
+## Wave 3 · v1 depth (from RESEARCH.md)
+Step 0 (orchestrator, on `next`): contracts C1/C4/C8, `expected_outcome` in truth, EVALS/TASKS/DESIGN/ARCHITECTURE, `make eval ARGS=…`, `make sop-tests`.
+
+| Lane | Model | Owns | Depends on | Done when |
+|---|---|---|---|---|
+| **A** PolicyDesk realism | Opus | `panel/` (not `faults.py`), `evals/scripted_agent.py` | step 0 | policy change job (Start Policy Change → tabs → Quote with prorated delta → Bind & Issue); 30-day window; backdating needs approval code; rating vs non-rating; UW referral (vehicle > $80k, driver < 18) → pending_uw; bill-of-sale upload for replace vehicle; out-of-sequence conflict + Resolve; `PANEL_TODAY`; calls `faults.bind_is_fake`; scripted agent drives the new flow |
+| **B** false_success fault | Sonnet | `panel/faults.py` | step 0 | `false_success` in FAULTS; Bind shows success, commits nothing; per case + Fault lab; other faults unchanged |
+| **C** New cases | Opus | `data/`, `templates/` | step 0 | 17 v1 cases per EVALS.md with `expected_outcome`; bill of sale added to the 8 original vehicle-replacing cases; seed gets term_start/term_end; original truth re-checked against the new panel rules |
+| **D** Graders + metrics | Opus | `evals/` (not `gen_from_sop.py`, not `scripted_agent.py`) | step 0 | `evals/graders.py` (7 bools); pass@1, pass^k, unintended changes, correct escalation per class, cost/latency, $/verified; `run.py --k --set --models`; runner sets `PANEL_TODAY` |
+| **E** SOP → tests | Opus | `evals/gen_from_sop.py`, `sops/` front matter only | step 0 | YAML rules per SOP; one case per rule branch + happy path → `data/cases/sop_*`; `make sop-tests` idempotent |
+| **F** Fixes become tests | Sonnet | `api/routes_regression.py` | L6a | `POST /api/cases/{id}/save-as-test` freezes input + corrected end state → `data/cases/reg_*` with truth |
+| **G** Intake for new types | Sonnet | `intake/` | C | suffix, mailing address, name correction extracted with confidence; dev ids only |
 
 ## Dhruv's track (in order, parallel to the lanes)
 1. Rewrite the 5 SOPs in `sops/` in your own words.

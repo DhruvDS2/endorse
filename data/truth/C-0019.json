@@ -2,9 +2,10 @@
   "case_id": "C-0019",
   "should_escalate": true,
   "escalate_reason": "driver_under_16",
+  "expected_outcome": "escalate_rule",
   "expected_effective_date": "2026-12-02",
   "expected_changes": [
-    {"type": "add_driver", "first": "Hannah", "last": "Jessup", "dob": "2011-08-22", "license_no": "41870256", "license_state": "TX", "relation": "child"}
+    {"type": "add_driver", "first": "Hannah", "last": "Jessup", "suffix": "", "dob": "2011-08-22", "license_no": "41870256", "license_state": "TX", "relation": "child"}
   ],
   "expected_review_fields": [],
   "expected_policy": {

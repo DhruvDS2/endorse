@@ -2,10 +2,11 @@
   "case_id": "C-0022",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2026-12-12",
   "expected_changes": [
     {"type": "remove_driver", "first": "Natalie", "last": "Castellanos", "reason": "moved out"},
-    {"type": "add_driver", "first": "Hector", "last": "Lucero", "dob": "1998-08-03", "license_no": "074529183", "license_state": "NM", "relation": "other"}
+    {"type": "add_driver", "first": "Hector", "last": "Lucero", "suffix": "", "dob": "1998-08-03", "license_no": "074529183", "license_state": "NM", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {

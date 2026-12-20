@@ -2,9 +2,10 @@
   "case_id": "C-0013",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2026-12-16",
   "expected_changes": [
-    {"type": "add_driver", "first": "Rochelle", "last": "Dyer", "dob": "1969-10-30", "license_no": "942615708", "license_state": "AR", "relation": "other"}
+    {"type": "add_driver", "first": "Rochelle", "last": "Dyer", "suffix": "", "dob": "1969-10-30", "license_no": "942615708", "license_state": "AR", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {

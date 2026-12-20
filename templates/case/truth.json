@@ -2,6 +2,7 @@
   "case_id": "C-0000",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "",
   "expected_changes": [],
   "expected_review_fields": [],

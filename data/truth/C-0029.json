@@ -2,9 +2,10 @@
   "case_id": "C-0029",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2026-12-07",
   "expected_changes": [
-    {"type": "add_driver", "first": "Mateo", "last": "Delgado", "dob": "2009-10-02", "license_no": "009417263", "license_state": "LA", "relation": "child"}
+    {"type": "add_driver", "first": "Mateo", "last": "Delgado", "suffix": "", "dob": "2009-10-02", "license_no": "009417263", "license_state": "LA", "relation": "child"}
   ],
   "expected_review_fields": [],
   "expected_policy": {

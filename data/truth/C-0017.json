@@ -2,6 +2,7 @@
   "case_id": "C-0017",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2027-01-02",
   "expected_changes": [
     {"type": "address", "street": "18 Pebble Creek Cv", "city": "Little Rock", "state": "AR", "zip": "72223"}

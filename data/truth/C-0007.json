@@ -2,10 +2,11 @@
   "case_id": "C-0007",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2026-12-19",
   "expected_changes": [
     {"type": "address", "street": "4512 Cottonwood Bend Dr NE", "city": "Rio Rancho", "state": "NM", "zip": "87144"},
-    {"type": "add_driver", "first": "Ramona", "last": "Tafoya", "dob": "1949-07-21", "license_no": "019284537", "license_state": "NM", "relation": "other"}
+    {"type": "add_driver", "first": "Ramona", "last": "Tafoya", "suffix": "", "dob": "1949-07-21", "license_no": "019284537", "license_state": "NM", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {

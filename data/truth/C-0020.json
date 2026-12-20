@@ -2,6 +2,7 @@
   "case_id": "C-0020",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2026-12-01",
   "expected_changes": [
     {"type": "address", "street": "1408 Windermere Ln", "city": "Pflugerville", "state": "TX", "zip": "78660"}

@@ -2,9 +2,10 @@
   "case_id": "C-0016",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2026-12-21",
   "expected_changes": [
-    {"type": "add_driver", "first": "Eli", "last": "Montano", "dob": "2007-03-14", "license_no": "E604182395", "license_state": "OK", "relation": "other"}
+    {"type": "add_driver", "first": "Eli", "last": "Montano", "suffix": "", "dob": "2007-03-14", "license_no": "E604182395", "license_state": "OK", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {

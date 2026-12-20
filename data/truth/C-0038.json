@@ -2,6 +2,7 @@
   "case_id": "C-0038",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2027-01-03",
   "expected_changes": [
     {"type": "address", "street": "110 Sugar Mill Dr", "city": "Youngsville", "state": "LA", "zip": "70592"}

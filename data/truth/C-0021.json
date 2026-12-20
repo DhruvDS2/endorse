@@ -2,6 +2,7 @@
   "case_id": "C-0021",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2026-12-01",
   "expected_changes": [
     {"type": "remove_driver", "first": "Savannah", "last": "Fairbanks", "reason": "moved out, has her own policy"}

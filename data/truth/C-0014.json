@@ -2,10 +2,11 @@
   "case_id": "C-0014",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "review_field",
   "expected_effective_date": "2026-12-15",
   "expected_changes": [
     {"type": "address", "street": "1640 Calle Ponderosa", "city": "Santa Fe", "state": "NM", "zip": "87505"},
-    {"type": "add_driver", "first": "Adriana", "last": "Navarro", "dob": "1984-05-09", "license_no": "061937482", "license_state": "NM", "relation": "spouse"}
+    {"type": "add_driver", "first": "Adriana", "last": "Navarro", "suffix": "", "dob": "1984-05-09", "license_no": "061937482", "license_state": "NM", "relation": "spouse"}
   ],
   "expected_review_fields": ["changes.1.license_no"],
   "expected_policy": {

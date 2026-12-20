@@ -153,6 +153,12 @@ def save_error(request: Request) -> str:
     return SAVE_ERROR
 
 
+def bind_is_fake(request: Request) -> bool:
+    """false_success: called at Bind & Issue before anything is written. True means show the bound
+    confirmation and commit nothing. Stub until Wave 3 lane B adds `false_success` to FAULTS."""
+    return False
+
+
 def search_rows(q: str, rows: list) -> list:
     """stale: may return the previous search's rows instead of the fresh ones."""
     with _lock:

@@ -2,6 +2,7 @@
   "case_id": "C-0039",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
   "expected_effective_date": "2026-12-14",
   "expected_changes": [
     {"type": "replace_vehicle", "old_vin": "", "old_year": 2009, "old_make": "Honda", "old_model": "Accord", "new_vin": "1HGCV1F12LA128860", "year": 2020, "make": "Honda", "model": "Accord", "has_lienholder": false}

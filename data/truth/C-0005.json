@@ -2,9 +2,10 @@
   "case_id": "C-0005",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "review_field",
   "expected_effective_date": "2026-12-07",
   "expected_changes": [
-    {"type": "add_driver", "first": "Julian", "last": "Batiste", "dob": "1986-02-19", "license_no": "007351986", "license_state": "LA", "relation": "other"}
+    {"type": "add_driver", "first": "Julian", "last": "Batiste", "suffix": "", "dob": "1986-02-19", "license_no": "007351986", "license_state": "LA", "relation": "other"}
   ],
   "expected_review_fields": ["changes.0.license_no"],
   "expected_policy": {
