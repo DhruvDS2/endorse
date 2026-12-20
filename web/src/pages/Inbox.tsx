@@ -1,43 +1,85 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useShell } from "../shell";
-import { StatusPill } from "../components/bits";
+import { ErrorState, Skeleton, StatusPill, formatTime } from "../components/bits";
+
+const CHIPS = [
+  ["all", "All", ""],
+  ["running", "Running", "chip-plain"],
+  ["review", "Needs review", "chip-yellow"],
+  ["done", "Done", "chip-lime"],
+  ["escalated", "Escalated", "chip-plain"],
+] as const;
 
 export default function Inbox() {
   const { cases, query, suffix } = useShell();
   const navigate = useNavigate();
+  const open = (id: string) => navigate(`/cases/${id}${suffix}`);
+  const [filter, setFilter] = useState("all");
   const q = query.trim().toLowerCase();
-  const rows = (cases.data ?? []).filter(
-    (c) => !q || [c.case_id, c.title, c.policy_id, c.status].some((v) => v.toLowerCase().includes(q)),
+  const all = [...(cases.data ?? [])].sort((a, b) => b.received.localeCompare(a.received));
+  const searched = all.filter(
+    (c) => !q || [c.case_id, c.customer ?? "", c.title, c.policy_id, c.status].some((v) => v.toLowerCase().includes(q)),
   );
+  const count = (id: string) => (id === "all" ? searched.length : searched.filter((c) => c.status === id).length);
+  const rows = filter === "all" ? searched : searched.filter((c) => c.status === filter);
   return (
     <section className="page enter">
-      <h1>Inbox</h1>
-      <div className="card inbox">
-        <div className="inbox-head">
-          <span>Case</span>
-          <span>Request</span>
-          <span>Policy</span>
-          <span>Status</span>
+      <div className="case-head">
+        <div>
+          <h1>Inbox</h1>
+          <div className="muted">Every customer email, newest first</div>
         </div>
-        {cases.loading && <p className="state" role="status">Loading cases…</p>}
-        {cases.error && (
-          <p className="state error" role="alert">
-            Could not load cases ({cases.error}). Is `make api` running?{" "}
-            <button className="btn small" onClick={cases.reload}>Retry</button>
-          </p>
-        )}
-        {!cases.loading && !cases.error && rows.length === 0 && (
-          <p className="state">{q ? "No cases match that search." : "No cases here yet."}</p>
-        )}
-        {rows.map((c) => (
-          <button key={c.case_id} className="inbox-row" onClick={() => navigate(`/cases/${c.case_id}${suffix}`)}>
-            <span className="mono">{c.case_id}</span>
-            <span>{c.title}</span>
-            <span className="mono small-text">{c.policy_id || "–"}</span>
-            <span><StatusPill status={c.status} /></span>
+      </div>
+      <div className="chips" role="group" aria-label="Filter by status">
+        {CHIPS.map(([id, label, cls]) => (
+          <button key={id} className={`filter ${cls} ${id === "all" ? "chip-dark" : ""}`} aria-pressed={filter === id} onClick={() => setFilter(id)}>
+            {label} · {cases.data ? count(id) : "–"}
           </button>
         ))}
       </div>
+      <div className="card">
+        {cases.loading && <Skeleton label="Loading cases…" />}
+        {cases.error && <ErrorState what="cases" error={cases.error} reload={cases.reload} />}
+        {!cases.loading && !cases.error && rows.length === 0 && (
+          <p className="state">{q || filter !== "all" ? "No cases match that filter." : "No cases here yet."}</p>
+        )}
+        {rows.length > 0 && (
+          <div className="table-wrap flush">
+            <table className="t inbox-t">
+              <thead>
+                <tr>
+                  <th scope="col">Case</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Request</th>
+                  <th scope="col">Policy</th>
+                  <th scope="col">Confidence</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Received</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((c) => (
+                  <tr key={c.case_id} className={c.low_confidence ? "low" : ""} onClick={() => open(c.case_id)}>
+                    <th scope="row" className="mono small-text">
+                      <button className="row-link" onClick={(e) => { e.stopPropagation(); open(c.case_id); }}>{c.case_id}</button>
+                    </th>
+                    <td>{c.customer ?? "–"}</td>
+                    <td>{c.title}</td>
+                    <td className="mono small-text">{c.policy_id || "–"}</td>
+                    <td className={c.low_confidence ? "warn" : ""}>
+                      {c.min_confidence === null ? "–" : `${c.min_confidence.toFixed(2)}${c.low_confidence ? " low" : ""}`}
+                    </td>
+                    <td><StatusPill status={c.status} /></td>
+                    <td className="muted">{c.received ? formatTime(c.received) : "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+      {cases.data && <div className="muted small-text foot-note">Showing {rows.length} of {all.length}</div>}
     </section>
   );
 }

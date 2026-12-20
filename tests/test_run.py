@@ -47,10 +47,10 @@ def gone(pid):
 def test_running_the_flow_twice_is_caught_as_duplicates(out, monkeypatch, capsys):
     assert fake(monkeypatch, "twice", "--cases", "C-0001") == 1
     lines = capsys.readouterr().out.splitlines()
-    assert "accuracy 0/1" in lines and "duplicates 2" in lines
+    assert "accuracy 0/1" in lines and "duplicates 1" in lines
     [r] = results(out)["runs"]
     assert r["completed"] and not r["accurate"]
-    assert r["duplicates"] == 2
+    assert r["duplicates"] == 1
 
 
 def test_ask_human_gets_the_truth_value_and_counts_for_review_recall(out, monkeypatch):

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { CaseRow, Mode, RunRow, useFetch } from "./api";
 import { ShellContext } from "./shell";
@@ -36,7 +36,18 @@ function Sidebar({ cases }: { cases: CaseRow[] | null }) {
     Inbox: cases ? [cases.length, "lime"] : undefined,
     "Review queue": review ? [review, "yellow"] : undefined,
   };
-  const { search } = useLocation();
+  const { search, pathname } = useLocation();
+  const nav = useRef<HTMLElement>(null);
+  const [pill, setPill] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = nav.current?.querySelector<HTMLElement>("a.active");
+      setPill(el ? { top: el.offsetTop, left: el.offsetLeft, width: el.offsetWidth, height: el.offsetHeight } : null);
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [pathname]);
   return (
     <aside className="sidebar">
       <Link to="/overview" className="logo">
@@ -47,7 +58,8 @@ function Sidebar({ cases }: { cases: CaseRow[] | null }) {
         </span>
         Endorse
       </Link>
-      <nav className="nav" aria-label="Main">
+      <nav className="nav" aria-label="Main" ref={nav}>
+        {pill && <span className="nav-pill" aria-hidden="true" style={pill} />}
         {NAV.map((item) => {
           const b = badge[item.label];
           const pill = b && <span className={`badge ${b[1]}`}>{b[0]}</span>;
@@ -122,6 +134,7 @@ function Topbar({ mode, run, query, setQuery, setParams }: {
 
 export default function App() {
   const [params, setParams] = useSearchParams();
+  const { pathname } = useLocation();
   const [query, setQuery] = useState("");
   const mode: Mode = params.get("mode") === "eval" ? "eval" : "live";
   const run = params.get("run") ?? "";
@@ -136,6 +149,7 @@ export default function App() {
         <Sidebar cases={cases.data} />
         <div className="main">
           <Topbar mode={mode} run={run} query={query} setQuery={setQuery} setParams={setSource} />
+          <div key={pathname} className="strip" aria-hidden="true" />
           <Routes>
             <Route path="/" element={<Navigate to="/overview" replace />} />
             <Route path="/overview" element={<Overview />} />
