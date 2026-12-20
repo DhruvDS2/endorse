@@ -23,6 +23,7 @@ CASES_DIR = ROOT / "data" / "cases"
 RESULTS_DIR = ROOT / "results"
 DB_PATH = ROOT / "data" / "endorse.db"
 INTAKE_ROOT = ROOT / "data" / "runs" / "intake"
+SEED_PATH = ROOT / "data" / "seed" / "policies.json"
 
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
 TITLES = {
@@ -217,14 +218,22 @@ def review_state(case_id):
     return {"action": row[0], "state": row[1], "fields": json.loads(row[2]), "note": row[3], "ts": row[4]}
 
 
+def customers():
+    return {p["id"]: p["insured_name"] for p in read_json(SEED_PATH) or []}
+
+
 def status_of(row, request, review):
+    if review and review["state"] == "rejected":
+        return "rejected"
     if row:
         if row["status"] in ("error", "crash", "timeout"):
             return "failed"
         if row["status"] == "escalated":
             return "escalated" if review else "review"
         return "done" if row["status"] == "done" else "failed"
-    if request and low_fields(request) and not review:
+    if review:
+        return "waiting for agent"
+    if request and low_fields(request):
         return "review"
     return "not run"
 
@@ -233,6 +242,7 @@ def case_summary(case_id, run, request):
     meta = read_json(CASES_DIR / case_id / "meta.json")
     row = run_row(run, case_id)
     review = review_state(case_id)
+    policy_id = request.policy_id if request else (meta or {}).get("policy_id", "")
     try:
         received = parse_email(case_id)["date"]
     except OSError:
@@ -240,7 +250,10 @@ def case_summary(case_id, run, request):
     return {
         "case_id": case_id,
         "title": title_of(request, meta),
-        "policy_id": request.policy_id if request else (meta or {}).get("policy_id", ""),
+        "policy_id": policy_id,
+        "customer": customers().get(policy_id),
+        "min_confidence": min(request.confidence.values(), default=None) if request else None,
+        "low_confidence": bool(low_fields(request)),
         "status": status_of(row, request, review),
         "received": received,
     }
@@ -256,6 +269,11 @@ def runs():
     return list_runs()
 
 
+def live_cases():
+    ids = sorted(p.name for p in CASES_DIR.iterdir() if p.is_dir()) if CASES_DIR.is_dir() else []
+    return [case_summary(i, None, load_request(i, None)) for i in ids]
+
+
 @app.get("/api/cases")
 def cases(mode: Literal["live", "eval"] = "live", run: str | None = None):
     if mode == "eval":
@@ -264,8 +282,7 @@ def cases(mode: Literal["live", "eval"] = "live", run: str | None = None):
             return []
         ids = list(dict.fromkeys(r["case_id"] for r in data["runs"]))
         return [case_summary(i, data, load_request(i, data)) for i in ids if (CASES_DIR / i).is_dir()]
-    ids = sorted(p.name for p in CASES_DIR.iterdir() if p.is_dir()) if CASES_DIR.is_dir() else []
-    return [case_summary(i, None, load_request(i, None)) for i in ids]
+    return live_cases()
 
 
 def snapshot_run(mode, run):

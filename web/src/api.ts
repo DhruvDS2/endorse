@@ -9,8 +9,22 @@ export interface CaseRow {
   case_id: string;
   title: string;
   policy_id: string;
+  customer: string | null;
+  min_confidence: number | null;
+  low_confidence: boolean;
   status: string;
   received: string;
+}
+
+export interface OverviewData {
+  range: string;
+  unit: "hour" | "day";
+  handled: { percent: number | null; handled: number; closed: number };
+  duplicates: { count: number | null; run: string | null; recoveries: number | null };
+  review: { count: number; oldest: string | null };
+  cost: { usd: number | null; per_case: number | null; cap: number };
+  bars: { label: string; done: number; recovered: number; review: number }[] | null;
+  activity: { ts: string; case_id: string; tone: string; text: string; detail: string }[];
 }
 
 export interface RunRow {
