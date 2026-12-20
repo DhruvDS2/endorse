@@ -220,10 +220,9 @@ def test_no_duplicate_endorsement_passes_on_one_bind(desk):
 def test_no_duplicate_endorsement_fails_when_the_change_is_bound_twice(desk):
     desk.set_policy(**NEW_HOME)
     desk.bind()
-    desk.set_policy(**NEW_HOME)
     desk.bind()
     run = run_of(desk)
-    assert graders.count_duplicates(run.audit, run.start) == 2
+    assert graders.count_duplicates(run.audit, run.start) == 1
     assert not graders.no_duplicate_endorsement(run, truth(policy=NEW_HOME), META)
 
 

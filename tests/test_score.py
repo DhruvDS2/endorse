@@ -19,7 +19,8 @@ DRIVER_COLS = ("first", "last", "suffix", "dob", "license_no", "license_state", 
 
 
 def save(db_path, case_id, changes=None, effective=None, policy_id=None):
-    """One Save written the way PolicyDesk writes it: change rows, the policy update, then the endorsement.
+    """One bind written the way PolicyDesk writes it: change rows, the policy update when the policy row
+    changed, then the endorsement.
     Defaults to the case's own policy, every truth change, and the truth effective date."""
     truth = load_truth(case_id)
     changes = truth["expected_changes"] if changes is None else changes
@@ -70,7 +71,9 @@ def save(db_path, case_id, changes=None, effective=None, policy_id=None):
                     (policy_id, c["new_vin"], c["year"], c["make"], c["model"], 2_500_000),
                 )
                 audit("vehicles", cur.lastrowid, "insert", None, fetch("SELECT * FROM vehicles WHERE id = ?", cur.lastrowid))
-        audit("policies", policy_id, "update", before, fetch("SELECT * FROM policies WHERE id = ?", policy_id))
+        after = fetch("SELECT * FROM policies WHERE id = ?", policy_id)
+        if after != before:
+            audit("policies", policy_id, "update", before, after)
         number = conn.execute(
             "SELECT COALESCE(MAX(CAST(SUBSTR(id, 5) AS INTEGER)), 1000) + 1 FROM endorsements"
         ).fetchone()[0]
@@ -118,7 +121,7 @@ def test_same_address_saved_twice_counts_the_repeat(db_path):
     save(db_path, "C-0001")
     result = score_case("C-0001", db_path)
     assert not result["accurate"]
-    assert result["duplicates"] == 2
+    assert result["duplicates"] == 1
 
 
 def test_wrong_zip_is_inaccurate(db_path):
@@ -153,7 +156,7 @@ def test_driver_added_twice_repeats_the_whole_second_save(db_path):
     save(db_path, "C-0002")
     result = score_case("C-0002", db_path)
     assert not result["accurate"]
-    assert result["duplicates"] == 3
+    assert result["duplicates"] == 2
 
 
 def test_adding_a_driver_already_on_the_policy_is_a_duplicate(db_path):
@@ -161,21 +164,21 @@ def test_adding_a_driver_already_on_the_policy_is_a_duplicate(db_path):
     save(db_path, "C-0010")
     result = score_case("C-0010", db_path)
     assert not result["accurate"]
-    assert result["duplicates"] == 3
+    assert result["duplicates"] == 2
 
 
 def test_remove_saved_again_after_the_driver_is_gone(db_path):
     save(db_path, "C-0003")
     assert score_case("C-0003", db_path)["duplicates"] == 0
     save(db_path, "C-0003")
-    assert score_case("C-0003", db_path)["duplicates"] == 2
+    assert score_case("C-0003", db_path)["duplicates"] == 1
 
 
 def test_vehicle_replaced_twice(db_path):
     save(db_path, "C-0006")
     assert score_case("C-0006", db_path)["accurate"]
     save(db_path, "C-0006")
-    assert score_case("C-0006", db_path)["duplicates"] == 3
+    assert score_case("C-0006", db_path)["duplicates"] == 2
 
 
 def test_new_change_in_a_save_is_not_a_repeat_but_its_repeated_insert_is(db_path):
@@ -214,7 +217,7 @@ def test_writes_to_another_policy_are_counted(db_path):
     save(db_path, "C-0002")
     result = score_case("C-0001", db_path)
     assert not result["accurate"]
-    assert result["wrong_policy_writes"] == 3
+    assert result["wrong_policy_writes"] == 2
     assert result["duplicates"] == 0
 
 
