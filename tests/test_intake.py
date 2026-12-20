@@ -319,16 +319,18 @@ def test_tool_schema_and_prompt_cover_new_types():
 def test_add_driver_name_in_correction_fields_is_recovered():
     from intake.extract import SYSTEM, tool_schema
 
-    driver = {"type": "add_driver", "driver_first": "Ramona", "driver_last": "Tafoya", "dob": "1949-07-21",
-              "license_no": "019284537", "license_state": "NM", "relation": "other"}
+    driver = {"type": "add_driver", "driver_first": "Avery", "driver_last": "Quill", "dob": "1950-02-03",
+              "license_no": "11223344", "license_state": "TX", "relation": "other"}
     data = base([driver])
     data["confidence"].update({"changes.0.driver_first": 0.97, "changes.0.driver_last": 0.96})
+    sent = {**data["confidence"]}
     request = run(C1, data)
-    assert (request.changes[0].first, request.changes[0].last) == ("Ramona", "Tafoya")
+    assert (request.changes[0].first, request.changes[0].last) == ("Avery", "Quill")
     assert "changes.0.first" not in request.missing and "changes.0.last" not in request.missing
     assert request.confidence["changes.0.first"] == 0.97
-    removal = run(C1, base([{"type": "remove_driver", "driver_first": "Elliot", "driver_last": "Whitcombe"}]))
-    assert (removal.changes[0].first, removal.changes[0].last) == ("Elliot", "Whitcombe")
+    assert data["confidence"] == sent
+    removal = run(C1, base([{"type": "remove_driver", "driver_first": "Jordan", "driver_last": "Pell"}]))
+    assert (removal.changes[0].first, removal.changes[0].last) == ("Jordan", "Pell")
     change = tool_schema()["input_schema"]["properties"]["changes"]["items"]["properties"]
     assert "name_correction only" in change["driver_first"]["description"]
     assert "add_driver and remove_driver put the driver's name in first and last" in SYSTEM

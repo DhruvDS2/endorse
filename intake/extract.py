@@ -209,7 +209,7 @@ def build_request(case_id, data, sent_date, attachments=()):
     if not effective and sent_date and raw_changes and all(c["type"] == "address" for c in raw_changes):
         effective = sent_date
 
-    given = data.get("confidence") or {}
+    given = dict(data.get("confidence") or {})
     confidence = {}
     old_paths = {f"changes.{i}.{name}" for i, c in enumerate(raw_changes) if c["type"] == "replace_vehicle"
                  for name in OLD_VEHICLE}
