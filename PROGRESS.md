@@ -17,3 +17,15 @@
 | 2026-12-19 | L6a API + case view | done | #10, #12 | FastAPI :8002 + React/Vite shell, Inbox list, case view per approved mock, ledger + timeline modal, approve/fix/reject stored. #12 restored test fixtures that an unanchored .gitignore hid |
 | 2026-12-19 | eval snapshots | done | #13 | results rows carry policy_before/policy_after for the case view. Suite 300 passed |
 | 2026-12-19 | intake live run 2 (dev) | reported | – | after C4: field accuracy 172/174, confident errors 0, review recall 2/2, cases sent to review 10/20 (expected 2), $0.22. 6 of the 8 needless reviews are correct values the model rates 0.6–0.8 |
+| 2026-12-19 | L6a timeline fix | done | #14 | case timeline always starts with the intake step; list/detail status agree |
+| 2026-12-19 | L6b prep + pages | done | #15, #16, #17, #27, #28 | route/page stubs; Review queue + Traces; Overview + Inbox + nav pill/content motion; Evals + SOPs + Fault lab (paid runs need confirm_paid); sidebar fixed at 375px |
+| 2026-12-19 | W3 step 0 | done | – | contracts C1/C4/C8, expected_outcome, docs, RESEARCH.md; later: seed endorsements, C4 approval_code + documents, C5 rules field |
+| 2026-12-19 | W3-F save as test | done | #18 | reviewer fix/approve/reject → data/cases/reg_* with truth |
+| 2026-12-19 | W3-A PolicyDesk realism | done | #19 | Start Policy Change → Quote (prorated) → Bind & Issue; 30-day window, UW approval codes, UW referral (> $80k, driver < 18), bill of sale, out-of-sequence + Resolve, PANEL_TODAY |
+| 2026-12-19 | W3-D graders + metrics | done | #20, #24 | 7 graders, pass@1, pass^k, --k --set --models, PANEL_TODAY per case; #24 made run tests ignore a local WORKER_MODEL |
+| 2026-12-19 | W3-B false_success | done | #22 | Bind shows success, writes nothing; per case + Fault lab |
+| 2026-12-19 | W3-C cases | done | #23 | 17 new cases (57); bill of sale on 10 originals; C-0020/21/36 → escalate_rule, C-0029 → pending_uw |
+| 2026-12-19 | W3-E SOP → tests | done | #21 | YAML rules in 5 SOPs (51 rules) → 56 generated sop_* cases; `make sop-tests` idempotent |
+| 2026-12-19 | W3-G intake new types | done | #25 | suffix, mailing address, name correction, approval code, bill-of-sale documents |
+| 2026-12-19 | W3-H manual + retrieval | done | #26 | 16k-word servicing manual, 6 overrides; SQLite BM25 + bge-small hybrid retrieve(); 6 buried-rule cases (63 total); cited_correct_rule grader; recall@3 6/6 but reviewer judges it easy (state name + a hard-coded value band in queries, BM25 alone also 6/6) |
+| 2026-12-19 | Wave 3 done | ready | – | make test 869 passed; `make eval ARGS="--set original --k 1"` runs all 40 end to end (scripted: 1/40, others "no scripted request"); check-attribution empty |
