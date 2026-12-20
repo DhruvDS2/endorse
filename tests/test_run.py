@@ -142,6 +142,7 @@ def test_sets_pick_cases_by_id(tmp_path, monkeypatch):
     assert run.case_set("all") == ["C-0001", "C-0040", "C-0041"]
     assert run.case_set("sop") == ["sop_add_driver_1"]
     assert run.case_set("regression") == ["reg_C-0002"]
+    assert [run.split_of(c) for c in ("C-0041", "reg_C-0002", "sop_combined_driver_16_to_17")] == ["dev", "test", "test"]
 
 
 def test_cases_and_set_together_is_an_error(capsys):

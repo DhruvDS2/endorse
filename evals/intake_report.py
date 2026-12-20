@@ -7,8 +7,8 @@ from evals.score import score_intake
 
 
 def split_of(case_id):
-    """Odd trailing number = dev, even = test. Ids with no trailing number are test: never tune on them."""
-    number = re.search(r"(\d+)$", case_id)
+    """Odd case number = dev, even = test (C-0001, reg_C-0002). Ids without one, like sop_*, are test."""
+    number = re.search(r"C-(\d+)$", case_id)
     return "dev" if number and int(number[1]) % 2 else "test"
 
 
