@@ -1,6 +1,6 @@
 """Verification ledger derived from C5 trace events, by kind and order only."""
 
-SAVE_WORDS = ("save",)
+SAVE_WORDS = ("save", "bind")
 
 
 def is_write(event):

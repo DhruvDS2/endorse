@@ -1,19 +1,25 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { CaseRow, Mode, RunRow, useFetch } from "./api";
 import { ShellContext } from "./shell";
 import Inbox from "./pages/Inbox";
 import CaseView from "./pages/CaseView";
+import Overview from "./pages/Overview";
+import ReviewQueue from "./pages/ReviewQueue";
+import Traces from "./pages/Traces";
+import Evals from "./pages/Evals";
+import Sops from "./pages/Sops";
+import FaultLab from "./pages/FaultLab";
 
 const NAV = [
-  { label: "Overview", icon: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" },
+  { label: "Overview", to: "/overview", icon: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" },
   { label: "Inbox", to: "/inbox", icon: "M3 13l3-8h12l3 8v6H3zM3 13h5l1 2h6l1-2h5" },
-  { label: "Review queue", icon: "M12 3a9 9 0 100 18 9 9 0 000-18zM8 12l3 3 5-6" },
-  { label: "Traces", icon: "M3 12h4l3-7 4 14 3-7h4" },
-  { label: "Evals", icon: "M4 20V10M10 20V4M16 20v-7M22 20H2" },
-  { label: "SOPs", icon: "M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3" },
+  { label: "Review queue", to: "/review", icon: "M12 3a9 9 0 100 18 9 9 0 000-18zM8 12l3 3 5-6" },
+  { label: "Traces", to: "/traces", icon: "M3 12h4l3-7 4 14 3-7h4" },
+  { label: "Evals", to: "/evals", icon: "M4 20V10M10 20V4M16 20v-7M22 20H2" },
+  { label: "SOPs", to: "/sops", icon: "M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3" },
   { label: "Policies", icon: "M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" },
-  { label: "Fault lab", icon: "M13 2L4 14h7l-1 8 9-12h-7z" },
+  { label: "Fault lab", to: "/faults", icon: "M13 2L4 14h7l-1 8 9-12h-7z" },
 ];
 
 function Icon({ d }: { d: string }) {
@@ -30,10 +36,21 @@ function Sidebar({ cases }: { cases: CaseRow[] | null }) {
     Inbox: cases ? [cases.length, "lime"] : undefined,
     "Review queue": review ? [review, "yellow"] : undefined,
   };
-  const { search } = useLocation();
+  const { search, pathname } = useLocation();
+  const nav = useRef<HTMLElement>(null);
+  const [pill, setPill] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = nav.current?.querySelector<HTMLElement>("a.active");
+      setPill(el ? { top: el.offsetTop, left: el.offsetLeft, width: el.offsetWidth, height: el.offsetHeight } : null);
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [pathname]);
   return (
     <aside className="sidebar">
-      <Link to="/inbox" className="logo">
+      <Link to="/overview" className="logo">
         <span className="logo-mark">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M5 10.5l3 3L15 6.5" stroke="#111" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -41,7 +58,8 @@ function Sidebar({ cases }: { cases: CaseRow[] | null }) {
         </span>
         Endorse
       </Link>
-      <nav className="nav" aria-label="Main">
+      <nav className="nav" aria-label="Main" ref={nav}>
+        {pill && <span className="nav-pill" aria-hidden="true" style={pill} />}
         {NAV.map((item) => {
           const b = badge[item.label];
           const pill = b && <span className={`badge ${b[1]}`}>{b[0]}</span>;
@@ -116,6 +134,7 @@ function Topbar({ mode, run, query, setQuery, setParams }: {
 
 export default function App() {
   const [params, setParams] = useSearchParams();
+  const { pathname } = useLocation();
   const [query, setQuery] = useState("");
   const mode: Mode = params.get("mode") === "eval" ? "eval" : "live";
   const run = params.get("run") ?? "";
@@ -130,11 +149,18 @@ export default function App() {
         <Sidebar cases={cases.data} />
         <div className="main">
           <Topbar mode={mode} run={run} query={query} setQuery={setQuery} setParams={setSource} />
+          <div key={pathname} className="strip" aria-hidden="true" />
           <Routes>
-            <Route path="/" element={<Inbox />} />
+            <Route path="/" element={<Navigate to="/overview" replace />} />
+            <Route path="/overview" element={<Overview />} />
             <Route path="/inbox" element={<Inbox />} />
             <Route path="/cases/:id" element={<CaseView />} />
-            <Route path="*" element={<Navigate to="/inbox" replace />} />
+            <Route path="/review" element={<ReviewQueue />} />
+            <Route path="/traces" element={<Traces />} />
+            <Route path="/evals" element={<Evals />} />
+            <Route path="/sops" element={<Sops />} />
+            <Route path="/faults" element={<FaultLab />} />
+            <Route path="*" element={<Navigate to="/overview" replace />} />
           </Routes>
         </div>
       </div>
