@@ -370,3 +370,9 @@ def review(case_id: str, body: Review):
             (case_id, action, state, json.dumps(body.fields), body.note, datetime.now(timezone.utc).isoformat()),
         )
     return review_state(case_id)
+
+
+from api import routes_evals, routes_overview, routes_regression, routes_review  # noqa: E402
+
+for module in (routes_overview, routes_review, routes_evals, routes_regression):
+    app.include_router(module.router)
