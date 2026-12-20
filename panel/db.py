@@ -29,11 +29,14 @@ def reset(path=None):
             policy = dict(policy)
             drivers = policy.pop("drivers", [])
             vehicles = policy.pop("vehicles", [])
+            endorsements = policy.pop("endorsements", [])
             _insert(conn, "policies", policy)
             for driver in drivers:
                 _insert(conn, "drivers", {**driver, "policy_id": policy["id"]})
             for vehicle in vehicles:
                 _insert(conn, "vehicles", {**vehicle, "policy_id": policy["id"]})
+            for endorsement in endorsements:
+                _insert(conn, "endorsements", {**endorsement, "policy_id": policy["id"]})
         conn.commit()
     finally:
         conn.close()
