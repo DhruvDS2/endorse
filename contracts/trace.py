@@ -15,3 +15,4 @@ class TraceEvent(BaseModel):
     tokens: int = 0
     cost_usd: float = 0.0
     ok: bool = True
+    rules: list[str] = []   # servicing-manual section ids cited by a decide event, e.g. ["§4.3", "§9.2"]

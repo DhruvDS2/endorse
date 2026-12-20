@@ -44,6 +44,7 @@ Step 0 (orchestrator, on `next`): contracts C1/C4/C8, `expected_outcome` in trut
 | **E** SOP → tests | Opus | `evals/gen_from_sop.py`, `sops/` front matter only | step 0 | YAML rules per SOP; one case per rule branch + happy path → `data/cases/sop_*`; `make sop-tests` idempotent |
 | **F** Fixes become tests | Sonnet | `api/routes_regression.py` | L6a | `POST /api/cases/{id}/save-as-test` freezes input + corrected end state → `data/cases/reg_*` with truth |
 | **G** Intake for new types | Sonnet | `intake/` | C | suffix, mailing address, name correction extracted with confidence; dev ids only |
+| **H** Servicing manual + rule retrieval | Opus | `rules/`, `data/manual/`, new cases C-0058…C-0063, `required_rules` in truth, grader `cited_correct_rule` | C, D, E (phase 2) | ~40-page fictional Lone Star Mutual Servicing Manual (§1 eligibility … §9 state supplements for TX, OK, LA, AR, NM) with 4–6 overrides of `sops/`; `rules/index.py` hybrid BM25 + local bge-small embeddings in SQLite (`make rules-index`); `rules/retrieve.py` `retrieve(change_request, k=3)` (pure, no LLM); 6 buried-rule cases; retrieval_recall@3 metric; `agent/planner.py` (Dhruv) calls `rules.retrieve()` |
 
 ## Dhruv's track (in order, parallel to the lanes)
 1. Rewrite the 5 SOPs in `sops/` in your own words.

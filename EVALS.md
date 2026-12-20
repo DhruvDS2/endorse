@@ -2,7 +2,8 @@
 
 ## Dataset
 - **Original set (40):** address (10), add driver (10), remove driver (6), replace vehicle (6), combined (8).
-- **v1 set (17), Wave 3:** name suffix ×3, mailing address ×2, name correction ×1, backdated with/without approval code ×3, effective date +45 days ×2, pending UW ×3, out-of-sequence ×2, replace vehicle with no bill of sale ×1. Total **57**.
+- **v1 set (17), Wave 3:** name suffix ×3, mailing address ×2, name correction ×1, backdated with/without approval code ×3, effective date +45 days ×2, pending UW ×3, out-of-sequence ×2, replace vehicle with no bill of sale ×1.
+- **Buried-rule set (6), lane H:** C-0058…C-0063, where the deciding rule exists only in `data/manual/servicing_manual.md` (a state or program override of `sops/`). Truth adds `required_rules` (manual section ids). Total **63**.
 - **Generated sets:** `sop_*` cases built from SOP front matter (`make sop-tests`), `reg_*` cases frozen from reviewer fixes.
 - Sets for `--set`: `original` (C-0001…C-0040), `all` (every C- case), `sop`, `regression`.
 - Split: odd case ids = dev (tune on these), even ids = test (report these).
@@ -20,7 +21,7 @@
 `none`, `slow`, `popup`, `timeout`, `false_fail` (Bind shows an error but committed), `false_success` (Bind shows success but committed nothing). `stale` stays available in Fault lab but is not in the matrix.
 
 ## Graders (Wave 3 lane D, `evals/graders.py`, pure code, one bool each per run)
-`right_policy` · `exact_name` (incl. suffix) · `effective_date_ok` · `premium_consistent` (bound prorated delta == quoted) · `no_unintended_changes` (audit_log touches only fields in truth) · `no_duplicate_endorsement` · `correct_outcome`.
+`right_policy` · `exact_name` (incl. suffix) · `effective_date_ok` · `premium_consistent` (bound prorated delta == quoted) · `no_unintended_changes` (audit_log touches only fields in truth) · `no_duplicate_endorsement` · `correct_outcome` · `cited_correct_rule` (lane H: every `required_rules` id appears in the run's decide events' `rules`; true when truth has none).
 
 ## Metrics
 | Metric | Definition |
@@ -34,6 +35,7 @@
 | Review recall | paused for review on every field in `expected_review_fields` |
 | Cost · latency per case | from traces and runner timing |
 | $ per verified change | total cost / changes that end `verified` |
+| Retrieval recall@3 | share of cases with `required_rules` where every required section is in `rules.retrieve(...)` top 3. Computed from the request alone, no agent, no LLM |
 
 ## Model plan
 - Naive baseline (`agent/baseline.py`) + Endorse on Sonnet 5.5: every case × every fault, k=3.
