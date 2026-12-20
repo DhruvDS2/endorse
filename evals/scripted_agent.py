@@ -4,6 +4,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from contracts.agent import Outcome
 from contracts.change_request import AddressChange, ChangeRequest
 from contracts.trace import TraceEvent
 
@@ -16,6 +17,14 @@ REQUESTS = {
         changes=[AddressChange(type="address", street="1290 Larkspur Ln", city="Georgetown", state="TX", zip="78628")],
     ),
 }
+
+
+def run_case(request, panel, model, trace_path, ask_human):
+    scripted = REQUESTS.get(request.case_id)
+    if scripted is None:
+        return Outcome(status="error", reason="no scripted request")
+    endorsement_id = run(scripted, panel.base_url, panel.user, panel.password, trace_path)
+    return Outcome(status="done", reason=f"saved {endorsement_id}")
 
 
 def run(request, base_url, user, password, trace_path):

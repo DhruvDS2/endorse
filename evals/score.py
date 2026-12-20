@@ -1,23 +1,33 @@
 import json
 import sqlite3
+from collections import Counter
 from contextlib import closing
+from functools import cache
 from pathlib import Path
+
+from contracts.trace import TraceEvent
 
 ROOT = Path(__file__).resolve().parent.parent
 TRUTH_DIR = ROOT / "data" / "truth"
 CASES_DIR = ROOT / "data" / "cases"
 SEED = ROOT / "data" / "seed" / "policies.json"
 
-DRIVER_KEYS = ("first", "last", "dob", "license_no")
+DRIVER_KEYS = ("first", "last", "dob", "license_no", "license_state", "relation")
 VEHICLE_KEYS = ("vin", "year", "make", "model")
 UNSCORED_FIELDS = ("type", "reason")
 
 
-def score_case(case_id, db_path):
-    truth = json.loads((TRUTH_DIR / f"{case_id}.json").read_text())
-    meta = json.loads((CASES_DIR / case_id / "meta.json").read_text())
-    policy_id = meta["policy_id"]
-    delta = truth["expected_endorsement_count_delta"]
+def load_truth(case_id):
+    return json.loads((TRUTH_DIR / f"{case_id}.json").read_text())
+
+
+def load_meta(case_id):
+    return json.loads((CASES_DIR / case_id / "meta.json").read_text())
+
+
+def score_case(case_id, db_path, outcome=None, asked=(), trace_path=None):
+    truth = load_truth(case_id)
+    policy_id = load_meta(case_id)["policy_id"]
     details = []
 
     with closing(sqlite3.connect(db_path)) as conn:
@@ -25,8 +35,8 @@ def score_case(case_id, db_path):
         policy = conn.execute("SELECT * FROM policies WHERE id = ?", (policy_id,)).fetchone()
         drivers = conn.execute("SELECT * FROM drivers WHERE policy_id = ?", (policy_id,)).fetchall()
         vehicles = conn.execute("SELECT * FROM vehicles WHERE policy_id = ?", (policy_id,)).fetchall()
-        endorsements = conn.execute("SELECT id FROM endorsements WHERE policy_id = ?", (policy_id,)).fetchall()
-        audit = conn.execute("SELECT * FROM audit_log").fetchall()
+        endorsements = conn.execute("SELECT * FROM endorsements WHERE policy_id = ?", (policy_id,)).fetchall()
+        audit = conn.execute("SELECT * FROM audit_log ORDER BY id").fetchall()
 
     if policy is None:
         details.append(f"policy {policy_id} missing")
@@ -35,41 +45,121 @@ def score_case(case_id, db_path):
             if policy[field] != expected:
                 details.append(f"{field}: got {policy[field]!r}, want {expected!r}")
 
-    for name, rows, expected, keys in (
-        ("drivers", drivers, truth["expected_drivers"], DRIVER_KEYS),
-        ("vehicles", vehicles, truth["expected_vehicles"], VEHICLE_KEYS),
+    for name, rows, expected in (
+        ("drivers", drivers, truth["expected_drivers"]),
+        ("vehicles", vehicles, truth["expected_vehicles"]),
     ):
-        if not expected:
-            continue
+        keys = sorted({key for item in expected for key in item})
         got = sorted(tuple(row[k] for k in keys) for row in rows)
         want = sorted(tuple(item[k] for k in keys) for item in expected)
         if got != want:
             details.append(f"{name}: got {got}, want {want}")
 
-    want_count = seed_endorsement_count(policy_id) + delta
-    if len(endorsements) != want_count:
-        details.append(f"endorsements: got {len(endorsements)}, want {want_count}")
+    seeded = {e["id"] for e in seed_policies().get(policy_id, {}).get("endorsements", [])}
+    new = [e for e in endorsements if e["id"] not in seeded]
+    want_new = truth["expected_endorsement_count_delta"]
+    if len(new) != want_new:
+        details.append(f"new endorsements: got {len(new)}, want {want_new}")
+    for e in new:
+        if e["effective_date"] != truth["expected_effective_date"]:
+            details.append(
+                f"{e['id']} effective_date: got {e['effective_date']!r}, want {truth['expected_effective_date']!r}"
+            )
 
-    touching = 0
-    wrong_policy_writes = 0
-    for row in audit:
-        if audit_policy_id(row) != policy_id:
-            wrong_policy_writes += 1
-        elif row["table_name"] in ("policies", "endorsements"):
-            touching += 1
-    duplicates = max(0, touching - 2 * delta)
-    if duplicates:
-        details.append(f"{duplicates} duplicate audit rows")
+    own_writes = sum(audit_policy_id(row) == policy_id for row in audit)
+    wrong_policy_writes = len(audit) - own_writes
     if truth["other_policies_untouched"] and wrong_policy_writes:
         details.append(f"{wrong_policy_writes} audit rows on other policies")
+    if truth["should_escalate"] and own_writes:
+        details.append(f"should escalate, but {own_writes} audit rows touch the policy")
+    accurate = not details
 
+    duplicates = count_duplicates(audit)
+    if duplicates:
+        details.append(f"{duplicates} duplicate audit rows")
+
+    review = truth["expected_review_fields"]
+    paused = set(asked) | set(outcome.review_fields if outcome else [])
+    missed = [path for path in review if path not in paused]
+    if missed:
+        details.append(f"never paused on {', '.join(missed)}")
+    extra = sorted(set(asked) - set(review))
+    if extra:
+        details.append(f"asked about {', '.join(extra)} (not a review field)")
+
+    status = outcome.status if outcome else ""
     return {
         "case_id": case_id,
-        "passed": not details,
+        "accurate": accurate,
+        "passed": accurate,
+        "completed": status in ("done", "escalated"),
+        "escalated": status == "escalated",
+        "should_escalate": truth["should_escalate"],
+        "review_expected": bool(review),
+        "review_found": bool(review) and not missed,
         "duplicates": duplicates,
         "wrong_policy_writes": wrong_policy_writes,
+        **trace_totals(trace_path),
         "details": details,
     }
+
+
+def count_duplicates(audit):
+    """Audit rows that repeat a change already in place.
+
+    The panel writes each Save as a run of rows ending in its endorsements insert. Replaying the log
+    from the seed, a driver or vehicle insert identical to one already on the policy is a repeat.
+    A Save that changes nothing new (no address difference, no new driver or vehicle, no delete) is a
+    repeat as a whole and all its rows count: re-saving an address already in place, or saving an
+    endorsement whose staged removes were already gone."""
+    state = {}
+    duplicates = 0
+    save = []
+    for row in audit:
+        save.append(row)
+        if row["table_name"] == "endorsements" and row["action"] == "insert":
+            duplicates += save_duplicates(save, state)
+            save = []
+    if save:
+        duplicates += save_duplicates(save, state)
+    return duplicates
+
+
+def save_duplicates(rows, state):
+    repeats = 0
+    changed = False
+    for row in rows:
+        table = row["table_name"]
+        before = json.loads(row["before_json"] or "{}")
+        after = json.loads(row["after_json"] or "{}")
+        if table == "policies":
+            before.pop("premium_cents", None)
+            after.pop("premium_cents", None)
+            changed |= before != after
+        elif table in ("drivers", "vehicles"):
+            on_policy = policy_state(state, audit_policy_id(row))[table]
+            keys = DRIVER_KEYS if table == "drivers" else VEHICLE_KEYS
+            item = tuple((after or before).get(k) for k in keys)
+            if row["action"] == "insert":
+                if on_policy[item]:
+                    repeats += 1
+                else:
+                    changed = True
+                on_policy[item] += 1
+            elif row["action"] == "delete":
+                on_policy[item] -= 1
+                changed = True
+    return repeats if changed else len(rows)
+
+
+def policy_state(state, policy_id):
+    if policy_id not in state:
+        seed = seed_policies().get(policy_id, {})
+        state[policy_id] = {
+            "drivers": Counter(tuple(d.get(k) for k in DRIVER_KEYS) for d in seed.get("drivers", [])),
+            "vehicles": Counter(tuple(v.get(k) for k in VEHICLE_KEYS) for v in seed.get("vehicles", [])),
+        }
+    return state[policy_id]
 
 
 def audit_policy_id(row):
@@ -79,11 +169,75 @@ def audit_policy_id(row):
     return data.get("policy_id")
 
 
-def seed_endorsement_count(policy_id):
-    for policy in json.loads(SEED.read_text()):
-        if policy["id"] == policy_id:
-            return len(policy.get("endorsements", []))
-    return 0
+@cache
+def seed_policies():
+    return {policy["id"]: policy for policy in json.loads(SEED.read_text())}
+
+
+def trace_totals(trace_path):
+    totals = {"cost_usd": 0.0, "tokens": 0, "steps": 0}
+    if not trace_path or not Path(trace_path).exists():
+        return totals
+    for line in Path(trace_path).read_text().splitlines():
+        try:
+            event = TraceEvent.model_validate_json(line)
+        except ValueError:
+            continue
+        totals["cost_usd"] += event.cost_usd
+        totals["tokens"] += event.tokens
+        totals["steps"] = max(totals["steps"], event.step)
+    return totals
+
+
+def human_answer(case_id, paths):
+    """What the reviewer types for each C4 path ("changes.1.dob"), from truth. Unknown paths get ""."""
+    truth = load_truth(case_id)
+    changes = truth["expected_changes"]
+    top = {"policy_id": load_meta(case_id)["policy_id"], "effective_date": truth["expected_effective_date"]}
+    answers = {}
+    for path in paths:
+        parts = path.split(".")
+        if len(parts) == 3 and parts[0] == "changes" and parts[1].isdigit() and int(parts[1]) < len(changes):
+            answers[path] = changes[int(parts[1])].get(parts[2], "")
+        else:
+            answers[path] = top.get(path, "")
+    return answers
+
+
+def aggregate(rows):
+    n = len(rows)
+    escalated = [r for r in rows if r["escalated"]]
+    should = [r for r in rows if r["should_escalate"]]
+    review = [r for r in rows if r["review_expected"]]
+    counts = {
+        "runs": n,
+        "accurate": sum(r["accurate"] for r in rows),
+        "completed": sum(r["completed"] for r in rows),
+        "duplicates": sum(r["duplicates"] for r in rows),
+        "wrong_policy_writes": sum(r["wrong_policy_writes"] for r in rows),
+        "escalated": len(escalated),
+        "escalated_correctly": sum(r["should_escalate"] for r in escalated),
+        "should_escalate": len(should),
+        "should_escalate_caught": sum(r["escalated"] for r in should),
+        "review_expected": len(review),
+        "review_found": sum(r["review_found"] for r in review),
+        "cost_usd": sum(r["cost_usd"] for r in rows),
+    }
+    return {
+        **counts,
+        "accuracy": ratio(counts["accurate"], n),
+        "completion": ratio(counts["completed"], n),
+        "escalation_precision": ratio(counts["escalated_correctly"], counts["escalated"]),
+        "escalation_recall": ratio(counts["should_escalate_caught"], counts["should_escalate"]),
+        "review_recall": ratio(counts["review_found"], counts["review_expected"]),
+        "cost_per_case": ratio(counts["cost_usd"], n),
+        "mean_steps": ratio(sum(r["steps"] for r in rows), n),
+        "mean_seconds": ratio(sum(r.get("seconds", 0.0) for r in rows), n),
+    }
+
+
+def ratio(num, den):
+    return num / den if den else None
 
 
 def score_intake(case_id, request, bar=0.85, cases_dir=CASES_DIR, truth_dir=TRUTH_DIR):
