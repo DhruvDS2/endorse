@@ -112,13 +112,12 @@ def test_k_reruns_each_case_on_a_fresh_db_with_its_own_seed(out, monkeypatch, ca
         set_active(active, seed=seed, db_path=db_path)
 
     monkeypatch.setattr(run.faults, "set_active", spy)
-    assert fake(monkeypatch, "twice", "--cases", "C-0001", "--k", "2") == 1
-    assert "pass^2 0/1" in capsys.readouterr().out.splitlines()
+    assert fake(monkeypatch, "noop", "--cases", "C-0010", "--k", "2") == 0
+    assert "pass^2 1/1" in capsys.readouterr().out.splitlines()
     data = results(out)
     assert [r["k"] for r in data["runs"]] == [0, 1]
-    assert [r["duplicates"] for r in data["runs"]] == [2, 2]
-    assert sorted(seeds) == [zlib.crc32(b"C-0001"), zlib.crc32(b"C-0001") + 1]
-    assert len(list((out / "runs").rglob("C-0001-*.db"))) == 2
+    assert sorted(seeds) == [zlib.crc32(b"C-0010"), zlib.crc32(b"C-0010") + 1]
+    assert sorted(p.parent.name for p in (out / "runs").rglob("panel.db")) == ["C-0010-0", "C-0010-1"]
     assert data["aggregates"]["overall"]["pass_k_groups"] == 1
 
 

@@ -188,7 +188,8 @@ def run_one(run_id, agent, module_name, model, request, fault, k, timeout):
     """Run k of one case x fault x model, on a fresh DB and its own panel."""
     case_id = request.case_id
     folder = f"{agent}-{model}" if model else agent
-    db_path = RUNS_DIR / run_id / "db" / folder / fault / f"{case_id}-{k}.db"
+    # Its own folder: the panel keeps uploaded documents next to its DB.
+    db_path = RUNS_DIR / run_id / "db" / folder / fault / f"{case_id}-{k}" / "panel.db"
     trace_path = TRACES_DIR / run_id / folder / fault / f"{case_id}-{k}.jsonl"
     trace_path.parent.mkdir(parents=True, exist_ok=True)
     db.reset(db_path)

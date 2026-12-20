@@ -203,9 +203,11 @@ def prorated_delta(endorsement, policy):
 
 
 def term(policy):
-    if policy.get("term_start") and policy.get("term_end"):
-        return date.fromisoformat(policy["term_start"]), date.fromisoformat(policy["term_end"])
-    start = date.fromisoformat(policy["effective_date"])
+    """The current 6-month term. An empty term_start is the policy's effective date; an empty term_end is
+    six months after the start."""
+    start = date.fromisoformat(policy.get("term_start") or policy["effective_date"])
+    if policy.get("term_end"):
+        return start, date.fromisoformat(policy["term_end"])
     month = start.month + 6
     year, month = start.year + (month - 1) // 12, (month - 1) % 12 + 1
     return start, date(year, month, min(start.day, calendar.monthrange(year, month)[1]))
