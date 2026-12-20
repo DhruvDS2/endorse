@@ -1,0 +1,6 @@
+{"case_id":"C-0002","step":1,"ts":"2026-12-19T14:14:03","kind":"decide","model":"claude-sonnet-5-5","input_summary":"intake email + 2 attachments","output":"2 changes; changes.1.license_no=0.62","tokens":2140,"cost_usd":0.004,"ok":true}
+{"case_id":"C-0002","step":2,"ts":"2026-12-19T14:14:09","kind":"verify","model":"","input_summary":"pre-check address","output":"old address on file; not yet applied","tokens":0,"cost_usd":0.0,"ok":true}
+{"case_id":"C-0002","step":3,"ts":"2026-12-19T14:15:30","kind":"act","model":"claude-sonnet-5-5","input_summary":"Address tab, form filled","output":"click Save","tokens":1830,"cost_usd":0.003,"ok":true}
+{"case_id":"C-0002","step":4,"ts":"2026-12-19T14:15:31","kind":"recover","model":"","input_summary":"page shows 'Error saving'","output":"no retry; re-read in fresh session","tokens":0,"cost_usd":0.0,"ok":true}
+{"case_id":"C-0002","step":5,"ts":"2026-12-19T14:15:44","kind":"verify","model":"","input_summary":"read-back address","output":"4120 Elm St, Plano TX 75024 == expected; endorsements +1","tokens":0,"cost_usd":0.0,"ok":true}
+{"case_id":"C-0002","step":6,"ts":"2026-12-19T14:15:55","kind":"escalate","model":"","input_summary":"add_driver.license_no confidence 0.62 < 0.85","output":"paused before write","tokens":0,"cost_usd":0.0,"ok":true}

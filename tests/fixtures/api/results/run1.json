@@ -1,0 +1,127 @@
+{
+  "config": {
+    "run_id": "run1",
+    "agent": "endorse",
+    "model": "claude-sonnet-5-5",
+    "faults": [
+      "none"
+    ],
+    "cases": [
+      "C-0001",
+      "C-0002"
+    ],
+    "requests": "intake/20261219-000000"
+  },
+  "aggregates": {
+    "overall": {
+      "runs": 2,
+      "accurate": 2
+    }
+  },
+  "runs": [
+    {
+      "case_id": "C-0001",
+      "fault": "none",
+      "status": "done",
+      "reason": "",
+      "accurate": true,
+      "completed": true,
+      "duplicates": 0,
+      "wrong_policy_writes": 0,
+      "cost_usd": 0.0,
+      "tokens": 0,
+      "steps": 4,
+      "seconds": 8.0,
+      "trace": "traces/run1/endorse/none/C-0001.jsonl",
+      "details": []
+    },
+    {
+      "case_id": "C-0002",
+      "fault": "none",
+      "status": "escalated",
+      "reason": "license number needs review",
+      "accurate": true,
+      "completed": true,
+      "duplicates": 0,
+      "wrong_policy_writes": 0,
+      "cost_usd": 0.007,
+      "tokens": 3970,
+      "steps": 6,
+      "seconds": 95.5,
+      "trace": "traces/run1/endorse/none/C-0002.jsonl",
+      "policy_before": {
+        "policy": {
+          "id": "LSM-3778050",
+          "insured_name": "Landon Gentry",
+          "garaging_street": "812 Oak Hollow Dr",
+          "garaging_city": "Richardson",
+          "garaging_state": "TX",
+          "garaging_zip": "75080",
+          "premium_cents": 128400,
+          "status": "active"
+        },
+        "drivers": [
+          {
+            "first": "Landon",
+            "last": "Gentry",
+            "dob": "1988-02-11",
+            "license_no": "31112233",
+            "license_state": "TX",
+            "relation": "self"
+          }
+        ],
+        "vehicles": [
+          {
+            "vin": "1HGCM82633A004352",
+            "year": 2019,
+            "make": "Subaru",
+            "model": "Outback",
+            "value_cents": 2100000
+          }
+        ],
+        "endorsements": []
+      },
+      "policy_after": {
+        "policy": {
+          "id": "LSM-3778050",
+          "insured_name": "Landon Gentry",
+          "garaging_street": "4120 Elm St",
+          "garaging_city": "Plano",
+          "garaging_state": "TX",
+          "garaging_zip": "75024",
+          "premium_cents": 124160,
+          "status": "active"
+        },
+        "drivers": [
+          {
+            "first": "Landon",
+            "last": "Gentry",
+            "dob": "1988-02-11",
+            "license_no": "31112233",
+            "license_state": "TX",
+            "relation": "self"
+          }
+        ],
+        "vehicles": [
+          {
+            "vin": "1HGCM82633A004352",
+            "year": 2019,
+            "make": "Subaru",
+            "model": "Outback",
+            "value_cents": 2100000
+          }
+        ],
+        "endorsements": [
+          {
+            "id": "END-7731",
+            "type": "address",
+            "effective_date": "2026-12-12",
+            "premium_before": 128400,
+            "premium_after": 124160
+          }
+        ]
+      },
+      "details": []
+    }
+  ]
+}
