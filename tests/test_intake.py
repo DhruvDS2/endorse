@@ -48,7 +48,7 @@ def test_c0001_canned_response():
     assert request.changes[0].type == "address"
     assert request.changes[0].state == "TX"
     assert request.confidence["changes.0.zip"] == 0.99
-    assert needs_review(request) == []
+    assert review(request) == []
 
 
 def test_relative_date_and_default_date():
@@ -100,7 +100,7 @@ def test_bad_vin_check_digit_lowers_confidence():
     request = extract(C1, client=FakeClient(swap), spend=Spend(5))
     assert request.confidence["changes.0.old_vin"] == 0.95
     assert request.confidence["changes.0.new_vin"] <= 0.4
-    assert needs_review(request) == ["changes.0.new_vin"]
+    assert review(request) == ["changes.0.new_vin"]
 
 
 SWAP_PATHS = ("policy_id", "requester_email", "effective_date", "changes.0.old_vin", "changes.0.old_year",
@@ -115,6 +115,14 @@ SWAP = {
 }
 
 
+def docless(paths):
+    return [p for p in paths if p != "documents.bill_of_sale"]
+
+
+def review(request):
+    return docless(needs_review(request))
+
+
 def swap_with(**old):
     return {**SWAP, "changes": [{**SWAP["changes"][0], **old}]}
 
@@ -123,20 +131,20 @@ def test_old_vehicle_by_year_make_model_is_not_missing():
     request = extract(C1, client=FakeClient(SWAP), spend=Spend(5))
     change = request.changes[0]
     assert (change.old_vin, change.old_year, change.old_make, change.old_model) == ("", 2015, "Ford", "Focus")
-    assert request.missing == []
-    assert needs_review(request) == []
+    assert docless(request.missing) == []
+    assert review(request) == []
 
     by_vin = {**swap_with(old_vin="1g1pgkbmxhy066308", old_year=0, old_make="", old_model=""),
               "missing": ["changes.0.old_year", "changes.0.old_make", "changes.0.old_model"]}
     request = extract(C1, client=FakeClient(by_vin), spend=Spend(5))
     assert request.changes[0].old_vin == "1G1PGKBMXHY066308"
     assert request.changes[0].old_year is None
-    assert needs_review(request) == []
+    assert review(request) == []
 
     request = extract(C1, client=FakeClient(swap_with(old_year=0)), spend=Spend(5))
     assert request.changes[0].old_year is None
-    assert request.missing == ["changes.0.old_vin"]
-    assert needs_review(request) == ["changes.0.old_vin"]
+    assert docless(request.missing) == ["changes.0.old_vin"]
+    assert review(request) == ["changes.0.old_vin"]
 
 
 def test_implausible_old_year_lowers_confidence():
@@ -144,7 +152,7 @@ def test_implausible_old_year_lowers_confidence():
         request = extract(C1, client=FakeClient(swap_with(old_year=year)), spend=Spend(5))
         assert request.changes[0].old_year == year
         assert request.confidence["changes.0.old_year"] <= 0.4
-        assert needs_review(request) == ["changes.0.old_year"]
+        assert review(request) == ["changes.0.old_year"]
     request = extract(C1, client=FakeClient(swap_with(old_year=2027)), spend=Spend(5))
     assert request.confidence["changes.0.old_year"] == 0.95
 
@@ -273,3 +281,138 @@ def test_score_intake_counts_needless_review(tmp_path):
     request["confidence"]["changes.0.make"] = 0.6
     result = score_intake("C-9003", request, **kw)
     assert (result["correct"], result["needless_review"]) == (11, 2)
+
+
+def base(changes, **extra):
+    return {
+        "policy_id": "LSM-1219556", "requester_email": "a@b.example", "effective_date": "2026-12-12",
+        "changes": changes,
+        "confidence": {p: 0.95 for p in ("policy_id", "requester_email", "effective_date")},
+        "missing": [], **extra,
+    }
+
+
+def make_case(tmp_path, attachments=()):
+    case = tmp_path / "C-0099"
+    (case / "attachments").mkdir(parents=True)
+    (case / "email.txt").write_text("From: a@b.example\nDate: 2026-12-14 09:00\n\nplease update")
+    for name in attachments:
+        (case / "attachments" / name).write_bytes(b"\x89PNG")
+    return case
+
+
+def run(case, data):
+    return extract(case, client=FakeClient(data), spend=Spend(5))
+
+
+def test_tool_schema_and_prompt_cover_new_types():
+    from intake.extract import SYSTEM, tool_schema
+
+    props = tool_schema()["input_schema"]["properties"]
+    change = props["changes"]["items"]["properties"]
+    assert {"mailing_address", "name_correction"} <= set(change["type"]["enum"])
+    assert {"suffix", "driver_first", "new_last", "new_suffix"} <= set(change)
+    assert "approval_code" in props
+    assert "UW-" in SYSTEM and "C-00" not in SYSTEM
+
+
+def test_add_driver_suffix_normalised():
+    driver = {"type": "add_driver", "first": "Raymond", "last": "Ortiz", "suffix": "sr", "dob": "1958-04-22",
+              "license_no": "123", "license_state": "tx", "relation": "other"}
+    request = run(C1, base([driver]))
+    assert request.changes[0].suffix == "Sr."
+    assert request.confidence["changes.0.suffix"] == 0.5
+    odd = run(C1, base([{**driver, "suffix": "Esq"}]))
+    assert odd.changes[0].suffix == "Esq"
+    assert odd.confidence["changes.0.suffix"] <= 0.4
+
+
+def test_mailing_change_checks_state_and_zip():
+    mail = {"type": "mailing_address", "street": "612 Tanglewood Dr", "city": "Buda", "state": "tx", "zip": "78610"}
+    request = run(C1, base([mail]))
+    assert request.changes[0].type == "mailing_address" and request.changes[0].state == "TX"
+    assert request.documents == {} and request.missing == []
+    bad = run(C1, base([{**mail, "state": "Texas", "zip": "786"}]))
+    assert bad.confidence["changes.0.state"] <= 0.4 and bad.confidence["changes.0.zip"] <= 0.4
+
+
+def test_name_correction():
+    fix = {"type": "name_correction", "driver_first": "Landon", "driver_last": "Flanagan",
+           "new_first": "Landon", "new_last": "Flanagan", "new_suffix": "jr"}
+    request = run(C1, base([fix]))
+    assert request.changes[0].new_suffix == "Jr."
+    gone = run(C1, base([{**fix, "new_last": ""}]))
+    assert "changes.0.new_last" in gone.missing
+
+
+def test_backdated_case_with_code_and_bad_code():
+    change = {"type": "address", "street": "5021 Ocean Dr", "city": "Corpus Christi", "state": "TX", "zip": "78412"}
+    request = run(C1, base([change], approval_code="uw-48213", confidence={"approval_code": 0.97}))
+    assert request.approval_code == "UW-48213"
+    assert request.confidence["approval_code"] == 0.97
+
+    bad = run(C1, base([change], approval_code="UW-4821", notes="backdated"))
+    assert bad.approval_code == ""
+    assert "UW-4821" in bad.notes and bad.notes.startswith("backdated")
+    assert "approval_code" in needs_review(bad)
+
+    none = run(C1, base([change]))
+    assert none.approval_code == "" and none.confidence["approval_code"] == 1.0
+
+
+NEW_SWAP = {"type": "replace_vehicle", "old_vin": "", "old_year": 2019, "old_make": "Dodge", "old_model": "Charger",
+        "new_vin": VALID_VIN, "year": 2027, "make": "Porsche", "model": "Cayenne", "has_lienholder": False}
+
+
+def test_replace_vehicle_with_bill_of_sale(tmp_path):
+    case = make_case(tmp_path, ["bill_of_sale_porsche.png", "other.png"])
+    request = run(case, base([NEW_SWAP]))
+    assert Path(request.documents["bill_of_sale"]).name == "bill_of_sale_porsche.png"
+    assert "documents.bill_of_sale" not in request.missing
+
+    named = make_case(tmp_path / "x", ["scan1.png"])
+    request = run(named, base([NEW_SWAP], bill_of_sale_attachment="scan1.png"))
+    assert Path(request.documents["bill_of_sale"]).name == "scan1.png"
+
+
+def test_replace_vehicle_without_bill_of_sale(tmp_path):
+    request = run(make_case(tmp_path), base([NEW_SWAP], missing=["documents.bill_of_sale"]))
+    assert request.documents == {}
+    assert request.missing == ["documents.bill_of_sale"]
+    assert "documents.bill_of_sale" in needs_review(request)
+
+
+def test_real_case_documents_path_is_repo_relative():
+    case = ROOT / "data" / "cases" / "C-0049"
+    request = run(case, base([NEW_SWAP]))
+    assert request.documents["bill_of_sale"] == "data/cases/C-0049/attachments/bill_of_sale_porsche.png"
+    request = run(ROOT / "data" / "cases" / "C-0053", base([NEW_SWAP]))
+    assert request.missing == ["documents.bill_of_sale"]
+
+
+def test_intake_never_opens_meta_or_truth_for_new_case(monkeypatch, tmp_path):
+    case = make_case(tmp_path, ["bill_of_sale.png"])
+    (case / "meta.json").write_text("{}")
+    opened = []
+    original = Path.read_text
+    monkeypatch.setattr(Path, "read_text", lambda self, *a, **k: (opened.append(self), original(self, *a, **k))[1])
+    monkeypatch.setattr(Path, "read_bytes", lambda self, *a, **k: (opened.append(self), b"x")[1])
+    run(case, base([NEW_SWAP]))
+    assert {p.name for p in opened} == {"email.txt", "bill_of_sale.png"}
+
+
+def test_score_intake_new_truth_shapes():
+    name = {"type": "name_correction", "driver_first": "Landon", "driver_last": "Flanagan",
+            "new_first": "Landon", "new_last": "Flanagan", "new_suffix": "Jr."}
+    request = run(C1, base([name], policy_id="LSM-4098182", effective_date="2026-12-03")).model_dump()
+    result = score_intake("C-0045", request)
+    assert result["confident_error"] == 0 and result["errors"] == []
+    assert result["correct"] == 7
+
+    swap = {**NEW_SWAP, "old_make": "Hyundai", "old_model": "Elantra", "new_vin": "JM3KFBDM7M0412879",
+            "year": 2021, "make": "Mazda", "model": "CX-5"}
+    request = run(ROOT / "data" / "cases" / "C-0053", base([swap], policy_id="LSM-8910388",
+                                                         effective_date="2026-12-15")).model_dump()
+    result = score_intake("C-0053", request)
+    assert result["confident_error"] == 0
+    assert (result["review_found"], result["review_expected"]) == (1, 1)
