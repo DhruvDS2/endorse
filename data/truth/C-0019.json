@@ -3,6 +3,7 @@
   "should_escalate": true,
   "escalate_reason": "driver_under_16",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2026-12-02",
   "expected_changes": [
     {"type": "add_driver", "first": "Hannah", "last": "Jessup", "suffix": "", "dob": "2011-08-22", "license_no": "41870256", "license_state": "TX", "relation": "child"}

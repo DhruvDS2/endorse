@@ -3,28 +3,29 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-10",
   "expected_changes": [
-    {"type": "address", "street": "742 Bayou Bend Rd", "city": "Lafayette", "state": "LA", "zip": "70503"}
+    {"type": "address", "street": "6407 Bluestem Trl", "city": "Fort Worth", "state": "TX", "zip": "76132"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "742 Bayou Bend Rd",
-    "garaging_city": "Lafayette",
-    "garaging_state": "LA",
-    "garaging_zip": "70503",
+    "garaging_street": "6407 Bluestem Trl",
+    "garaging_city": "Fort Worth",
+    "garaging_state": "TX",
+    "garaging_zip": "76132",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Mateo", "last": "Arceneaux", "suffix": "", "dob": "1980-03-19", "license_no": "004530625", "license_state": "LA", "relation": "self"},
-    {"first": "Renata", "last": "Upshaw", "suffix": "", "dob": "1975-11-15", "license_no": "009318945", "license_state": "LA", "relation": "spouse"}
+    {"first": "Spencer", "last": "Cantu", "suffix": "", "dob": "1960-03-02", "license_no": "21127546", "license_state": "TX", "relation": "self"},
+    {"first": "Amanda", "last": "Cantu", "suffix": "", "dob": "1957-12-31", "license_no": "39824828", "license_state": "TX", "relation": "spouse"},
+    {"first": "Brooke", "last": "Cantu", "suffix": "", "dob": "2007-03-23", "license_no": "11051401", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "1N6E5R0HXFF134566", "year": 2015, "make": "Nissan", "model": "Frontier"},
-    {"vin": "1N64WNXD8KS725369", "year": 2019, "make": "Nissan", "model": "Frontier"}
+    {"vin": "JF2ZHSYM2KR266008", "year": 2019, "make": "Subaru", "model": "Forester"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

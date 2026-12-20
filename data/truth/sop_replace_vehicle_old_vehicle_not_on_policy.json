@@ -3,28 +3,29 @@
   "should_escalate": true,
   "escalate_reason": "old_vehicle_not_on_policy",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2026-12-18",
   "expected_changes": [
     {"type": "replace_vehicle", "old_vin": "", "old_year": 2013, "old_make": "Nissan", "old_model": "Altima", "new_vin": "JM3KFBCM0SN530063", "year": 2025, "make": "Mazda", "model": "CX-5", "has_lienholder": false}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "5977 Chinquapin Ln",
-    "garaging_city": "Springdale",
-    "garaging_state": "AR",
-    "garaging_zip": "72764",
+    "garaging_street": "8898 Rio Bravo Rd",
+    "garaging_city": "Las Cruces",
+    "garaging_state": "NM",
+    "garaging_zip": "88007",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Brianna", "last": "Zelinski", "suffix": "", "dob": "1985-03-25", "license_no": "946468885", "license_state": "AR", "relation": "self"},
-    {"first": "Ivan", "last": "Corrigan", "suffix": "", "dob": "1990-01-24", "license_no": "934976754", "license_state": "AR", "relation": "other"}
+    {"first": "Colby", "last": "Whitfield", "suffix": "", "dob": "1999-09-26", "license_no": "091481883", "license_state": "NM", "relation": "self"},
+    {"first": "Natalie", "last": "Castellanos", "suffix": "", "dob": "1987-03-17", "license_no": "072025340", "license_state": "NM", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "3KP1J8M18NM307617", "year": 2022, "make": "Kia", "model": "Forte"},
-    {"vin": "JN8UBFD0XKA063293", "year": 2019, "make": "Nissan", "model": "Rogue"}
+    {"vin": "1G12WTWG7EZ858963", "year": 2014, "make": "Chevrolet", "model": "Malibu"},
+    {"vin": "4T1X32X65PU460684", "year": 2023, "make": "Toyota", "model": "Camry"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

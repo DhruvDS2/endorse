@@ -3,29 +3,32 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-18",
   "expected_changes": [
-    {"type": "add_driver", "first": "Lucia", "last": "Whitfield", "suffix": "", "dob": "2000-03-23", "license_no": "029768236", "license_state": "NM", "relation": "other"}
+    {"type": "add_driver", "first": "Lucia", "last": "Dunaway", "suffix": "", "dob": "2000-03-23", "license_no": "K214337749", "license_state": "OK", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "8898 Rio Bravo Rd",
-    "garaging_city": "Las Cruces",
-    "garaging_state": "NM",
-    "garaging_zip": "88007",
+    "garaging_street": "7850 Wheatfield Trl",
+    "garaging_city": "Edmond",
+    "garaging_state": "OK",
+    "garaging_zip": "73034",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Colby", "last": "Whitfield", "suffix": "", "dob": "1999-09-26", "license_no": "091481883", "license_state": "NM", "relation": "self"},
-    {"first": "Natalie", "last": "Castellanos", "suffix": "", "dob": "1987-03-17", "license_no": "072025340", "license_state": "NM", "relation": "other"},
-    {"first": "Lucia", "last": "Whitfield", "suffix": "", "dob": "2000-03-23", "license_no": "029768236", "license_state": "NM", "relation": "other"}
+    {"first": "Bradley", "last": "Dunaway", "suffix": "", "dob": "1959-03-20", "license_no": "F896384720", "license_state": "OK", "relation": "self"},
+    {"first": "Adriana", "last": "Dunaway", "suffix": "", "dob": "1957-05-05", "license_no": "A121077244", "license_state": "OK", "relation": "spouse"},
+    {"first": "Natalie", "last": "Dunaway", "suffix": "", "dob": "2009-12-27", "license_no": "M457816664", "license_state": "OK", "relation": "child"},
+    {"first": "Lucia", "last": "Dunaway", "suffix": "", "dob": "2000-03-23", "license_no": "K214337749", "license_state": "OK", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "1G12WTWG7EZ858963", "year": 2014, "make": "Chevrolet", "model": "Malibu"},
-    {"vin": "4T1X32X65PU460684", "year": 2023, "make": "Toyota", "model": "Camry"}
+    {"vin": "4T1HR8CY3FJ216934", "year": 2015, "make": "Toyota", "model": "Camry"},
+    {"vin": "2T1D5XUX2FA506443", "year": 2015, "make": "Toyota", "model": "Corolla"},
+    {"vin": "2T1VT3F87PL597529", "year": 2023, "make": "Toyota", "model": "Corolla"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

@@ -3,27 +3,28 @@
   "should_escalate": true,
   "escalate_reason": "wrong_requester",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2026-12-09",
   "expected_changes": [
-    {"type": "replace_vehicle", "old_vin": "", "old_year": 2025, "old_make": "Kia", "old_model": "Sorento", "new_vin": "2T3P1RFV5RY226213", "year": 2024, "make": "Toyota", "model": "RAV4", "has_lienholder": false}
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2019, "old_make": "Honda", "old_model": "Accord", "new_vin": "2T3P1RFV5RY226213", "year": 2024, "make": "Toyota", "model": "RAV4", "has_lienholder": false}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "3488 Dogwood Blvd",
-    "garaging_city": "Springdale",
-    "garaging_state": "AR",
-    "garaging_zip": "72764",
+    "garaging_street": "5831 Pecan Grove Rd",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78759",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Lowell", "last": "Vance", "suffix": "", "dob": "1966-03-04", "license_no": "922953281", "license_state": "AR", "relation": "self"}
+    {"first": "Celeste", "last": "Vance", "suffix": "", "dob": "1978-03-17", "license_no": "31441787", "license_state": "TX", "relation": "self"}
   ],
   "expected_vehicles": [
-    {"vin": "5XY876MX2SY039883", "year": 2025, "make": "Kia", "model": "Sorento"},
-    {"vin": "5NPHEJSF0FH424804", "year": 2015, "make": "Hyundai", "model": "Elantra"}
+    {"vin": "1HG2AT5U1KA727195", "year": 2019, "make": "Honda", "model": "Accord"},
+    {"vin": "1GC0Z9ZS1AN530304", "year": 2010, "make": "Chevrolet", "model": "Silverado 1500"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

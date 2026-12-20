@@ -3,27 +3,28 @@
   "should_escalate": true,
   "escalate_reason": "lienholder_on_new_vehicle",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2026-12-15",
   "expected_changes": [
-    {"type": "replace_vehicle", "old_vin": "", "old_year": 2023, "old_make": "Toyota", "old_model": "Highlander", "new_vin": "7FARS6H80SL033910", "year": 2025, "make": "Honda", "model": "CR-V", "has_lienholder": true}
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2022, "old_make": "Jeep", "old_model": "Grand Cherokee", "new_vin": "7FARS6H80SL033910", "year": 2025, "make": "Honda", "model": "CR-V", "has_lienholder": true}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "8412 Cimarron Blvd",
-    "garaging_city": "Oklahoma City",
-    "garaging_state": "OK",
-    "garaging_zip": "73120",
+    "garaging_street": "1128 Ridgecrest Pl",
+    "garaging_city": "Rogers",
+    "garaging_state": "AR",
+    "garaging_zip": "72756",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Preston", "last": "Cantu", "suffix": "", "dob": "1979-09-18", "license_no": "D580356014", "license_state": "OK", "relation": "self"},
-    {"first": "Vernon", "last": "Dowling", "suffix": "", "dob": "1987-06-11", "license_no": "S529685442", "license_state": "OK", "relation": "other"}
+    {"first": "Brianna", "last": "Stroud", "suffix": "", "dob": "1962-12-01", "license_no": "985166180", "license_state": "AR", "relation": "self"}
   ],
   "expected_vehicles": [
-    {"vin": "5TDD26M71PR445352", "year": 2023, "make": "Toyota", "model": "Highlander"}
+    {"vin": "1C470NYSXNV943363", "year": 2022, "make": "Jeep", "model": "Grand Cherokee"},
+    {"vin": "5NPVNY5A5CT078141", "year": 2012, "make": "Hyundai", "model": "Elantra"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

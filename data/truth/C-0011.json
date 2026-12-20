@@ -3,6 +3,7 @@
   "should_escalate": true,
   "escalate_reason": "wrong_requester",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2026-12-28",
   "expected_changes": [
     {"type": "address", "street": "77 Camino Encantado", "city": "Santa Fe", "state": "NM", "zip": "87501"}

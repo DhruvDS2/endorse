@@ -62,6 +62,14 @@ BILLS = [
          buyer="Paige A. Archuleta", buyer_addr="4061 Turquoise Trail Ln, Farmington, NM 87401",
          year=2022, make="Subaru", model="Outback", vin="4S4BTAFC6N3164829", color="Autumn Green", odometer="28,664",
          price="27,300.00", payment="Trade-in (2017 Toyota Camry) + cash", lien=""),
+    dict(case="C-0058", date="11/27/2026", seller="Ridgeview Toyota of Allen", seller_addr="1200 N Central Expy, Allen, TX 75013",
+         buyer="Yesenia B. Castellanos", buyer_addr="1306 Longhorn St, Plano, TX 75093",
+         year=2024, make="Toyota", model="Highlander", vin="5TDKDRBH1RS318742", color="Magnetic Gray", odometer="18,233",
+         price="38,750.00", payment="Trade-in (2013 Honda Pilot) + cash", lien=""),
+    dict(case="C-0061", date="12/13/2026", seller="Capital Area EV Sales", seller_addr="9800 Airline Hwy, Baton Rouge, LA 70816",
+         buyer="Quentin Lovato", buyer_addr="992 Cypress Point Rd, Baton Rouge, LA 70816",
+         year=2026, make="Tesla", model="Model Y", vin="7SAYGDEE8TF402917", color="Pearl White", odometer="9",
+         price="51,630.00", payment="Paid in full", lien=""),
 ]
 
 CSS = """

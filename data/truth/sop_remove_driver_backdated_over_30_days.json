@@ -3,29 +3,29 @@
   "should_escalate": true,
   "escalate_reason": "backdated_over_30_days",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2026-10-25",
   "expected_changes": [
-    {"type": "remove_driver", "first": "Celeste", "last": "Whitfield", "reason": "moved out"}
+    {"type": "remove_driver", "first": "Cody", "last": "Fairbanks", "reason": "moved out"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "5296 Red Bud Cir",
+    "garaging_street": "3370 Indian Paintbrush Blvd",
     "garaging_city": "Austin",
     "garaging_state": "TX",
-    "garaging_zip": "78745",
+    "garaging_zip": "78748",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Natalie", "last": "Whitfield", "suffix": "", "dob": "1980-11-26", "license_no": "37952579", "license_state": "TX", "relation": "self"},
-    {"first": "Preston", "last": "Whitfield", "suffix": "", "dob": "1980-04-28", "license_no": "49488657", "license_state": "TX", "relation": "spouse"},
-    {"first": "Celeste", "last": "Whitfield", "suffix": "", "dob": "2002-02-02", "license_no": "22259536", "license_state": "TX", "relation": "child"},
-    {"first": "Travis", "last": "Whitfield", "suffix": "", "dob": "2004-05-11", "license_no": "19672241", "license_state": "TX", "relation": "child"}
+    {"first": "Tamara", "last": "Fairbanks", "suffix": "", "dob": "1974-11-08", "license_no": "28704572", "license_state": "TX", "relation": "self"},
+    {"first": "Cody", "last": "Fairbanks", "suffix": "", "dob": "1969-01-14", "license_no": "34843766", "license_state": "TX", "relation": "spouse"},
+    {"first": "Lowell", "last": "Fairbanks", "suffix": "", "dob": "2004-01-10", "license_no": "12162173", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "2HG2W4DC1KK918149", "year": 2019, "make": "Honda", "model": "Civic"}
+    {"vin": "1G1X5WJUXGR589027", "year": 2016, "make": "Chevrolet", "model": "Malibu"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

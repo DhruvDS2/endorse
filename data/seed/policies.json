@@ -3096,5 +3096,186 @@
         "value_cents": 1080000
       }
     ]
+  },
+  {
+    "id": "LSM-3938312",
+    "insured_name": "Yesenia B. Castellanos",
+    "insured_email": "yeseniacastellanos27@mailbox.example",
+    "garaging_street": "1306 Longhorn St",
+    "garaging_city": "Plano",
+    "garaging_state": "TX",
+    "garaging_zip": "75093",
+    "effective_date": "2026-11-24",
+    "term_start": "2026-11-24",
+    "term_end": "2027-05-24",
+    "premium_cents": 81300,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Yesenia",
+        "last": "Castellanos",
+        "suffix": "",
+        "dob": "1979-09-18",
+        "license_no": "17959792",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Ramon",
+        "last": "Castellanos",
+        "suffix": "",
+        "dob": "1975-11-20",
+        "license_no": "44455895",
+        "license_state": "TX",
+        "relation": "spouse"
+      },
+      {
+        "first": "Darlene",
+        "last": "Castellanos",
+        "suffix": "",
+        "dob": "2009-04-27",
+        "license_no": "34237651",
+        "license_state": "TX",
+        "relation": "child"
+      },
+      {
+        "first": "Georgia",
+        "last": "Castellanos",
+        "suffix": "",
+        "dob": "2001-08-26",
+        "license_no": "10030015",
+        "license_state": "TX",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5FN5CE1C0DP755923",
+        "year": 2013,
+        "make": "Honda",
+        "model": "Pilot",
+        "value_cents": 565000
+      }
+    ]
+  },
+  {
+    "id": "LSM-2983247",
+    "insured_name": "Lacey Broussard",
+    "insured_email": "lacey_broussard@mailbox.example",
+    "garaging_street": "3388 Belle Grove Trl",
+    "garaging_city": "Metairie",
+    "garaging_state": "LA",
+    "garaging_zip": "70005",
+    "effective_date": "2026-10-22",
+    "term_start": "2026-10-22",
+    "term_end": "2027-04-22",
+    "premium_cents": 95400,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Lacey",
+        "last": "Broussard",
+        "suffix": "",
+        "dob": "1969-12-09",
+        "license_no": "000745165",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Kurt",
+        "last": "Broussard",
+        "suffix": "",
+        "dob": "1972-01-18",
+        "license_no": "005265372",
+        "license_state": "LA",
+        "relation": "spouse"
+      },
+      {
+        "first": "Lowell",
+        "last": "Broussard",
+        "suffix": "",
+        "dob": "2006-04-02",
+        "license_no": "008595503",
+        "license_state": "LA",
+        "relation": "child"
+      },
+      {
+        "first": "Bradley",
+        "last": "Broussard",
+        "suffix": "",
+        "dob": "2006-06-04",
+        "license_no": "004027046",
+        "license_state": "LA",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "4T1ZU6VE4HG094658",
+        "year": 2017,
+        "make": "Toyota",
+        "model": "Camry",
+        "value_cents": 695000
+      }
+    ]
+  },
+  {
+    "id": "LSM-9720361",
+    "insured_name": "Quentin Lovato",
+    "insured_email": "qlovato@webmail.example",
+    "garaging_street": "992 Cypress Point Rd",
+    "garaging_city": "Baton Rouge",
+    "garaging_state": "LA",
+    "garaging_zip": "70816",
+    "effective_date": "2026-11-23",
+    "term_start": "2026-11-23",
+    "term_end": "2027-05-23",
+    "premium_cents": 136200,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Quentin",
+        "last": "Lovato",
+        "suffix": "",
+        "dob": "1971-01-30",
+        "license_no": "005952458",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Brianna",
+        "last": "Sutter",
+        "suffix": "",
+        "dob": "1965-02-17",
+        "license_no": "005713598",
+        "license_state": "LA",
+        "relation": "spouse"
+      },
+      {
+        "first": "Silas",
+        "last": "Lovato",
+        "suffix": "",
+        "dob": "2001-04-30",
+        "license_no": "006338845",
+        "license_state": "LA",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "2C33BR2G5JJ441428",
+        "year": 2018,
+        "make": "Dodge",
+        "model": "Charger",
+        "value_cents": 985000
+      },
+      {
+        "vin": "1G1HBG04XMY391764",
+        "year": 2021,
+        "make": "Chevrolet",
+        "model": "Malibu",
+        "value_cents": 1175000
+      }
+    ]
   }
 ]

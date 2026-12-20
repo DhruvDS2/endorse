@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "pending_uw",
+  "required_rules": [],
   "expected_effective_date": "2026-12-04",
   "expected_changes": [
     {"type": "add_driver", "first": "Tessa", "last": "Iverson", "suffix": "", "dob": "2010-08-19", "license_no": "008163724", "license_state": "LA", "relation": "child"}

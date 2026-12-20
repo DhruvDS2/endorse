@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-14",
   "expected_changes": [
     {"type": "add_driver", "first": "Felicia", "last": "Ingram", "suffix": "", "dob": "1961-02-17", "license_no": "001738492", "license_state": "LA", "relation": "other"}

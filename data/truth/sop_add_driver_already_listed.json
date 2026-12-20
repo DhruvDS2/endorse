@@ -3,28 +3,29 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "no_change",
+  "required_rules": [],
   "expected_effective_date": "2026-12-19",
   "expected_changes": [
-    {"type": "add_driver", "first": "Jared", "last": "Archuleta", "suffix": "", "dob": "1994-01-22", "license_no": "37755423", "license_state": "TX", "relation": "spouse"}
+    {"type": "add_driver", "first": "Clint", "last": "Ledoux", "suffix": "", "dob": "1981-04-02", "license_no": "031956094", "license_state": "NM", "relation": "spouse"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "4061 Turquoise Trail Ln",
-    "garaging_city": "Farmington",
+    "garaging_street": "609 Sandia Vista Way",
+    "garaging_city": "Roswell",
     "garaging_state": "NM",
-    "garaging_zip": "87401",
+    "garaging_zip": "88203",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Paige", "last": "Archuleta", "suffix": "", "dob": "1999-05-28", "license_no": "038022164", "license_state": "NM", "relation": "self"},
-    {"first": "Jared", "last": "Archuleta", "suffix": "", "dob": "1994-01-22", "license_no": "37755423", "license_state": "TX", "relation": "spouse"}
+    {"first": "Rosalind", "last": "Ledoux", "suffix": "", "dob": "1977-07-03", "license_no": "047815572", "license_state": "NM", "relation": "self"},
+    {"first": "Clint", "last": "Ledoux", "suffix": "", "dob": "1981-04-02", "license_no": "031956094", "license_state": "NM", "relation": "spouse"},
+    {"first": "Landon", "last": "Ledoux", "suffix": "", "dob": "2009-10-27", "license_no": "012383057", "license_state": "NM", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "5FN558R76HP709280", "year": 2017, "make": "Honda", "model": "Pilot"},
-    {"vin": "4T1J38FG7HM330099", "year": 2017, "make": "Toyota", "model": "Camry"}
+    {"vin": "5YJ6V94P1SF356825", "year": 2025, "make": "Tesla", "model": "Model 3"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

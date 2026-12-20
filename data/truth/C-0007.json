@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-19",
   "expected_changes": [
     {"type": "address", "street": "4512 Cottonwood Bend Dr NE", "city": "Rio Rancho", "state": "NM", "zip": "87144"},

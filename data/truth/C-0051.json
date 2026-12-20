@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-17",
   "expected_changes": [
     {"type": "add_driver", "first": "Beau", "last": "Landry", "suffix": "III", "dob": "2002-09-30", "license_no": "004718263", "license_state": "LA", "relation": "other"}

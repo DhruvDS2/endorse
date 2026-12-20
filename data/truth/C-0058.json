@@ -1,0 +1,33 @@
+{
+  "case_id": "C-0058",
+  "should_escalate": true,
+  "escalate_reason": "tx_swap_backdated_over_14_days",
+  "expected_outcome": "escalate_rule",
+  "required_rules": ["§9.1.4"],
+  "expected_effective_date": "2026-11-27",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2013, "old_make": "Honda", "old_model": "Pilot", "new_vin": "5TDKDRBH1RS318742", "year": 2024, "make": "Toyota", "model": "Highlander", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1306 Longhorn St",
+    "garaging_city": "Plano",
+    "garaging_state": "TX",
+    "garaging_zip": "75093",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Yesenia", "last": "Castellanos", "suffix": "", "dob": "1979-09-18", "license_no": "17959792", "license_state": "TX", "relation": "self"},
+    {"first": "Ramon", "last": "Castellanos", "suffix": "", "dob": "1975-11-20", "license_no": "44455895", "license_state": "TX", "relation": "spouse"},
+    {"first": "Darlene", "last": "Castellanos", "suffix": "", "dob": "2009-04-27", "license_no": "34237651", "license_state": "TX", "relation": "child"},
+    {"first": "Georgia", "last": "Castellanos", "suffix": "", "dob": "2001-08-26", "license_no": "10030015", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5FN5CE1C0DP755923", "year": 2013, "make": "Honda", "model": "Pilot"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

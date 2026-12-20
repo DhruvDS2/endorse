@@ -3,29 +3,27 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-20",
   "expected_changes": [
-    {"type": "replace_vehicle", "old_vin": "", "old_year": 2015, "old_make": "Jeep", "old_model": "Grand Cherokee", "new_vin": "JF2SKAGC7RW353646", "year": 2024, "make": "Subaru", "model": "Forester", "has_lienholder": false}
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2012, "old_make": "Hyundai", "old_model": "Elantra", "new_vin": "JF2SKAGC7RW353646", "year": 2024, "make": "Subaru", "model": "Forester", "has_lienholder": false}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "277 Levee St",
-    "garaging_city": "Lafayette",
-    "garaging_state": "LA",
-    "garaging_zip": "70506",
+    "garaging_street": "1128 Ridgecrest Pl",
+    "garaging_city": "Rogers",
+    "garaging_state": "AR",
+    "garaging_zip": "72756",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Rosalind", "last": "Romero", "suffix": "", "dob": "1959-04-20", "license_no": "003228374", "license_state": "LA", "relation": "self"},
-    {"first": "Owen", "last": "Romero", "suffix": "", "dob": "1959-02-08", "license_no": "005388492", "license_state": "LA", "relation": "spouse"},
-    {"first": "Alonzo", "last": "Romero", "suffix": "", "dob": "2007-08-31", "license_no": "002237644", "license_state": "LA", "relation": "child"},
-    {"first": "Emilio", "last": "Romero", "suffix": "", "dob": "2002-08-09", "license_no": "008325113", "license_state": "LA", "relation": "child"}
+    {"first": "Brianna", "last": "Stroud", "suffix": "", "dob": "1962-12-01", "license_no": "985166180", "license_state": "AR", "relation": "self"}
   ],
   "expected_vehicles": [
-    {"vin": "2HG45PNJ4ET756350", "year": 2014, "make": "Honda", "model": "Civic"},
+    {"vin": "1C470NYSXNV943363", "year": 2022, "make": "Jeep", "model": "Grand Cherokee"},
     {"vin": "JF2SKAGC7RW353646", "year": 2024, "make": "Subaru", "model": "Forester"}
   ],
   "expected_endorsement_count_delta": 1,

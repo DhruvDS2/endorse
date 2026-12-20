@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-18",
   "expected_changes": [
     {"type": "replace_vehicle", "old_vin": "", "old_year": 2020, "old_make": "Ford", "old_model": "Escape", "new_vin": "2T3P1RFVXSC218305", "year": 2025, "make": "Toyota", "model": "RAV4", "has_lienholder": false}

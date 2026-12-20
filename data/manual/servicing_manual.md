@@ -743,15 +743,15 @@ Texas territories are assigned by the first three digits of the garaging ZIP. Th
 
 Texas license numbers are eight digits. Texas issues learner licenses from age 15 and provisional licenses to drivers under 18. A learner license holder under 16 is not listed as a driver (§6.3). A provisional license holder aged 16 or 17 is added through underwriting review under §3.5. The license class shown on the card (A, B, C, M) does not matter to the desk; any class that allows the holder to drive a private passenger auto is acceptable.
 
-#### §9.1.4 Texas vehicle replacements: backdating limited to seven days
+#### §9.1.4 Texas vehicle replacements: backdating limited to fourteen days
 
-On a policy garaged in Texas, a vehicle replacement may be backdated **at most 7 days** before the request date, **even when the email carries a valid underwriting approval code**. The Texas program's physical damage form gives a newly acquired vehicle seven days of automatic coverage, and the program does not let the desk attach coverage to a replacement vehicle retroactively beyond that period; an approval code issued by underwriting for the backdate does not extend it.
+On a policy garaged in Texas, a vehicle replacement may be backdated **at most 14 days** before the request date, **even when the email carries a valid underwriting approval code**. The Texas program's physical damage form gives a newly acquired vehicle fourteen days of automatic coverage, and the program does not let the desk attach coverage to a replacement vehicle retroactively beyond that period; an approval code issued by underwriting for the backdate does not extend it.
 
-- Replacement backdated 1 to 7 days, with a valid approval code: proceed under §4.4.
-- Replacement backdated 1 to 7 days, without a code: escalate under §4.4.
-- Replacement backdated 8 days or more, with or without a code: escalate (escalate_rule) to the Texas program desk with the reason "TX replacement backdated beyond 7 days". Nothing on the policy changes, including any other change in the same request (§1.7).
+- Replacement backdated 1 to 14 days, with a valid approval code: proceed under §4.4.
+- Replacement backdated 1 to 14 days, without a code: escalate under §4.4.
+- Replacement backdated 15 days or more, with or without a code: escalate (escalate_rule) to the Texas program desk with the reason "TX replacement backdated beyond 14 days". Nothing on the policy changes, including any other change in the same request (§1.7).
 
-The seven-day limit applies to vehicle replacements on Texas policies only. Other Texas changes (address, driver and name changes) follow the general 30-day backdating limit in §4.5, with an approval code as §4.4 requires. Vehicle replacements in the other four states follow §4.4 and §4.5 unless their own supplement says otherwise.
+The fourteen-day limit applies to vehicle replacements on Texas policies only. Other Texas changes (address, driver and name changes) follow the general 30-day backdating limit in §4.5, with an approval code as §4.4 requires. Vehicle replacements in the other four states follow §4.4 and §4.5 unless their own supplement says otherwise.
 
 #### §9.1.5 Texas insurance ID cards
 
@@ -775,14 +775,14 @@ The Oklahoma program is written on form series LSM-PA-OK. All change types in §
 
 Oklahoma territories are assigned by three-digit ZIP. Central Oklahoma City and Tulsa rate higher than the suburbs, and rural territories rate lowest. Oklahoma license numbers are one letter followed by nine digits; older licenses may show nine digits with no letter. Rural garaging addresses written as a road and a number ("County Road 1170, Box 4") are complete addresses when they have a city and ZIP.
 
-#### §9.2.3 Oklahoma garaging address changes: 14-day future window
+#### §9.2.3 Oklahoma garaging address changes: 21-day future window
 
-On a policy garaged in Oklahoma, a garaging address change may be future-dated **at most 14 days** after the request date. The Oklahoma program reports every garaging address to the program's verification file in a weekly batch, and a change effective more than two batches out cannot be queued. PolicyDesk will accept a later date inside its own 30-day window, but the verification file rejects it and the change then has to be reversed by hand.
+On a policy garaged in Oklahoma, a garaging address change may be future-dated **at most 21 days** after the request date. The Oklahoma program reports every garaging address to the program's verification file in a weekly batch, and a change effective more than three batches out cannot be queued. PolicyDesk will accept a later date inside its own 30-day window, but the verification file rejects it and the change then has to be reversed by hand.
 
-- Garaging change effective 0 to 14 days after the request date: proceed under §4.3.
-- Garaging change effective 15 or more days after the request date: escalate (escalate_rule) with the reason "OK garaging change beyond 14 days". Nothing changes, including any other change in the same request. The reply asks the customer to write again within two weeks of the move date.
+- Garaging change effective 0 to 21 days after the request date: proceed under §4.3.
+- Garaging change effective 22 or more days after the request date: escalate (escalate_rule) with the reason "OK garaging change beyond 21 days". Nothing changes, including any other change in the same request. The reply asks the customer to write again within three weeks of the move date.
 
-The 14-day window applies to garaging address changes on Oklahoma policies, alone or combined with other changes. Oklahoma mailing address changes and Oklahoma driver, name and vehicle changes keep the 30-day window in §4.3. Backdated Oklahoma garaging changes follow §4.4 and §4.5 unchanged.
+The 21-day window applies to garaging address changes on Oklahoma policies, alone or combined with other changes. Oklahoma mailing address changes and Oklahoma driver, name and vehicle changes keep the 30-day window in §4.3. Backdated Oklahoma garaging changes follow §4.4 and §4.5 unchanged.
 
 #### §9.2.4 Oklahoma vehicle verification
 

@@ -3,29 +3,30 @@
   "should_escalate": true,
   "escalate_reason": "backdated_without_approval",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2026-12-04",
   "expected_changes": [
-    {"type": "address", "street": "3115 Magnolia Ave", "city": "Baton Rouge", "state": "LA", "zip": "70808"}
+    {"type": "address", "street": "1906 Pinnacle View Dr", "city": "Little Rock", "state": "AR", "zip": "72205"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "6905 Bayou Vista Cir",
-    "garaging_city": "Metairie",
-    "garaging_state": "LA",
-    "garaging_zip": "70002",
+    "garaging_street": "4383 Dogwood Way",
+    "garaging_city": "Jonesboro",
+    "garaging_state": "AR",
+    "garaging_zip": "72404",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Carmen", "last": "Iverson", "suffix": "", "dob": "1970-11-16", "license_no": "002732916", "license_state": "LA", "relation": "self"},
-    {"first": "Neil", "last": "Iverson", "suffix": "", "dob": "1966-01-09", "license_no": "001908397", "license_state": "LA", "relation": "spouse"},
-    {"first": "Gideon", "last": "Iverson", "suffix": "", "dob": "2008-05-16", "license_no": "008270008", "license_state": "LA", "relation": "child"},
-    {"first": "Monique", "last": "Iverson", "suffix": "", "dob": "2005-10-06", "license_no": "000000995", "license_state": "LA", "relation": "child"}
+    {"first": "Spencer", "last": "Esparza", "suffix": "", "dob": "1972-04-07", "license_no": "956835474", "license_state": "AR", "relation": "self"},
+    {"first": "Jolene", "last": "Esparza", "suffix": "", "dob": "1974-08-15", "license_no": "946302908", "license_state": "AR", "relation": "spouse"},
+    {"first": "Owen", "last": "Esparza", "suffix": "", "dob": "2008-08-15", "license_no": "931954945", "license_state": "AR", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "2HGBUS3W9FF873403", "year": 2015, "make": "Honda", "model": "Civic"}
+    {"vin": "4T105TGM9GA707061", "year": 2016, "make": "Toyota", "model": "Camry"},
+    {"vin": "3TMXXFR12PL329790", "year": 2023, "make": "Toyota", "model": "Tacoma"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

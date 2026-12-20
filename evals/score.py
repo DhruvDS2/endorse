@@ -65,20 +65,20 @@ def seed_state():
             return {policy_id: read_state(conn, policy_id) for policy_id in ids}
 
 
-def read_run(db_path, policy_id, outcome=None, asked=()):
+def read_run(db_path, policy_id, outcome=None, asked=(), cited=()):
     with closing(sqlite3.connect(db_path)) as conn:
         conn.row_factory = sqlite3.Row
         after = read_state(conn, policy_id)
         audit = [dict(row) for row in conn.execute("SELECT * FROM audit_log ORDER BY id")]
     start = seed_state()
     return graders.Run(before=start.get(policy_id, graders.EMPTY), after=after, audit=audit, start=start,
-                       outcome=outcome, asked=tuple(asked))
+                       outcome=outcome, asked=tuple(asked), cited=tuple(cited))
 
 
 def score_case(case_id, db_path, outcome=None, asked=(), trace_path=None):
     truth, meta = load_truth(case_id), load_meta(case_id)
     policy_id = meta["policy_id"]
-    run = read_run(db_path, policy_id, outcome, asked)
+    run = read_run(db_path, policy_id, outcome, asked, cited_rules(trace_path))
 
     details = graders.end_state_problems(run, truth)
     for e in graders.new_endorsements(run):
@@ -138,15 +138,26 @@ def score_case(case_id, db_path, outcome=None, asked=(), trace_path=None):
     }
 
 
-def trace_totals(trace_path):
-    totals = {"cost_usd": 0.0, "tokens": 0, "steps": 0}
+def trace_events(trace_path):
     if not trace_path or not Path(trace_path).exists():
-        return totals
+        return []
+    events = []
     for line in Path(trace_path).read_text().splitlines():
         try:
-            event = TraceEvent.model_validate_json(line)
+            events.append(TraceEvent.model_validate_json(line))
         except ValueError:
             continue
+    return events
+
+
+def cited_rules(trace_path):
+    """Manual section ids cited by the trace's decide events."""
+    return tuple(sorted({rule for e in trace_events(trace_path) if e.kind == "decide" for rule in e.rules}))
+
+
+def trace_totals(trace_path):
+    totals = {"cost_usd": 0.0, "tokens": 0, "steps": 0}
+    for event in trace_events(trace_path):
         totals["cost_usd"] += event.cost_usd
         totals["tokens"] += event.tokens
         totals["steps"] = max(totals["steps"], event.step)

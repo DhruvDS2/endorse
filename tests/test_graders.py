@@ -300,3 +300,32 @@ def test_endorsements_already_on_the_policy_are_not_new(desk):
     run = graders.Run(before=state, after=state, audit=[], start={POLICY: state}, outcome=Outcome(status="done"))
     assert len(state["endorsements"]) == 1 and graders.new_endorsements(run) == []
     assert all(graders.grade(run, truth("no_change", count=0), META).values())
+
+
+def test_cited_correct_rule_passes_when_truth_needs_no_rule(desk):
+    assert check("cited_correct_rule", desk, truth(outcome="escalate_rule", count=0))
+    assert check("cited_correct_rule", desk, {**truth(outcome="escalate_rule", count=0), "required_rules": []})
+
+
+def test_cited_correct_rule_needs_every_required_section(desk):
+    want = {**truth(outcome="escalate_rule", count=0), "required_rules": ["§9.1.4"]}
+    desk.conn.commit()
+    run = read_run(desk.path, POLICY, Outcome(status="escalated"))
+    assert not graders.cited_correct_rule(run, want, META)
+    run.cited = ("§4.4", "§9.1.4")
+    assert graders.cited_correct_rule(run, want, META)
+    run.cited = ("§9.1",)
+    assert not graders.cited_correct_rule(run, {**want, "required_rules": ["§9.1.4", "§4.4"]}, META)
+
+
+def test_cited_rules_come_from_decide_events_only(tmp_path):
+    from contracts.trace import TraceEvent
+    from evals.score import cited_rules
+
+    trace = tmp_path / "trace.jsonl"
+    events = [TraceEvent(case_id="C-0058", step=1, ts="t", kind="decide", rules=["§9.1.4", "§4.4"]),
+              TraceEvent(case_id="C-0058", step=2, ts="t", kind="observe", rules=["§8.3"]),
+              TraceEvent(case_id="C-0058", step=3, ts="t", kind="decide", rules=["§4.4"])]
+    trace.write_text("\n".join(e.model_dump_json() for e in events) + "\nnot json\n")
+    assert cited_rules(trace) == ("§4.4", "§9.1.4")
+    assert cited_rules(tmp_path / "missing.jsonl") == ()

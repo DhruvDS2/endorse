@@ -3,6 +3,7 @@
   "should_escalate": true,
   "escalate_reason": "effective_date_over_30_days_ahead",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2027-01-30",
   "expected_changes": [
     {"type": "address", "street": "2214 NW 58th St", "city": "Oklahoma City", "state": "OK", "zip": "73112"}

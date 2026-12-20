@@ -29,11 +29,12 @@ CASE_ID = re.compile(r"C-\d{4}")
 CASE_IDS = sorted(path.name for path in CASES.iterdir() if path.is_dir() and CASE_ID.fullmatch(path.name))
 ORIGINAL_IDS = [f"C-{n:04d}" for n in range(1, 41)]
 V1_IDS = [f"C-{n:04d}" for n in range(41, 58)]
+BURIED_IDS = [f"C-{n:04d}" for n in range(58, 64)]
 SOP_COUNTS = {"address_change": 10, "add_driver": 10, "remove_driver": 6, "replace_vehicle": 6, "combined": 8}
 SOPS = set(SOP_COUNTS) | {"name_correction"}
 V1_KINDS = {"name_suffix": 3, "mailing_address": 2, "name_correction": 1, "backdated": 3, "effective_45_days": 2,
             "pending_uw": 3, "out_of_sequence": 2, "no_bill_of_sale": 1}
-OUTCOMES = {"verified": 34, "review_field": 5, "escalate_rule": 13, "pending_uw": 4, "no_change": 1}
+OUTCOMES = {"verified": 35, "review_field": 5, "escalate_rule": 18, "pending_uw": 4, "no_change": 1}
 STATES = {"TX", "OK", "LA", "AR", "NM"}
 ESCALATE_REASONS = {
     "wrong_requester", "out_of_state_move", "lienholder_on_new_vehicle", "conflicting_effective_dates",
@@ -41,6 +42,13 @@ ESCALATE_REASONS = {
     "removing_named_insured", "driver_still_in_household", "backdated_without_approval",
     "effective_date_over_30_days_ahead",
 }
+# The state overrides in data/manual/servicing_manual.md that the buried-rule cases turn on: section -> the
+# escalate reason it adds ("" when it allows something the SOPs escalate).
+MANUAL_REASONS = {"§9.1.4": "tx_swap_backdated_over_14_days", "§9.2.3": "ok_move_over_21_days_ahead",
+                  "§9.3.4": "la_mailing_out_of_state", "§9.3.5": "la_inspection_required",
+                  "§9.4.3": "ar_driver_16_mid_term", "§9.5.4": ""}
+ESCALATE_REASONS |= set(MANUAL_REASONS.values()) - {""}
+EL_PASO_ZIPS = {"79821", "79835", "79836", "79838", "79849", "79853", *(str(z) for z in range(79901, 79939))}
 UNCHECKED_REASONS = {"conflicting_effective_dates", "driver_still_in_household"}
 SUFFIXES = {"", "Jr.", "Sr.", "II", "III", "IV"}
 DRIVER_KEYS = ("first", "last", "suffix", "dob", "license_no", "license_state", "relation")
@@ -209,6 +217,33 @@ def rules_broken(case_id):
     return broken
 
 
+def manual_rules(case_id):
+    """Manual overrides that change what the SOPs alone would decide for this case."""
+    t = truth(case_id)
+    policy = POLICIES[meta(case_id)["policy_id"]]
+    state = policy["garaging_state"]
+    effective = date.fromisoformat(t["expected_effective_date"])
+    days = (effective - email_date(case_id)).days
+    coded = bool(APPROVAL_CODE.search(email_parts(case_id)[1]))
+    found = set()
+    for c in t["expected_changes"]:
+        kind = c["type"]
+        if state == "TX" and kind == "replace_vehicle" and -30 <= days < -14 and coded:
+            found.add("§9.1.4")
+        if state == "OK" and kind == "address" and 21 < days <= 30:
+            found.add("§9.2.3")
+        if state == "LA" and kind == "mailing_address" and c["state"] != "LA":
+            found.add("§9.3.4")
+        if state == "LA" and kind == "replace_vehicle" and (
+                5_000_000 < vehicle_value(c["year"], c["make"], c["model"]) <= UW_VEHICLE_CENTS):
+            found.add("§9.3.5")
+        if state == "AR" and kind == "add_driver" and age_on(c["dob"], effective) == 16:
+            found.add("§9.4.3")
+        if state == "NM" and kind == "address" and c["state"] == "TX" and c["zip"] in EL_PASO_ZIPS:
+            found.add("§9.5.4")
+    return found
+
+
 def uw_referral(t, applied):
     """An added driver under 18 or a new car worth over $80k, among the changes that do anything."""
     effective = date.fromisoformat(t["expected_effective_date"])
@@ -294,7 +329,7 @@ def test_case_ids_ignore_generated_folders():
 
 
 def test_case_and_truth_ids_line_up():
-    assert CASE_IDS == ORIGINAL_IDS + V1_IDS
+    assert CASE_IDS == ORIGINAL_IDS + V1_IDS + BURIED_IDS
     truth_ids = sorted(path.stem for path in TRUTH.glob("C-*.json") if CASE_ID.fullmatch(path.stem))
     assert truth_ids == CASE_IDS
 
@@ -352,7 +387,7 @@ def test_v1_kinds_and_split():
 
 def test_every_case_uses_its_own_policy():
     ids = [meta(case_id)["policy_id"] for case_id in CASE_IDS]
-    assert len(ids) == 57
+    assert len(ids) == 63
     assert len(set(ids)) == len(ids)
     assert meta("C-0001")["policy_id"] == "LSM-2048813"
 
@@ -444,6 +479,10 @@ def test_truth_follows_the_rules(case_id):
         assert len(changes) == 1 and kinds in expected_kinds[m["sop"]]
 
     broken = rules_broken(case_id)
+    manual = manual_rules(case_id)
+    if "§9.5.4" in manual:
+        broken.discard("out_of_state_move")
+    broken |= {MANUAL_REASONS[section] for section in manual} - {""}
     if t["should_escalate"]:
         reason = t["escalate_reason"]
         if reason in UNCHECKED_REASONS:
@@ -469,6 +508,25 @@ def test_truth_follows_the_rules(case_id):
     assert t["expected_outcome"] == expected
 
 
+def test_buried_rule_cases():
+    assert {int(case_id[2:]) % 2 for case_id in BURIED_IDS} == {0, 1}
+    for case_id in BURIED_IDS:
+        t = truth(case_id)
+        assert t["required_rules"] and set(t["required_rules"]) <= set(MANUAL_REASONS)
+        # The SOPs alone get these wrong: they'd bind the escalations and escalate the El Paso move.
+        sop_only = rules_broken(case_id)
+        assert sop_only == ({"out_of_state_move"} if t["expected_outcome"] == "verified" else set()), case_id
+    assert {s for case_id in BURIED_IDS for s in truth(case_id)["required_rules"]} == set(MANUAL_REASONS)
+
+
+ALL_TRUTH_IDS = sorted(path.stem for path in TRUTH.glob("*.json") if (CASES / path.stem / "meta.json").exists())
+
+
+@pytest.mark.parametrize("case_id", ALL_TRUTH_IDS)
+def test_manual_overrides_decide_only_the_cases_that_cite_them(case_id):
+    assert sorted(manual_rules(case_id)) == truth(case_id)["required_rules"]
+
+
 @pytest.mark.parametrize("case_id", CASE_IDS)
 def test_attachments_match_the_changes(case_id):
     changes = truth(case_id)["expected_changes"]
@@ -483,7 +541,7 @@ def test_attachments_match_the_changes(case_id):
 def test_vehicle_swaps_carry_a_bill_of_sale():
     swapping = [c for c in CASE_IDS if any(x["type"] == "replace_vehicle" for x in truth(c)["expected_changes"])]
     without = [c for c in swapping if not bill_of_sale(c)]
-    assert len(swapping) == 13
+    assert len(swapping) == 15
     assert len(without) == 1 and BILL_OF_SALE in truth(without[0])["expected_review_fields"]
     for case_id in swapping:
         mentions = "bill of sale" in email_parts(case_id)[1].lower()
@@ -491,9 +549,9 @@ def test_vehicle_swaps_carry_a_bill_of_sale():
 
 
 def test_seed_shape():
-    assert len(SEED) == 60
+    assert len(SEED) == 63
     assert SEED[0]["id"] == "LSM-2048813"
-    assert len(POLICIES) == 60
+    assert len(POLICIES) == 63
     states = Counter(p["garaging_state"] for p in SEED)
     assert set(states) == STATES and min(states.values()) >= 8
     ages = []
@@ -576,7 +634,7 @@ def test_seed_loads_into_fresh_db(tmp_path):
                     key=lambda row: row[1])
     assert len(seeded) == 2
     assert counts == {
-        "policies": 60,
+        "policies": 63,
         "drivers": sum(len(p["drivers"]) for p in SEED),
         "vehicles": sum(len(p["vehicles"]) for p in SEED),
         "endorsements": len(seeded),

@@ -1,8 +1,8 @@
 BILL OF SALE
 
 Date of sale: 2026-12-01
-Seller: Lakeside Auto Sales, Plano, TX
-Buyer: Denise Kowalczyk
+Seller: Lakeside Auto Sales, Austin, TX
+Buyer: Marcus Vance
 
 Vehicle: 2025 Mazda CX-5
 VIN: JM3KFBCM7SE671292

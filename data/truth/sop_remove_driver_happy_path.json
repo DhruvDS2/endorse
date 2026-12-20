@@ -3,29 +3,29 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-17",
   "expected_changes": [
-    {"type": "remove_driver", "first": "Savannah", "last": "Fairbanks", "reason": "moved out"}
+    {"type": "remove_driver", "first": "Monique", "last": "Iverson", "reason": "moved out"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "8632 Prairie Dawn St",
-    "garaging_city": "Fort Worth",
-    "garaging_state": "TX",
-    "garaging_zip": "76116",
+    "garaging_street": "6905 Bayou Vista Cir",
+    "garaging_city": "Metairie",
+    "garaging_state": "LA",
+    "garaging_zip": "70002",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Dustin", "last": "Fairbanks", "suffix": "", "dob": "1954-03-06", "license_no": "20514354", "license_state": "TX", "relation": "self"},
-    {"first": "Priscilla", "last": "Benavides", "suffix": "", "dob": "1958-02-04", "license_no": "13593118", "license_state": "TX", "relation": "spouse"},
-    {"first": "Jared", "last": "Fairbanks", "suffix": "", "dob": "2003-07-20", "license_no": "28060678", "license_state": "TX", "relation": "child"}
+    {"first": "Carmen", "last": "Iverson", "suffix": "", "dob": "1970-11-16", "license_no": "002732916", "license_state": "LA", "relation": "self"},
+    {"first": "Neil", "last": "Iverson", "suffix": "", "dob": "1966-01-09", "license_no": "001908397", "license_state": "LA", "relation": "spouse"},
+    {"first": "Gideon", "last": "Iverson", "suffix": "", "dob": "2008-05-16", "license_no": "008270008", "license_state": "LA", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "KM8RT2R88RW738007", "year": 2024, "make": "Hyundai", "model": "Tucson"},
-    {"vin": "1C4PMV9N9GZ991333", "year": 2016, "make": "Jeep", "model": "Wrangler"}
+    {"vin": "2HGBUS3W9FF873403", "year": 2015, "make": "Honda", "model": "Civic"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

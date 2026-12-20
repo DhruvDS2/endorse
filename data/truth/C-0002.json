@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-12",
   "expected_changes": [
     {"type": "add_driver", "first": "Josie", "last": "Gentry", "suffix": "", "dob": "1990-04-03", "license_no": "26114857", "license_state": "TX", "relation": "spouse"}

@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "pending_uw",
+  "required_rules": [],
   "expected_effective_date": "2026-12-16",
   "expected_changes": [
     {"type": "replace_vehicle", "old_vin": "", "old_year": null, "old_make": "Dodge", "old_model": "Charger", "new_vin": "WP1AA2AY3VDA41738", "year": 2027, "make": "Porsche", "model": "Cayenne", "has_lienholder": false}

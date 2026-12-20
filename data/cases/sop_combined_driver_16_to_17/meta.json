@@ -1,7 +1,7 @@
 {
   "case_id": "sop_combined_driver_16_to_17",
   "sop": "combined",
-  "policy_id": "LSM-4098182",
+  "policy_id": "LSM-1219556",
   "faults": [],
   "attachments": []
 }

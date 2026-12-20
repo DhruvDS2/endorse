@@ -3,27 +3,30 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2026-12-05",
   "expected_changes": [
-    {"type": "remove_driver", "first": "Spencer", "last": "Jessup", "reason": "moved out"}
+    {"type": "remove_driver", "first": "Jared", "last": "Fairbanks", "reason": "moved out"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "1119 Agarita Dr",
-    "garaging_city": "Waco",
+    "garaging_street": "8632 Prairie Dawn St",
+    "garaging_city": "Fort Worth",
     "garaging_state": "TX",
-    "garaging_zip": "76710",
+    "garaging_zip": "76116",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Brooke", "last": "Jessup", "suffix": "", "dob": "1979-05-17", "license_no": "17908497", "license_state": "TX", "relation": "self"},
-    {"first": "Aaron", "last": "Jessup", "suffix": "", "dob": "2010-10-16", "license_no": "33936772", "license_state": "TX", "relation": "child"}
+    {"first": "Dustin", "last": "Fairbanks", "suffix": "", "dob": "1954-03-06", "license_no": "20514354", "license_state": "TX", "relation": "self"},
+    {"first": "Priscilla", "last": "Benavides", "suffix": "", "dob": "1958-02-04", "license_no": "13593118", "license_state": "TX", "relation": "spouse"},
+    {"first": "Savannah", "last": "Fairbanks", "suffix": "", "dob": "2001-04-13", "license_no": "23132209", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "5NPE6THM8MZ228697", "year": 2021, "make": "Hyundai", "model": "Elantra"}
+    {"vin": "KM8RT2R88RW738007", "year": 2024, "make": "Hyundai", "model": "Tucson"},
+    {"vin": "1C4PMV9N9GZ991333", "year": 2016, "make": "Jeep", "model": "Wrangler"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

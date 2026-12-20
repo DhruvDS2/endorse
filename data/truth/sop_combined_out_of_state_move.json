@@ -3,28 +3,28 @@
   "should_escalate": true,
   "escalate_reason": "out_of_state_move",
   "expected_outcome": "escalate_rule",
+  "required_rules": [],
   "expected_effective_date": "2026-12-22",
   "expected_changes": [
     {"type": "address", "street": "1906 Pinnacle View Dr", "city": "Little Rock", "state": "AR", "zip": "72205"},
-    {"type": "add_driver", "first": "Theo", "last": "Vance", "suffix": "", "dob": "1999-05-09", "license_no": "42670149", "license_state": "TX", "relation": "other"}
+    {"type": "add_driver", "first": "Theo", "last": "Quintero", "suffix": "", "dob": "1999-05-09", "license_no": "002670149", "license_state": "LA", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "5831 Pecan Grove Rd",
-    "garaging_city": "Austin",
-    "garaging_state": "TX",
-    "garaging_zip": "78759",
+    "garaging_street": "861 Levee Ave",
+    "garaging_city": "New Orleans",
+    "garaging_state": "LA",
+    "garaging_zip": "70119",
     "mailing_street": "",
     "mailing_city": "",
     "mailing_state": "",
     "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Celeste", "last": "Vance", "suffix": "", "dob": "1978-03-17", "license_no": "31441787", "license_state": "TX", "relation": "self"}
+    {"first": "Brianna", "last": "Quintero", "suffix": "", "dob": "1984-07-09", "license_no": "006896512", "license_state": "LA", "relation": "self"}
   ],
   "expected_vehicles": [
-    {"vin": "1HG2AT5U1KA727195", "year": 2019, "make": "Honda", "model": "Accord"},
-    {"vin": "1GC0Z9ZS1AN530304", "year": 2010, "make": "Chevrolet", "model": "Silverado 1500"}
+    {"vin": "1N6WFVR46KJ398868", "year": 2019, "make": "Nissan", "model": "Frontier"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

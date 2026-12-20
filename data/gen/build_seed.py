@@ -44,6 +44,8 @@ SEED_ENDORSEMENTS = {
 }
 
 STATE_COUNTS = {"TX": 19, "OK": 10, "LA": 10, "AR": 10, "NM": 10}
+# Drawn after the others so those stay byte-for-byte the same: policies for lane H's buried-rule cases.
+EXTRA_STATES = ["TX", "LA", "LA"]
 
 CITIES = {
     "TX": [
@@ -349,7 +351,7 @@ def build():
     rng.shuffle(states)
     ids = {FIRST_POLICY["id"]}
     policies = [FIRST_POLICY]
-    for state in states:
+    for state in states + EXTRA_STATES:
         policy_id = FIRST_POLICY["id"]
         while policy_id in ids:
             policy_id = f"LSM-{rng.randint(1000000, 9999999)}"

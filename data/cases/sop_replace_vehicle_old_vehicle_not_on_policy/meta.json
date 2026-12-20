@@ -1,7 +1,7 @@
 {
   "case_id": "sop_replace_vehicle_old_vehicle_not_on_policy",
   "sop": "replace_vehicle",
-  "policy_id": "LSM-3835066",
+  "policy_id": "LSM-6374304",
   "faults": [],
   "attachments": [
     "bill_of_sale.txt"

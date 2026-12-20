@@ -3,6 +3,7 @@
   "should_escalate": false,
   "escalate_reason": "",
   "expected_outcome": "verified",
+  "required_rules": [],
   "expected_effective_date": "2027-01-01",
   "expected_changes": [
     {"type": "address", "street": "2908 S 74th St", "city": "Fort Smith", "state": "AR", "zip": "72903"}

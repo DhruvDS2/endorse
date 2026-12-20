@@ -1,7 +1,7 @@
 {
   "case_id": "sop_combined_lienholder_on_new_vehicle",
   "sop": "combined",
-  "policy_id": "LSM-8159809",
+  "policy_id": "LSM-3938312",
   "faults": [],
   "attachments": [
     "bill_of_sale.txt"
