@@ -1,0 +1,16 @@
+.rq-head { padding: 4px 4px 0; }
+.rq-card { padding: 18px 20px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.rq-main { flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rq-title { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 16px; }
+.rq-chip { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--yellow); color: var(--black); }
+.rq-chip.block { background: #fde2e2; color: #991b1b; }
+.rq-reason { font-size: 14px; color: #3f3f3a; }
+.rq-note { font-size: 13px; color: var(--warn-text); }
+.rq-strip { background: var(--lime); border-radius: var(--radius); padding: 16px 20px; display: flex; gap: 16px 20px; align-items: center; flex-wrap: wrap; color: #2b3a0e; }
+.rq-strip-text { flex: 1 1 320px; font-size: 14px; }
+.rq-strip-text strong { display: block; color: var(--text); font-size: 15px; }
+.rq-strip a { font-weight: 500; color: var(--text); text-decoration: underline; }
+.rq-counts { display: flex; gap: 20px; font-size: 14px; }
+.rq-counts strong { font-size: 20px; color: var(--text); }
+.rq-empty { padding: 20px; }
+.rq-card .actions .btn { text-decoration: none; }
