@@ -1,4 +1,4 @@
-From: kowalczyk.h@mailbox.example
+From: lflanagan@netmail.example
 To: service@lonestarmutual.example
 Date: 2026-12-12 17:29
 Subject: A few changes to our policy
@@ -7,11 +7,11 @@ Hi,
 
 We have a few changes:
 
-- We moved. The new address is 2208 Arroyo Seco Rd NE, Albuquerque, NM 87112, and that's where the cars are parked now.
-- Please add my daughter Lucia Kowalczyk to the policy. Lucia was born 7/1/2009 and has a New Mexico license, number 013138157.
+- We moved. The new address is 2214 Mesquite Bend Dr, Austin, TX 78745, and that's where the cars are parked now.
+- Please add my daughter Lucia Flanagan to the policy. Lucia was born 7/1/2009 and has a Texas license, number 13138157.
 
 Please make these changes effective December 19.
 
 Thanks,
-Heather Kowalczyk
-Policy LSM-8689284
+Landon Flanagan
+Policy LSM-4098182

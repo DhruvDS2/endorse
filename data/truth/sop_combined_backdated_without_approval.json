@@ -5,22 +5,27 @@
   "expected_outcome": "escalate_rule",
   "expected_effective_date": "2026-11-27",
   "expected_changes": [
-    {"type": "address", "street": "804 Redbud Ln", "city": "Norman", "state": "OK", "zip": "73071"},
-    {"type": "add_driver", "first": "Lucia", "last": "Cantu", "suffix": "", "dob": "1988-08-13", "license_no": "P385699833", "license_state": "OK", "relation": "other"}
+    {"type": "address", "street": "67 Camino Cielo", "city": "Santa Fe", "state": "NM", "zip": "87505"},
+    {"type": "add_driver", "first": "Lucia", "last": "Whitfield", "suffix": "", "dob": "1988-08-13", "license_no": "071096172", "license_state": "NM", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "8412 Cimarron Blvd",
-    "garaging_city": "Oklahoma City",
-    "garaging_state": "OK",
-    "garaging_zip": "73120"
+    "garaging_street": "8898 Rio Bravo Rd",
+    "garaging_city": "Las Cruces",
+    "garaging_state": "NM",
+    "garaging_zip": "88007",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Preston", "last": "Cantu", "dob": "1979-09-18", "license_no": "D580356014", "license_state": "OK", "relation": "self"},
-    {"first": "Vernon", "last": "Dowling", "dob": "1987-06-11", "license_no": "S529685442", "license_state": "OK", "relation": "other"}
+    {"first": "Colby", "last": "Whitfield", "suffix": "", "dob": "1999-09-26", "license_no": "091481883", "license_state": "NM", "relation": "self"},
+    {"first": "Natalie", "last": "Castellanos", "suffix": "", "dob": "1987-03-17", "license_no": "072025340", "license_state": "NM", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "5TDD26M71PR445352", "year": 2023, "make": "Toyota", "model": "Highlander"}
+    {"vin": "1G12WTWG7EZ858963", "year": 2014, "make": "Chevrolet", "model": "Malibu"},
+    {"vin": "4T1X32X65PU460684", "year": 2023, "make": "Toyota", "model": "Camry"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

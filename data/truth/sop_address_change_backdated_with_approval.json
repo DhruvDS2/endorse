@@ -5,25 +5,25 @@
   "expected_outcome": "verified",
   "expected_effective_date": "2026-11-29",
   "expected_changes": [
-    {"type": "address", "street": "2208 Arroyo Seco Rd NE", "city": "Albuquerque", "state": "NM", "zip": "87112"}
+    {"type": "address", "street": "1520 NW 39th St", "city": "Oklahoma City", "state": "OK", "zip": "73118"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "2208 Arroyo Seco Rd NE",
-    "garaging_city": "Albuquerque",
-    "garaging_state": "NM",
-    "garaging_zip": "87112"
+    "garaging_street": "1520 NW 39th St",
+    "garaging_city": "Oklahoma City",
+    "garaging_state": "OK",
+    "garaging_zip": "73118",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Ellis", "last": "Oakes", "dob": "1953-01-12", "license_no": "081221667", "license_state": "NM", "relation": "self"},
-    {"first": "Danielle", "last": "Purcell", "dob": "1949-09-24", "license_no": "018829375", "license_state": "NM", "relation": "spouse"},
-    {"first": "Kayla", "last": "Oakes", "dob": "2010-09-25", "license_no": "097928243", "license_state": "NM", "relation": "child"},
-    {"first": "Quentin", "last": "Oakes", "dob": "2004-01-11", "license_no": "046339867", "license_state": "NM", "relation": "child"}
+    {"first": "Valerie", "last": "Holloway", "suffix": "", "dob": "1958-02-16", "license_no": "P207251471", "license_state": "OK", "relation": "self"}
   ],
   "expected_vehicles": [
-    {"vin": "3VW3U5UR4MD972899", "year": 2021, "make": "Volkswagen", "model": "Jetta"},
-    {"vin": "2T17DZC07FA767129", "year": 2015, "make": "Toyota", "model": "Corolla"},
-    {"vin": "5XYSPR397SB700532", "year": 2025, "make": "Kia", "model": "Sorento"}
+    {"vin": "2T3UU0MLXNX552502", "year": 2022, "make": "Toyota", "model": "RAV4"},
+    {"vin": "1FM5WJZ70LD055452", "year": 2020, "make": "Ford", "model": "Escape"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

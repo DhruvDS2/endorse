@@ -6,22 +6,24 @@
   "expected_effective_date": "2027-01-16",
   "expected_changes": [
     {"type": "address", "street": "918 Live Oak St", "city": "Waco", "state": "TX", "zip": "76706"},
-    {"type": "add_driver", "first": "Theo", "last": "Kincaid", "suffix": "", "dob": "1992-05-25", "license_no": "76458456", "license_state": "TX", "relation": "other"}
+    {"type": "add_driver", "first": "Theo", "last": "Delacroix", "suffix": "", "dob": "1992-05-25", "license_no": "76458456", "license_state": "TX", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "543 Agarita Ln",
-    "garaging_city": "Fort Worth",
+    "garaging_street": "9589 Lantana Blvd",
+    "garaging_city": "Waco",
     "garaging_state": "TX",
-    "garaging_zip": "76107"
+    "garaging_zip": "76706",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Bethany", "last": "Kincaid", "dob": "1996-02-10", "license_no": "47930800", "license_state": "TX", "relation": "self"},
-    {"first": "Danielle", "last": "Okafor", "dob": "1965-01-20", "license_no": "48527584", "license_state": "TX", "relation": "other"}
+    {"first": "Marcus", "last": "Delacroix", "suffix": "", "dob": "1967-06-29", "license_no": "29690477", "license_state": "TX", "relation": "self"}
   ],
   "expected_vehicles": [
-    {"vin": "2C3BZHGY0KY704419", "year": 2019, "make": "Dodge", "model": "Charger"},
-    {"vin": "1HG78PKDXSU505539", "year": 2025, "make": "Honda", "model": "Accord"}
+    {"vin": "4T1E4JTG2HK579285", "year": 2017, "make": "Toyota", "model": "Camry"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

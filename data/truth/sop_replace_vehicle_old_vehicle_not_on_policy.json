@@ -9,17 +9,22 @@
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "3173 Prairie Dawn Way",
-    "garaging_city": "Austin",
-    "garaging_state": "TX",
-    "garaging_zip": "78745"
+    "garaging_street": "5977 Chinquapin Ln",
+    "garaging_city": "Springdale",
+    "garaging_state": "AR",
+    "garaging_zip": "72764",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Marcus", "last": "Vance", "dob": "1959-02-25", "license_no": "40615009", "license_state": "TX", "relation": "self"}
+    {"first": "Brianna", "last": "Zelinski", "suffix": "", "dob": "1985-03-25", "license_no": "946468885", "license_state": "AR", "relation": "self"},
+    {"first": "Ivan", "last": "Corrigan", "suffix": "", "dob": "1990-01-24", "license_no": "934976754", "license_state": "AR", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "1N40GEARX9E620415", "year": 2009, "make": "Nissan", "model": "Altima"},
-    {"vin": "1GC107ET28L034953", "year": 2008, "make": "Chevrolet", "model": "Silverado 1500"}
+    {"vin": "3KP1J8M18NM307617", "year": 2022, "make": "Kia", "model": "Forte"},
+    {"vin": "JN8UBFD0XKA063293", "year": 2019, "make": "Nissan", "model": "Rogue"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

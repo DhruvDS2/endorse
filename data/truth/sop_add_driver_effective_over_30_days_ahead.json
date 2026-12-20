@@ -5,22 +5,26 @@
   "expected_outcome": "escalate_rule",
   "expected_effective_date": "2027-01-26",
   "expected_changes": [
-    {"type": "add_driver", "first": "Maya", "last": "Cantu", "suffix": "", "dob": "1975-08-26", "license_no": "94017533", "license_state": "TX", "relation": "other"}
+    {"type": "add_driver", "first": "Maya", "last": "Flanagan", "suffix": "", "dob": "1975-08-26", "license_no": "054017533", "license_state": "NM", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "1079 Pecan Grove Dr",
-    "garaging_city": "Waco",
-    "garaging_state": "TX",
-    "garaging_zip": "76712"
+    "garaging_street": "3429 Camino Alto Rd",
+    "garaging_city": "Rio Rancho",
+    "garaging_state": "NM",
+    "garaging_zip": "87124",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Spencer", "last": "Cantu", "dob": "1960-03-02", "license_no": "21127546", "license_state": "TX", "relation": "self"},
-    {"first": "Amanda", "last": "Cantu", "dob": "1957-12-31", "license_no": "39824828", "license_state": "TX", "relation": "spouse"},
-    {"first": "Brooke", "last": "Cantu", "dob": "2007-03-23", "license_no": "11051401", "license_state": "TX", "relation": "child"}
+    {"first": "Nolan", "last": "Flanagan", "suffix": "", "dob": "1964-08-25", "license_no": "055260974", "license_state": "NM", "relation": "self"},
+    {"first": "Priscilla", "last": "Wainwright", "suffix": "", "dob": "1963-04-09", "license_no": "034848446", "license_state": "NM", "relation": "spouse"},
+    {"first": "Rafael", "last": "Flanagan", "suffix": "", "dob": "2006-01-13", "license_no": "015894675", "license_state": "NM", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "JF2ZHSYM2KR266008", "year": 2019, "make": "Subaru", "model": "Forester"}
+    {"vin": "1GN5LJ9C8LX583288", "year": 2020, "make": "Chevrolet", "model": "Tahoe"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

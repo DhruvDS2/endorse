@@ -5,22 +5,27 @@
   "expected_outcome": "verified",
   "expected_effective_date": "2026-12-03",
   "expected_changes": [
-    {"type": "add_driver", "first": "Caleb", "last": "Yates", "suffix": "", "dob": "1975-06-28", "license_no": "X001174777", "license_state": "OK", "relation": "other"}
+    {"type": "add_driver", "first": "Caleb", "last": "Dunaway", "suffix": "", "dob": "1975-06-28", "license_no": "007019891", "license_state": "LA", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "4340 Canadian River Blvd",
-    "garaging_city": "Norman",
-    "garaging_state": "OK",
-    "garaging_zip": "73072"
+    "garaging_street": "2359 Spanish Moss St",
+    "garaging_city": "Baton Rouge",
+    "garaging_state": "LA",
+    "garaging_zip": "70810",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Raquel", "last": "Yates", "dob": "1995-06-11", "license_no": "V615822807", "license_state": "OK", "relation": "self"},
-    {"first": "Beau", "last": "Yates", "dob": "1999-07-11", "license_no": "K456268834", "license_state": "OK", "relation": "spouse"},
-    {"first": "Caleb", "last": "Yates", "dob": "1975-06-28", "license_no": "X001174777", "license_state": "OK", "relation": "other"}
+    {"first": "Terrence", "last": "Dunaway", "suffix": "", "dob": "1978-09-06", "license_no": "003098410", "license_state": "LA", "relation": "self"},
+    {"first": "Shelby", "last": "Dunaway", "suffix": "", "dob": "1982-07-08", "license_no": "006349245", "license_state": "LA", "relation": "spouse"},
+    {"first": "Neil", "last": "Dunaway", "suffix": "", "dob": "2005-12-22", "license_no": "000467670", "license_state": "LA", "relation": "child"},
+    {"first": "Caleb", "last": "Dunaway", "suffix": "", "dob": "1975-06-28", "license_no": "007019891", "license_state": "LA", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "1GC640V32JF885544", "year": 2018, "make": "Chevrolet", "model": "Silverado 1500"}
+    {"vin": "3TM5DS6SXHF415208", "year": 2017, "make": "Toyota", "model": "Tacoma"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

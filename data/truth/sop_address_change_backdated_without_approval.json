@@ -5,22 +5,27 @@
   "expected_outcome": "escalate_rule",
   "expected_effective_date": "2026-12-04",
   "expected_changes": [
-    {"type": "address", "street": "2208 Arroyo Seco Rd NE", "city": "Albuquerque", "state": "NM", "zip": "87112"}
+    {"type": "address", "street": "3115 Magnolia Ave", "city": "Baton Rouge", "state": "LA", "zip": "70808"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "3429 Camino Alto Rd",
-    "garaging_city": "Rio Rancho",
-    "garaging_state": "NM",
-    "garaging_zip": "87124"
+    "garaging_street": "6905 Bayou Vista Cir",
+    "garaging_city": "Metairie",
+    "garaging_state": "LA",
+    "garaging_zip": "70002",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Nolan", "last": "Flanagan", "dob": "1964-08-25", "license_no": "055260974", "license_state": "NM", "relation": "self"},
-    {"first": "Priscilla", "last": "Wainwright", "dob": "1963-04-09", "license_no": "034848446", "license_state": "NM", "relation": "spouse"},
-    {"first": "Rafael", "last": "Flanagan", "dob": "2006-01-13", "license_no": "015894675", "license_state": "NM", "relation": "child"}
+    {"first": "Carmen", "last": "Iverson", "suffix": "", "dob": "1970-11-16", "license_no": "002732916", "license_state": "LA", "relation": "self"},
+    {"first": "Neil", "last": "Iverson", "suffix": "", "dob": "1966-01-09", "license_no": "001908397", "license_state": "LA", "relation": "spouse"},
+    {"first": "Gideon", "last": "Iverson", "suffix": "", "dob": "2008-05-16", "license_no": "008270008", "license_state": "LA", "relation": "child"},
+    {"first": "Monique", "last": "Iverson", "suffix": "", "dob": "2005-10-06", "license_no": "000000995", "license_state": "LA", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "1GN5LJ9C8LX583288", "year": 2020, "make": "Chevrolet", "model": "Tahoe"}
+    {"vin": "2HGBUS3W9FF873403", "year": 2015, "make": "Honda", "model": "Civic"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

@@ -1,4 +1,4 @@
-From: clint.ledoux@mailbox.example
+From: danielle.oakes@mailbox.example
 To: service@lonestarmutual.example
 Date: 2026-12-10 08:00
 Subject: A few changes to our policy
@@ -8,10 +8,10 @@ Hi,
 We have a few changes:
 
 - We moved. The new address is 2208 Arroyo Seco Rd NE, Albuquerque, NM 87112, and that's where the cars are parked now.
-- Please add my sister Maya Ledoux to the policy. Maya was born 10/13/1985 and has a New Mexico license, number 066231046.
+- Please add my sister Maya Oakes to the policy. Maya was born 10/13/1985 and has a New Mexico license, number 066231046.
 
 Please make these changes effective December 19.
 
 Thanks,
-Clint Ledoux
-Policy LSM-8072394
+Danielle Oakes
+Policy LSM-6069988

@@ -1,4 +1,4 @@
-From: briannazelinski61@postbox.example
+From: upshaw.k@mailbox.example
 To: service@lonestarmutual.example
 Date: 2026-12-04 12:33
 Subject: A few changes to our policy
@@ -7,11 +7,11 @@ Hi,
 
 We have a few changes:
 
-- We moved. The new address is 1906 Pinnacle View Dr, Little Rock, AR 72205, and that's where the cars are parked now.
-- Please add my sister Maya Zelinski to the policy. Maya was born 5/8/1991 and has an Arkansas license, number 923975418.
+- We moved. The new address is 1520 NW 39th St, Oklahoma City, OK 73118, and that's where the cars are parked now.
+- Please add my sister Maya Upshaw to the policy. Maya was born 5/8/1991 and has an Oklahoma license, number J844520670.
 
 Please make these changes effective December 15.
 
 Thanks,
-Brianna Zelinski
-Policy LSM-3835066
+Kayla D. Upshaw
+Policy LSM-8233204

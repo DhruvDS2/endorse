@@ -5,22 +5,26 @@
   "expected_outcome": "escalate_rule",
   "expected_effective_date": "2026-12-15",
   "expected_changes": [
-    {"type": "remove_driver", "first": "Jared", "last": "Archuleta", "reason": "moved out"}
+    {"type": "remove_driver", "first": "Renata", "last": "Upshaw", "reason": "moved out"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "4061 Turquoise Trail Ln",
-    "garaging_city": "Farmington",
-    "garaging_state": "NM",
-    "garaging_zip": "87401"
+    "garaging_street": "1286 Cypress Point Blvd",
+    "garaging_city": "Lafayette",
+    "garaging_state": "LA",
+    "garaging_zip": "70503",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Paige", "last": "Archuleta", "dob": "1999-05-28", "license_no": "038022164", "license_state": "NM", "relation": "self"},
-    {"first": "Jared", "last": "Archuleta", "dob": "1994-01-22", "license_no": "37755423", "license_state": "TX", "relation": "spouse"}
+    {"first": "Mateo", "last": "Arceneaux", "suffix": "", "dob": "1980-03-19", "license_no": "004530625", "license_state": "LA", "relation": "self"},
+    {"first": "Renata", "last": "Upshaw", "suffix": "", "dob": "1975-11-15", "license_no": "009318945", "license_state": "LA", "relation": "spouse"}
   ],
   "expected_vehicles": [
-    {"vin": "5FN558R76HP709280", "year": 2017, "make": "Honda", "model": "Pilot"},
-    {"vin": "4T1J38FG7HM330099", "year": 2017, "make": "Toyota", "model": "Camry"}
+    {"vin": "1N6E5R0HXFF134566", "year": 2015, "make": "Nissan", "model": "Frontier"},
+    {"vin": "1N64WNXD8KS725369", "year": 2019, "make": "Nissan", "model": "Frontier"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

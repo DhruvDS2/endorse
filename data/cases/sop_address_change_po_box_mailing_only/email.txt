@@ -1,14 +1,14 @@
-From: nolanflanagan61@mailbox.example
+From: ellis.oakes@inbox.example
 To: service@lonestarmutual.example
 Date: 2026-12-15 14:13
 Subject: New address
 
 Hi,
 
-Please change our address to PO Box 9472, Rio Rancho, NM 87124.
+Please change our address to PO Box 9472, Santa Fe, NM 87505.
 
 Please make this effective December 21.
 
 Thanks,
-Nolan Flanagan
-Policy LSM-1841659
+Ellis Oakes
+Policy LSM-6069988

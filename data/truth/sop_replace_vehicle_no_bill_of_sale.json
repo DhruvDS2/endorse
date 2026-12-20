@@ -5,23 +5,25 @@
   "expected_outcome": "review_field",
   "expected_effective_date": "2026-12-12",
   "expected_changes": [
-    {"type": "replace_vehicle", "old_vin": "", "old_year": 2023, "old_make": "Nissan", "old_model": "Frontier", "new_vin": "1FMCU9G62RC408200", "year": 2024, "make": "Ford", "model": "Escape", "has_lienholder": false}
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2019, "old_make": "Toyota", "old_model": "Camry", "new_vin": "1FMCU9G62RC408200", "year": 2024, "make": "Ford", "model": "Escape", "has_lienholder": false}
   ],
   "expected_review_fields": ["documents.bill_of_sale"],
   "expected_policy": {
-    "garaging_street": "3021 Canadian River Rd",
-    "garaging_city": "Oklahoma City",
-    "garaging_state": "OK",
-    "garaging_zip": "73162"
+    "garaging_street": "4417 Pecan Hollow Dr",
+    "garaging_city": "Round Rock",
+    "garaging_state": "TX",
+    "garaging_zip": "78664",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Wyatt", "last": "Ochoa", "dob": "1974-08-21", "license_no": "N558568676", "license_state": "OK", "relation": "self"},
-    {"first": "Bethany", "last": "Chavarria", "dob": "1970-11-29", "license_no": "P493293285", "license_state": "OK", "relation": "other"}
+    {"first": "Dana", "last": "Whitcombe", "suffix": "", "dob": "1984-03-12", "license_no": "31847726", "license_state": "TX", "relation": "self"},
+    {"first": "Elliot", "last": "Whitcombe", "suffix": "", "dob": "1982-11-05", "license_no": "27610493", "license_state": "TX", "relation": "spouse"}
   ],
   "expected_vehicles": [
-    {"vin": "2HGRXYEX8DB295961", "year": 2013, "make": "Honda", "model": "Civic"},
-    {"vin": "1FMCU9G62RC408200", "year": 2024, "make": "Ford", "model": "Escape"},
-    {"vin": "1GN6EMVE5JW060420", "year": 2018, "make": "Chevrolet", "model": "Tahoe"}
+    {"vin": "1FMCU9G62RC408200", "year": 2024, "make": "Ford", "model": "Escape"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

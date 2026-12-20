@@ -5,23 +5,26 @@
   "expected_outcome": "review_field",
   "expected_effective_date": "2026-12-06",
   "expected_changes": [
-    {"type": "address", "street": "804 Redbud Ln", "city": "Norman", "state": "OK", "zip": "73071"}
+    {"type": "address", "street": "742 Bayou Bend Rd", "city": "Lafayette", "state": "LA", "zip": "70503"}
   ],
   "expected_review_fields": ["changes.0.zip"],
   "expected_policy": {
-    "garaging_street": "804 Redbud Ln",
-    "garaging_city": "Norman",
-    "garaging_state": "OK",
-    "garaging_zip": "73071"
+    "garaging_street": "742 Bayou Bend Rd",
+    "garaging_city": "Lafayette",
+    "garaging_state": "LA",
+    "garaging_zip": "70503",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Priscilla", "last": "Iverson", "dob": "1962-11-22", "license_no": "L713591391", "license_state": "OK", "relation": "self"},
-    {"first": "Rafael", "last": "Iverson", "dob": "1962-01-02", "license_no": "J958836104", "license_state": "OK", "relation": "spouse"},
-    {"first": "Denise", "last": "Iverson", "dob": "2002-09-05", "license_no": "P496960645", "license_state": "OK", "relation": "child"}
+    {"first": "Mateo", "last": "Arceneaux", "suffix": "", "dob": "1980-03-19", "license_no": "004530625", "license_state": "LA", "relation": "self"},
+    {"first": "Renata", "last": "Upshaw", "suffix": "", "dob": "1975-11-15", "license_no": "009318945", "license_state": "LA", "relation": "spouse"}
   ],
   "expected_vehicles": [
-    {"vin": "1G1W5S895EB964785", "year": 2014, "make": "Chevrolet", "model": "Malibu"},
-    {"vin": "1HG7ZJFW39A683472", "year": 2009, "make": "Honda", "model": "Accord"}
+    {"vin": "1N6E5R0HXFF134566", "year": 2015, "make": "Nissan", "model": "Frontier"},
+    {"vin": "1N64WNXD8KS725369", "year": 2019, "make": "Nissan", "model": "Frontier"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

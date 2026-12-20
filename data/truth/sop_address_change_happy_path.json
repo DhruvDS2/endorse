@@ -5,23 +5,26 @@
   "expected_outcome": "verified",
   "expected_effective_date": "2026-12-23",
   "expected_changes": [
-    {"type": "address", "street": "3115 Magnolia Ave", "city": "Baton Rouge", "state": "LA", "zip": "70808"}
+    {"type": "address", "street": "2208 Arroyo Seco Rd NE", "city": "Albuquerque", "state": "NM", "zip": "87112"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "3115 Magnolia Ave",
-    "garaging_city": "Baton Rouge",
-    "garaging_state": "LA",
-    "garaging_zip": "70808"
+    "garaging_street": "2208 Arroyo Seco Rd NE",
+    "garaging_city": "Albuquerque",
+    "garaging_state": "NM",
+    "garaging_zip": "87112",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Trina", "last": "Okafor", "dob": "1987-11-15", "license_no": "000308189", "license_state": "LA", "relation": "self"},
-    {"first": "Brent", "last": "Ingram", "dob": "1986-08-30", "license_no": "007800314", "license_state": "LA", "relation": "spouse"},
-    {"first": "Odessa", "last": "Okafor", "dob": "2009-07-27", "license_no": "007093170", "license_state": "LA", "relation": "child"}
+    {"first": "Odessa", "last": "Ingram", "suffix": "", "dob": "1970-11-13", "license_no": "058444692", "license_state": "NM", "relation": "self"},
+    {"first": "Emilio", "last": "Ingram", "suffix": "", "dob": "1968-11-12", "license_no": "056779513", "license_state": "NM", "relation": "spouse"}
   ],
   "expected_vehicles": [
-    {"vin": "1FM80YZC2EC649795", "year": 2014, "make": "Ford", "model": "Explorer"},
-    {"vin": "1GN9RR5E4EF722573", "year": 2014, "make": "Chevrolet", "model": "Tahoe"}
+    {"vin": "1C4AFTPZ0FH560071", "year": 2015, "make": "Jeep", "model": "Grand Cherokee"},
+    {"vin": "1GNBHHYL4NF924399", "year": 2022, "make": "Chevrolet", "model": "Tahoe"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

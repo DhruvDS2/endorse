@@ -1,10 +1,10 @@
 BILL OF SALE
 
 Date of sale: 2026-12-07
-Seller: Lakeside Auto Sales, Broken Arrow, OK
-Buyer: Noelle A. Ellsworth
+Seller: Lakeside Auto Sales, Fort Smith, AR
+Buyer: Bethany Villarreal
 
-Vehicle: 2025 Honda CR-V
-VIN: 7FARS6H85SD184901
-Sale price: $33,200.00
+Vehicle: 2025 Hyundai Tucson
+VIN: 5NMJF3DE6SD184901
+Sale price: $30,100.00
 Payment: financed, lienholder Red River Federal Credit Union

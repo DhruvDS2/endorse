@@ -5,22 +5,29 @@
   "expected_outcome": "verified",
   "expected_effective_date": "2026-12-21",
   "expected_changes": [
-    {"type": "mailing_address", "street": "PO Box 9472", "city": "Rio Rancho", "state": "NM", "zip": "87124"}
+    {"type": "mailing_address", "street": "PO Box 9472", "city": "Santa Fe", "state": "NM", "zip": "87505"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "3429 Camino Alto Rd",
-    "garaging_city": "Rio Rancho",
+    "garaging_street": "1844 Rio Bravo Rd",
+    "garaging_city": "Santa Fe",
     "garaging_state": "NM",
-    "garaging_zip": "87124"
+    "garaging_zip": "87505",
+    "mailing_street": "PO Box 9472",
+    "mailing_city": "Santa Fe",
+    "mailing_state": "NM",
+    "mailing_zip": "87505"
   },
   "expected_drivers": [
-    {"first": "Nolan", "last": "Flanagan", "dob": "1964-08-25", "license_no": "055260974", "license_state": "NM", "relation": "self"},
-    {"first": "Priscilla", "last": "Wainwright", "dob": "1963-04-09", "license_no": "034848446", "license_state": "NM", "relation": "spouse"},
-    {"first": "Rafael", "last": "Flanagan", "dob": "2006-01-13", "license_no": "015894675", "license_state": "NM", "relation": "child"}
+    {"first": "Ellis", "last": "Oakes", "suffix": "", "dob": "1953-01-12", "license_no": "081221667", "license_state": "NM", "relation": "self"},
+    {"first": "Danielle", "last": "Purcell", "suffix": "", "dob": "1949-09-24", "license_no": "018829375", "license_state": "NM", "relation": "spouse"},
+    {"first": "Kayla", "last": "Oakes", "suffix": "", "dob": "2010-09-25", "license_no": "097928243", "license_state": "NM", "relation": "child"},
+    {"first": "Quentin", "last": "Oakes", "suffix": "", "dob": "2004-01-11", "license_no": "046339867", "license_state": "NM", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "1GN5LJ9C8LX583288", "year": 2020, "make": "Chevrolet", "model": "Tahoe"}
+    {"vin": "3VW3U5UR4MD972899", "year": 2021, "make": "Volkswagen", "model": "Jetta"},
+    {"vin": "2T17DZC07FA767129", "year": 2015, "make": "Toyota", "model": "Corolla"},
+    {"vin": "5XYSPR397SB700532", "year": 2025, "make": "Kia", "model": "Sorento"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

@@ -5,23 +5,27 @@
   "expected_outcome": "verified",
   "expected_effective_date": "2026-12-17",
   "expected_changes": [
-    {"type": "remove_driver", "first": "Emilio", "last": "Romero", "reason": "moved out"}
+    {"type": "remove_driver", "first": "Savannah", "last": "Fairbanks", "reason": "moved out"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "277 Levee St",
-    "garaging_city": "Lafayette",
-    "garaging_state": "LA",
-    "garaging_zip": "70506"
+    "garaging_street": "8632 Prairie Dawn St",
+    "garaging_city": "Fort Worth",
+    "garaging_state": "TX",
+    "garaging_zip": "76116",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Rosalind", "last": "Romero", "dob": "1959-04-20", "license_no": "003228374", "license_state": "LA", "relation": "self"},
-    {"first": "Owen", "last": "Romero", "dob": "1959-02-08", "license_no": "005388492", "license_state": "LA", "relation": "spouse"},
-    {"first": "Alonzo", "last": "Romero", "dob": "2007-08-31", "license_no": "002237644", "license_state": "LA", "relation": "child"}
+    {"first": "Dustin", "last": "Fairbanks", "suffix": "", "dob": "1954-03-06", "license_no": "20514354", "license_state": "TX", "relation": "self"},
+    {"first": "Priscilla", "last": "Benavides", "suffix": "", "dob": "1958-02-04", "license_no": "13593118", "license_state": "TX", "relation": "spouse"},
+    {"first": "Jared", "last": "Fairbanks", "suffix": "", "dob": "2003-07-20", "license_no": "28060678", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "2HG45PNJ4ET756350", "year": 2014, "make": "Honda", "model": "Civic"},
-    {"vin": "1C4VTYAZ9FJ744417", "year": 2015, "make": "Jeep", "model": "Grand Cherokee"}
+    {"vin": "KM8RT2R88RW738007", "year": 2024, "make": "Hyundai", "model": "Tucson"},
+    {"vin": "1C4PMV9N9GZ991333", "year": 2016, "make": "Jeep", "model": "Wrangler"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

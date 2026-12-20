@@ -1,8 +1,8 @@
 BILL OF SALE
 
 Date of sale: 2026-12-13
-Seller: Lakeside Auto Sales, Roswell, NM
-Buyer: Rosalind Ledoux
+Seller: Lakeside Auto Sales, Austin, TX
+Buyer: Celeste Vance
 
 Vehicle: 2026 Porsche Cayenne
 VIN: WP1AA2AY4TS015090

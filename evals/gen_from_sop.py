@@ -30,7 +30,7 @@ OUTCOMES = ("verified", "review_field", "escalate_rule", "pending_uw", "no_chang
 RULE_ID = re.compile(r"[a-z][a-z0-9_]*")
 CHANGE = TypeAdapter(Change)
 
-DRIVER_KEYS = ("first", "last", "dob", "license_no", "license_state", "relation")
+DRIVER_KEYS = ("first", "last", "suffix", "dob", "license_no", "license_state", "relation")
 VEHICLE_KEYS = ("vin", "year", "make", "model")
 ADDRESS_KEYS = ("street", "city", "state", "zip")
 POLICY_FIELDS = tuple(f"{kind}_{key}" for kind in ("garaging", "mailing") for key in ADDRESS_KEYS)
@@ -160,9 +160,10 @@ def build(sop, rule, seed):
     effective = sent.date() + timedelta(days=SHIFT.get(rule, 3 + h // 9240 % 10))
     case = {"sop": sop, "rule": rule, "sent": sent, "effective": effective, "dated": rule != "no_effective_date",
             "attachments": {}, "review": []}
-    need = NEEDS.get(sop, lambda p: True)
-    case["policy"] = choose(case, [p for p in seed if not p.get("endorsements")
-                                   and p["effective_date"] < effective.isoformat() and need(p)], "policy")
+    need, day = NEEDS.get(sop, lambda p: True), effective.isoformat()
+    case["policy"] = choose(case, [p for p in seed if not p.get("endorsements") and need(p)
+                                   and (p.get("term_start") or p["effective_date"]) < day < (p.get("term_end") or "9")],
+                            "policy")
     case["sender"], case["signer"] = case["policy"]["insured_email"], case["policy"]["insured_name"]
 
     pairs = BUILDERS[sop](case)
@@ -259,7 +260,7 @@ def add(case, age=None, relation="other", show_dob=True, readable=True):
 
 def relist(case):
     driver = choose(case, [d for d in case["policy"]["drivers"] if d["relation"] != "self"], "driver")
-    change = {"type": "add_driver", "suffix": "", **{k: driver[k] for k in DRIVER_KEYS}}
+    change = {"type": "add_driver", **{k: driver[k] for k in DRIVER_KEYS}}
     kin = {"spouse": "spouse", "child": "kid", "other": "relative"}[driver["relation"]]
     return change, driver_line(change, kin)
 

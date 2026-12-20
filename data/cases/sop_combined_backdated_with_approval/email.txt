@@ -1,4 +1,4 @@
-From: denise.kowalczyk@inbox.example
+From: vance.g@webmail.example
 To: service@lonestarmutual.example
 Date: 2026-12-10 15:48
 Subject: A few changes to our policy
@@ -8,12 +8,12 @@ Hi,
 We have a few changes:
 
 - We moved. The new address is 2214 Mesquite Bend Dr, Austin, TX 78745, and that's where the cars are parked now.
-- Please add my brother Theo Kowalczyk to the policy. Theo was born 4/15/1984 and has a Texas license, number 53477918.
+- Please add my brother Theo Vance to the policy. Theo was born 4/15/1984 and has a Texas license, number 53477918.
 
 Sorry for the late notice. Please make these changes effective November 30, when it actually happened.
 
 Underwriting already approved the backdate, approval code UW-80305.
 
 Thanks,
-Denise Kowalczyk
-Policy LSM-3845680
+Garrett Vance
+Policy LSM-1808955

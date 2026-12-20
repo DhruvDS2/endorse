@@ -1,7 +1,7 @@
 {
   "case_id": "sop_replace_vehicle_effective_over_30_days_ahead",
   "sop": "replace_vehicle",
-  "policy_id": "LSM-1219556",
+  "policy_id": "LSM-3845680",
   "faults": [],
   "attachments": [
     "bill_of_sale.txt"

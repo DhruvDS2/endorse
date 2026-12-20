@@ -1,4 +1,4 @@
-From: aaron.u4@netmail.example
+From: maribel_pruitt@netmail.example
 To: service@lonestarmutual.example
 Date: 2026-12-08 11:15
 Subject: A few changes to our policy
@@ -7,11 +7,11 @@ Hi,
 
 We have a few changes:
 
-- We moved. The new address is 415 Dogwood Ln, Fayetteville, AR 72701, and that's where the cars are parked now.
-- I traded in my 2012 Subaru Outback for a 2025 Mazda CX-5. The new VIN is JM3KFBCM7SV087572. I paid cash, so there's no loan on it.
+- We moved. The new address is 804 Redbud Ln, Norman, OK 73071, and that's where the cars are parked now.
+- I traded in my 2022 Jeep Grand Cherokee for a 2025 Mazda CX-5. The new VIN is JM3KFBCM7SV087572. I paid cash, so there's no loan on it.
 
 Please make these changes effective December 15.
 
 Thanks,
-Aaron Underhill
-Policy LSM-8703376
+Maribel T. Pruitt
+Policy LSM-3175036

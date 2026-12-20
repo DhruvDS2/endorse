@@ -9,17 +9,22 @@
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "8003 Sandia Vista Cir",
-    "garaging_city": "Farmington",
+    "garaging_street": "8898 Rio Bravo Rd",
+    "garaging_city": "Las Cruces",
     "garaging_state": "NM",
-    "garaging_zip": "87401"
+    "garaging_zip": "88007",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Grant", "last": "McAllister", "dob": "2004-07-19", "license_no": "066300703", "license_state": "NM", "relation": "self"}
+    {"first": "Colby", "last": "Whitfield", "suffix": "", "dob": "1999-09-26", "license_no": "091481883", "license_state": "NM", "relation": "self"},
+    {"first": "Natalie", "last": "Castellanos", "suffix": "", "dob": "1987-03-17", "license_no": "072025340", "license_state": "NM", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "5NPMGZN3XLS968959", "year": 2020, "make": "Hyundai", "model": "Elantra"},
-    {"vin": "2HGDSGNV8LT260721", "year": 2020, "make": "Honda", "model": "Civic"}
+    {"vin": "1G12WTWG7EZ858963", "year": 2014, "make": "Chevrolet", "model": "Malibu"},
+    {"vin": "4T1X32X65PU460684", "year": 2023, "make": "Toyota", "model": "Camry"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

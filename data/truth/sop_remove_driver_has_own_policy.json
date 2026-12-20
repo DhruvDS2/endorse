@@ -5,21 +5,25 @@
   "expected_outcome": "verified",
   "expected_effective_date": "2026-12-17",
   "expected_changes": [
-    {"type": "remove_driver", "first": "Celeste", "last": "Delgado", "reason": "has own policy"}
+    {"type": "remove_driver", "first": "Gabriela", "last": "Upshaw", "reason": "has own policy"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "3696 Levee Way",
-    "garaging_city": "New Orleans",
-    "garaging_state": "LA",
-    "garaging_zip": "70122"
+    "garaging_street": "5918 Blackjack Oak Cir",
+    "garaging_city": "Broken Arrow",
+    "garaging_state": "OK",
+    "garaging_zip": "74014",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Felicia", "last": "Delgado", "dob": "1972-10-26", "license_no": "008810506", "license_state": "LA", "relation": "self"},
-    {"first": "Brent", "last": "Delgado", "dob": "1974-07-30", "license_no": "008235303", "license_state": "LA", "relation": "spouse"}
+    {"first": "Kayla", "last": "Upshaw", "suffix": "", "dob": "1981-07-30", "license_no": "F187845365", "license_state": "OK", "relation": "self"},
+    {"first": "Preston", "last": "Upshaw", "suffix": "", "dob": "1980-05-07", "license_no": "J095636872", "license_state": "OK", "relation": "spouse"}
   ],
   "expected_vehicles": [
-    {"vin": "1GNRXSRZXRU686819", "year": 2024, "make": "Chevrolet", "model": "Tahoe"}
+    {"vin": "5TFA4J2W0NN973504", "year": 2022, "make": "Toyota", "model": "Tundra"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

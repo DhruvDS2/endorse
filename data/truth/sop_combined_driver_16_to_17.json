@@ -5,24 +5,28 @@
   "expected_outcome": "pending_uw",
   "expected_effective_date": "2026-12-19",
   "expected_changes": [
-    {"type": "address", "street": "2208 Arroyo Seco Rd NE", "city": "Albuquerque", "state": "NM", "zip": "87112"},
-    {"type": "add_driver", "first": "Lucia", "last": "Kowalczyk", "suffix": "", "dob": "2009-07-01", "license_no": "013138157", "license_state": "NM", "relation": "child"}
+    {"type": "address", "street": "2214 Mesquite Bend Dr", "city": "Austin", "state": "TX", "zip": "78745"},
+    {"type": "add_driver", "first": "Lucia", "last": "Flanagan", "suffix": "", "dob": "2009-07-01", "license_no": "13138157", "license_state": "TX", "relation": "child"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "9429 Chamisa Pl",
-    "garaging_city": "Albuquerque",
-    "garaging_state": "NM",
-    "garaging_zip": "87112"
+    "garaging_street": "4567 Caliche Pl",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76710",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Heather", "last": "Kowalczyk", "dob": "1965-10-01", "license_no": "078950547", "license_state": "NM", "relation": "self"},
-    {"first": "Clint", "last": "Jaramillo", "dob": "1970-09-10", "license_no": "037683152", "license_state": "NM", "relation": "spouse"},
-    {"first": "Kendra", "last": "Kowalczyk", "dob": "2005-07-25", "license_no": "010490535", "license_state": "NM", "relation": "child"}
+    {"first": "Landon", "last": "Flanagan", "suffix": "", "dob": "1963-03-02", "license_no": "48671400", "license_state": "TX", "relation": "self"},
+    {"first": "Tamara", "last": "Flanagan", "suffix": "", "dob": "1959-12-12", "license_no": "18612519", "license_state": "TX", "relation": "spouse"},
+    {"first": "Trina", "last": "Flanagan", "suffix": "", "dob": "2010-01-07", "license_no": "42756395", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "5XY2U7W23FP942044", "year": 2015, "make": "Kia", "model": "Sorento"},
-    {"vin": "3KPRKGHE6MC274712", "year": 2021, "make": "Kia", "model": "Forte"}
+    {"vin": "1C4S430F3GK712858", "year": 2016, "make": "Jeep", "model": "Wrangler"},
+    {"vin": "5TD0E8AS3RE255914", "year": 2024, "make": "Toyota", "model": "Highlander"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

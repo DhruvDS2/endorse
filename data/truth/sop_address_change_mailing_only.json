@@ -5,24 +5,24 @@
   "expected_outcome": "verified",
   "expected_effective_date": "2026-12-13",
   "expected_changes": [
-    {"type": "mailing_address", "street": "2214 Mesquite Bend Dr", "city": "Austin", "state": "TX", "zip": "78745"}
+    {"type": "mailing_address", "street": "2208 Arroyo Seco Rd NE", "city": "Albuquerque", "state": "NM", "zip": "87112"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "8632 Prairie Dawn St",
-    "garaging_city": "Fort Worth",
-    "garaging_state": "TX",
-    "garaging_zip": "76116"
+    "garaging_street": "9155 Juniper Hill Ct",
+    "garaging_city": "Santa Fe",
+    "garaging_state": "NM",
+    "garaging_zip": "87507",
+    "mailing_street": "2208 Arroyo Seco Rd NE",
+    "mailing_city": "Albuquerque",
+    "mailing_state": "NM",
+    "mailing_zip": "87112"
   },
   "expected_drivers": [
-    {"first": "Dustin", "last": "Fairbanks", "dob": "1954-03-06", "license_no": "20514354", "license_state": "TX", "relation": "self"},
-    {"first": "Priscilla", "last": "Benavides", "dob": "1958-02-04", "license_no": "13593118", "license_state": "TX", "relation": "spouse"},
-    {"first": "Jared", "last": "Fairbanks", "dob": "2003-07-20", "license_no": "28060678", "license_state": "TX", "relation": "child"},
-    {"first": "Savannah", "last": "Fairbanks", "dob": "2001-04-13", "license_no": "23132209", "license_state": "TX", "relation": "child"}
+    {"first": "Darnell", "last": "Navarro", "suffix": "", "dob": "1982-10-24", "license_no": "082073045", "license_state": "NM", "relation": "self"}
   ],
   "expected_vehicles": [
-    {"vin": "KM8RT2R88RW738007", "year": 2024, "make": "Hyundai", "model": "Tucson"},
-    {"vin": "1C4PMV9N9GZ991333", "year": 2016, "make": "Jeep", "model": "Wrangler"}
+    {"vin": "1N6AGXESXKY818193", "year": 2019, "make": "Nissan", "model": "Frontier"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

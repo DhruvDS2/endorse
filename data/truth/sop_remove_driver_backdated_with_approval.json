@@ -5,22 +5,25 @@
   "expected_outcome": "verified",
   "expected_effective_date": "2026-12-05",
   "expected_changes": [
-    {"type": "remove_driver", "first": "Jolene", "last": "Esparza", "reason": "moved out"}
+    {"type": "remove_driver", "first": "Spencer", "last": "Jessup", "reason": "moved out"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "4383 Dogwood Way",
-    "garaging_city": "Jonesboro",
-    "garaging_state": "AR",
-    "garaging_zip": "72404"
+    "garaging_street": "1119 Agarita Dr",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76710",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Spencer", "last": "Esparza", "dob": "1972-04-07", "license_no": "956835474", "license_state": "AR", "relation": "self"},
-    {"first": "Owen", "last": "Esparza", "dob": "2008-08-15", "license_no": "931954945", "license_state": "AR", "relation": "child"}
+    {"first": "Brooke", "last": "Jessup", "suffix": "", "dob": "1979-05-17", "license_no": "17908497", "license_state": "TX", "relation": "self"},
+    {"first": "Aaron", "last": "Jessup", "suffix": "", "dob": "2010-10-16", "license_no": "33936772", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "4T105TGM9GA707061", "year": 2016, "make": "Toyota", "model": "Camry"},
-    {"vin": "3TMXXFR12PL329790", "year": 2023, "make": "Toyota", "model": "Tacoma"}
+    {"vin": "5NPE6THM8MZ228697", "year": 2021, "make": "Hyundai", "model": "Elantra"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

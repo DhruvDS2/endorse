@@ -5,22 +5,25 @@
   "expected_outcome": "pending_uw",
   "expected_effective_date": "2026-12-26",
   "expected_changes": [
-    {"type": "replace_vehicle", "old_vin": "", "old_year": 2025, "old_make": "Tesla", "old_model": "Model 3", "new_vin": "WP1AA2AY4TS015090", "year": 2026, "make": "Porsche", "model": "Cayenne", "has_lienholder": false}
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2010, "old_make": "Chevrolet", "old_model": "Silverado 1500", "new_vin": "WP1AA2AY4TS015090", "year": 2026, "make": "Porsche", "model": "Cayenne", "has_lienholder": false}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "609 Sandia Vista Way",
-    "garaging_city": "Roswell",
-    "garaging_state": "NM",
-    "garaging_zip": "88203"
+    "garaging_street": "5831 Pecan Grove Rd",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78759",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Rosalind", "last": "Ledoux", "dob": "1977-07-03", "license_no": "047815572", "license_state": "NM", "relation": "self"},
-    {"first": "Clint", "last": "Ledoux", "dob": "1981-04-02", "license_no": "031956094", "license_state": "NM", "relation": "spouse"},
-    {"first": "Landon", "last": "Ledoux", "dob": "2009-10-27", "license_no": "012383057", "license_state": "NM", "relation": "child"}
+    {"first": "Celeste", "last": "Vance", "suffix": "", "dob": "1978-03-17", "license_no": "31441787", "license_state": "TX", "relation": "self"}
   ],
   "expected_vehicles": [
-    {"vin": "5YJ6V94P1SF356825", "year": 2025, "make": "Tesla", "model": "Model 3"}
+    {"vin": "1HG2AT5U1KA727195", "year": 2019, "make": "Honda", "model": "Accord"},
+    {"vin": "1GC0Z9ZS1AN530304", "year": 2010, "make": "Chevrolet", "model": "Silverado 1500"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

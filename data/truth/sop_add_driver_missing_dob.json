@@ -5,25 +5,27 @@
   "expected_outcome": "review_field",
   "expected_effective_date": "2026-12-19",
   "expected_changes": [
-    {"type": "add_driver", "first": "Maya", "last": "Varner", "suffix": "", "dob": "1977-06-24", "license_no": "85634039", "license_state": "TX", "relation": "other"}
+    {"type": "add_driver", "first": "Maya", "last": "Rasmussen", "suffix": "", "dob": "1977-06-24", "license_no": "005634039", "license_state": "LA", "relation": "other"}
   ],
   "expected_review_fields": ["changes.0.dob"],
   "expected_policy": {
-    "garaging_street": "7852 Bluebonnet Ct",
-    "garaging_city": "Austin",
-    "garaging_state": "TX",
-    "garaging_zip": "78745"
+    "garaging_street": "3155 Azalea Cir",
+    "garaging_city": "Metairie",
+    "garaging_state": "LA",
+    "garaging_zip": "70005",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Georgia", "last": "Varner", "dob": "1962-04-11", "license_no": "23839336", "license_state": "TX", "relation": "self"},
-    {"first": "Preston", "last": "Varner", "dob": "1960-10-29", "license_no": "K187373915", "license_state": "OK", "relation": "spouse"},
-    {"first": "Dante", "last": "Varner", "dob": "2002-07-04", "license_no": "43690818", "license_state": "TX", "relation": "child"},
-    {"first": "Brooke", "last": "Varner", "dob": "2002-01-08", "license_no": "24393110", "license_state": "TX", "relation": "child"},
-    {"first": "Maya", "last": "Varner", "dob": "1977-06-24", "license_no": "85634039", "license_state": "TX", "relation": "other"}
+    {"first": "Grant", "last": "Rasmussen", "suffix": "", "dob": "1968-05-07", "license_no": "003026900", "license_state": "LA", "relation": "self"},
+    {"first": "Gideon", "last": "Ellsworth", "suffix": "", "dob": "2001-02-16", "license_no": "000282429", "license_state": "LA", "relation": "other"},
+    {"first": "Maya", "last": "Rasmussen", "suffix": "", "dob": "1977-06-24", "license_no": "005634039", "license_state": "LA", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "1G1PGKBMXHY066308", "year": 2017, "make": "Chevrolet", "model": "Malibu"},
-    {"vin": "1G1PL8TZ0RV609600", "year": 2024, "make": "Chevrolet", "model": "Malibu"}
+    {"vin": "5J6X1V938LN373682", "year": 2020, "make": "Honda", "model": "CR-V"},
+    {"vin": "5FNJJUK1XRM568774", "year": 2024, "make": "Honda", "model": "Pilot"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

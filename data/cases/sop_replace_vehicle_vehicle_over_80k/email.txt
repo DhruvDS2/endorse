@@ -1,14 +1,14 @@
-From: ledoux.r@mailbox.example
+From: celeste_vance@homemail.example
 To: service@lonestarmutual.example
 Date: 2026-12-15 09:47
 Subject: Replacing my car
 
 Hi,
 
-I traded in my 2025 Tesla Model 3 for a 2026 Porsche Cayenne. The new VIN is WP1AA2AY4TS015090. I paid cash, so there's no loan on it. The bill of sale is attached (bill_of_sale.txt).
+I traded in my 2010 Chevrolet Silverado 1500 for a 2026 Porsche Cayenne. The new VIN is WP1AA2AY4TS015090. I paid cash, so there's no loan on it. The bill of sale is attached (bill_of_sale.txt).
 
 Please make this effective December 26.
 
 Thanks,
-Rosalind Ledoux
-Policy LSM-8072394
+Celeste Vance
+Policy LSM-6604613

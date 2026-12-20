@@ -9,18 +9,22 @@
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "1079 Pecan Grove Dr",
+    "garaging_street": "8628 Red Bud Way",
     "garaging_city": "Waco",
     "garaging_state": "TX",
-    "garaging_zip": "76712"
+    "garaging_zip": "76712",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Spencer", "last": "Cantu", "dob": "1960-03-02", "license_no": "21127546", "license_state": "TX", "relation": "self"},
-    {"first": "Amanda", "last": "Cantu", "dob": "1957-12-31", "license_no": "39824828", "license_state": "TX", "relation": "spouse"},
-    {"first": "Brooke", "last": "Cantu", "dob": "2007-03-23", "license_no": "11051401", "license_state": "TX", "relation": "child"}
+    {"first": "Garrett", "last": "Vance", "suffix": "", "dob": "1991-03-29", "license_no": "46917554", "license_state": "TX", "relation": "self"},
+    {"first": "Leticia", "last": "Vance", "suffix": "", "dob": "1985-04-15", "license_no": "47800478", "license_state": "TX", "relation": "spouse"}
   ],
   "expected_vehicles": [
-    {"vin": "JF2ZHSYM2KR266008", "year": 2019, "make": "Subaru", "model": "Forester"}
+    {"vin": "3KPHCW651RD235680", "year": 2024, "make": "Kia", "model": "Forte"},
+    {"vin": "5NPFE2Y51CP774357", "year": 2012, "make": "Hyundai", "model": "Elantra"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

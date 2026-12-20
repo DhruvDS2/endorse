@@ -5,25 +5,27 @@
   "expected_outcome": "escalate_rule",
   "expected_effective_date": "2026-10-30",
   "expected_changes": [
-    {"type": "address", "street": "804 Redbud Ln", "city": "Norman", "state": "OK", "zip": "73071"},
-    {"type": "add_driver", "first": "Caleb", "last": "Dunaway", "suffix": "", "dob": "1997-05-20", "license_no": "K332122789", "license_state": "OK", "relation": "other"}
+    {"type": "address", "street": "415 Dogwood Ln", "city": "Fayetteville", "state": "AR", "zip": "72701"},
+    {"type": "add_driver", "first": "Caleb", "last": "Underhill", "suffix": "", "dob": "1997-05-20", "license_no": "938824156", "license_state": "AR", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "7850 Wheatfield Trl",
-    "garaging_city": "Edmond",
-    "garaging_state": "OK",
-    "garaging_zip": "73034"
+    "garaging_street": "3169 Persimmon Ave",
+    "garaging_city": "Conway",
+    "garaging_state": "AR",
+    "garaging_zip": "72034",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Bradley", "last": "Dunaway", "dob": "1959-03-20", "license_no": "F896384720", "license_state": "OK", "relation": "self"},
-    {"first": "Adriana", "last": "Dunaway", "dob": "1957-05-05", "license_no": "A121077244", "license_state": "OK", "relation": "spouse"},
-    {"first": "Natalie", "last": "Dunaway", "dob": "2009-12-27", "license_no": "M457816664", "license_state": "OK", "relation": "child"}
+    {"first": "Isaac", "last": "Underhill", "suffix": "", "dob": "1983-05-06", "license_no": "923671365", "license_state": "AR", "relation": "self"},
+    {"first": "Grant", "last": "Lovato", "suffix": "", "dob": "2001-02-14", "license_no": "918179154", "license_state": "AR", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "4T1HR8CY3FJ216934", "year": 2015, "make": "Toyota", "model": "Camry"},
-    {"vin": "2T1D5XUX2FA506443", "year": 2015, "make": "Toyota", "model": "Corolla"},
-    {"vin": "2T1VT3F87PL597529", "year": 2023, "make": "Toyota", "model": "Corolla"}
+    {"vin": "JF2W1JE23FM062762", "year": 2015, "make": "Subaru", "model": "Forester"},
+    {"vin": "1N6W4X7Y1ML558444", "year": 2021, "make": "Nissan", "model": "Frontier"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

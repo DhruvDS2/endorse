@@ -5,22 +5,28 @@
   "expected_outcome": "escalate_rule",
   "expected_effective_date": "2026-11-23",
   "expected_changes": [
-    {"type": "add_driver", "first": "Iris", "last": "Vance", "suffix": "", "dob": "1999-08-11", "license_no": "51837415", "license_state": "TX", "relation": "other"}
+    {"type": "add_driver", "first": "Iris", "last": "Fuqua", "suffix": "", "dob": "1999-08-11", "license_no": "51837415", "license_state": "TX", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "8628 Red Bud Way",
-    "garaging_city": "Waco",
+    "garaging_street": "4199 Hill Country Way",
+    "garaging_city": "Austin",
     "garaging_state": "TX",
-    "garaging_zip": "76712"
+    "garaging_zip": "78759",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Garrett", "last": "Vance", "dob": "1991-03-29", "license_no": "46917554", "license_state": "TX", "relation": "self"},
-    {"first": "Leticia", "last": "Vance", "dob": "1985-04-15", "license_no": "47800478", "license_state": "TX", "relation": "spouse"}
+    {"first": "Imani", "last": "Fuqua", "suffix": "", "dob": "1987-05-28", "license_no": "40900603", "license_state": "TX", "relation": "self"},
+    {"first": "Hollis", "last": "Fuqua", "suffix": "", "dob": "1986-11-05", "license_no": "45343954", "license_state": "TX", "relation": "spouse"},
+    {"first": "Danielle", "last": "Fuqua", "suffix": "", "dob": "2009-06-13", "license_no": "28380856", "license_state": "TX", "relation": "child"},
+    {"first": "Krista", "last": "Fuqua", "suffix": "", "dob": "2009-05-17", "license_no": "33697336", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "3KPHCW651RD235680", "year": 2024, "make": "Kia", "model": "Forte"},
-    {"vin": "5NPFE2Y51CP774357", "year": 2012, "make": "Hyundai", "model": "Elantra"}
+    {"vin": "3KPTAA4T3EL107168", "year": 2014, "make": "Kia", "model": "Forte"},
+    {"vin": "2T1EPMM31AZ500198", "year": 2010, "make": "Toyota", "model": "Corolla"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

@@ -5,24 +5,28 @@
   "expected_outcome": "verified",
   "expected_effective_date": "2026-12-15",
   "expected_changes": [
-    {"type": "address", "street": "1906 Pinnacle View Dr", "city": "Little Rock", "state": "AR", "zip": "72205"},
-    {"type": "add_driver", "first": "Maya", "last": "Zelinski", "suffix": "", "dob": "1991-05-08", "license_no": "923975418", "license_state": "AR", "relation": "other"}
+    {"type": "address", "street": "1520 NW 39th St", "city": "Oklahoma City", "state": "OK", "zip": "73118"},
+    {"type": "add_driver", "first": "Maya", "last": "Upshaw", "suffix": "", "dob": "1991-05-08", "license_no": "J844520670", "license_state": "OK", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "1906 Pinnacle View Dr",
-    "garaging_city": "Little Rock",
-    "garaging_state": "AR",
-    "garaging_zip": "72205"
+    "garaging_street": "1520 NW 39th St",
+    "garaging_city": "Oklahoma City",
+    "garaging_state": "OK",
+    "garaging_zip": "73118",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Brianna", "last": "Zelinski", "dob": "1985-03-25", "license_no": "946468885", "license_state": "AR", "relation": "self"},
-    {"first": "Ivan", "last": "Corrigan", "dob": "1990-01-24", "license_no": "934976754", "license_state": "AR", "relation": "other"},
-    {"first": "Maya", "last": "Zelinski", "dob": "1991-05-08", "license_no": "923975418", "license_state": "AR", "relation": "other"}
+    {"first": "Kayla", "last": "Upshaw", "suffix": "", "dob": "1981-07-30", "license_no": "F187845365", "license_state": "OK", "relation": "self"},
+    {"first": "Preston", "last": "Upshaw", "suffix": "", "dob": "1980-05-07", "license_no": "J095636872", "license_state": "OK", "relation": "spouse"},
+    {"first": "Gabriela", "last": "Upshaw", "suffix": "", "dob": "2009-06-29", "license_no": "Y237137041", "license_state": "OK", "relation": "child"},
+    {"first": "Maya", "last": "Upshaw", "suffix": "", "dob": "1991-05-08", "license_no": "J844520670", "license_state": "OK", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "3KP1J8M18NM307617", "year": 2022, "make": "Kia", "model": "Forte"},
-    {"vin": "JN8UBFD0XKA063293", "year": 2019, "make": "Nissan", "model": "Rogue"}
+    {"vin": "5TFA4J2W0NN973504", "year": 2022, "make": "Toyota", "model": "Tundra"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

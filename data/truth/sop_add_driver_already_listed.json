@@ -5,23 +5,26 @@
   "expected_outcome": "no_change",
   "expected_effective_date": "2026-12-19",
   "expected_changes": [
-    {"type": "add_driver", "first": "Bethany", "last": "Chavarria", "suffix": "", "dob": "1970-11-29", "license_no": "P493293285", "license_state": "OK", "relation": "other"}
+    {"type": "add_driver", "first": "Jared", "last": "Archuleta", "suffix": "", "dob": "1994-01-22", "license_no": "37755423", "license_state": "TX", "relation": "spouse"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "3021 Canadian River Rd",
-    "garaging_city": "Oklahoma City",
-    "garaging_state": "OK",
-    "garaging_zip": "73162"
+    "garaging_street": "4061 Turquoise Trail Ln",
+    "garaging_city": "Farmington",
+    "garaging_state": "NM",
+    "garaging_zip": "87401",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Wyatt", "last": "Ochoa", "dob": "1974-08-21", "license_no": "N558568676", "license_state": "OK", "relation": "self"},
-    {"first": "Bethany", "last": "Chavarria", "dob": "1970-11-29", "license_no": "P493293285", "license_state": "OK", "relation": "other"}
+    {"first": "Paige", "last": "Archuleta", "suffix": "", "dob": "1999-05-28", "license_no": "038022164", "license_state": "NM", "relation": "self"},
+    {"first": "Jared", "last": "Archuleta", "suffix": "", "dob": "1994-01-22", "license_no": "37755423", "license_state": "TX", "relation": "spouse"}
   ],
   "expected_vehicles": [
-    {"vin": "2HGRXYEX8DB295961", "year": 2013, "make": "Honda", "model": "Civic"},
-    {"vin": "1N6C742F5PE518469", "year": 2023, "make": "Nissan", "model": "Frontier"},
-    {"vin": "1GN6EMVE5JW060420", "year": 2018, "make": "Chevrolet", "model": "Tahoe"}
+    {"vin": "5FN558R76HP709280", "year": 2017, "make": "Honda", "model": "Pilot"},
+    {"vin": "4T1J38FG7HM330099", "year": 2017, "make": "Toyota", "model": "Camry"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

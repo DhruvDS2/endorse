@@ -5,23 +5,26 @@
   "expected_outcome": "escalate_rule",
   "expected_effective_date": "2026-12-08",
   "expected_changes": [
-    {"type": "add_driver", "first": "Theo", "last": "Ellsworth", "suffix": "", "dob": "1985-09-09", "license_no": "21113806", "license_state": "TX", "relation": "other"}
+    {"type": "add_driver", "first": "Theo", "last": "Cantu", "suffix": "", "dob": "1985-09-09", "license_no": "21113806", "license_state": "TX", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "7928 Hill Country Trl",
-    "garaging_city": "Houston",
+    "garaging_street": "6531 Lantana Rd",
+    "garaging_city": "Tyler",
     "garaging_state": "TX",
-    "garaging_zip": "77084"
+    "garaging_zip": "75701",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Imani", "last": "Ellsworth", "dob": "1981-09-15", "license_no": "26379106", "license_state": "TX", "relation": "self"},
-    {"first": "Jerome", "last": "Ellsworth", "dob": "1984-11-06", "license_no": "26868269", "license_state": "TX", "relation": "spouse"},
-    {"first": "Jolene", "last": "Ellsworth", "dob": "2003-03-06", "license_no": "12464403", "license_state": "TX", "relation": "child"}
+    {"first": "Gideon", "last": "Cantu", "suffix": "", "dob": "1976-01-05", "license_no": "47915637", "license_state": "TX", "relation": "self"},
+    {"first": "Jasper", "last": "Salinas", "suffix": "", "dob": "1984-02-11", "license_no": "42696888", "license_state": "TX", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "4T1P7AVB5ML824828", "year": 2021, "make": "Toyota", "model": "Camry"},
-    {"vin": "2T15N0166FV871031", "year": 2015, "make": "Toyota", "model": "Corolla"}
+    {"vin": "4T1AS8GF3NS320413", "year": 2022, "make": "Toyota", "model": "Camry"},
+    {"vin": "3VWS9U0U4LY928247", "year": 2020, "make": "Volkswagen", "model": "Jetta"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

@@ -5,23 +5,26 @@
   "expected_outcome": "escalate_rule",
   "expected_effective_date": "2026-12-05",
   "expected_changes": [
-    {"type": "remove_driver", "first": "Gideon", "last": "Iverson", "reason": "moved out"}
+    {"type": "remove_driver", "first": "Neil", "last": "Dunaway", "reason": "moved out"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "6905 Bayou Vista Cir",
-    "garaging_city": "Metairie",
+    "garaging_street": "2359 Spanish Moss St",
+    "garaging_city": "Baton Rouge",
     "garaging_state": "LA",
-    "garaging_zip": "70002"
+    "garaging_zip": "70810",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Carmen", "last": "Iverson", "dob": "1970-11-16", "license_no": "002732916", "license_state": "LA", "relation": "self"},
-    {"first": "Neil", "last": "Iverson", "dob": "1966-01-09", "license_no": "001908397", "license_state": "LA", "relation": "spouse"},
-    {"first": "Gideon", "last": "Iverson", "dob": "2008-05-16", "license_no": "008270008", "license_state": "LA", "relation": "child"},
-    {"first": "Monique", "last": "Iverson", "dob": "2005-10-06", "license_no": "000000995", "license_state": "LA", "relation": "child"}
+    {"first": "Terrence", "last": "Dunaway", "suffix": "", "dob": "1978-09-06", "license_no": "003098410", "license_state": "LA", "relation": "self"},
+    {"first": "Shelby", "last": "Dunaway", "suffix": "", "dob": "1982-07-08", "license_no": "006349245", "license_state": "LA", "relation": "spouse"},
+    {"first": "Neil", "last": "Dunaway", "suffix": "", "dob": "2005-12-22", "license_no": "000467670", "license_state": "LA", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "2HGBUS3W9FF873403", "year": 2015, "make": "Honda", "model": "Civic"}
+    {"vin": "3TM5DS6SXHF415208", "year": 2017, "make": "Toyota", "model": "Tacoma"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

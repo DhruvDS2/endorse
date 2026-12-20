@@ -5,22 +5,28 @@
   "expected_outcome": "escalate_rule",
   "expected_effective_date": "2027-01-24",
   "expected_changes": [
-    {"type": "remove_driver", "first": "Emilio", "last": "Ingram", "reason": "moved out"}
+    {"type": "remove_driver", "first": "Danielle", "last": "Fuqua", "reason": "moved out"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "554 Calle Cielo Cir",
-    "garaging_city": "Farmington",
-    "garaging_state": "NM",
-    "garaging_zip": "87401"
+    "garaging_street": "4199 Hill Country Way",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78759",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Odessa", "last": "Ingram", "dob": "1970-11-13", "license_no": "058444692", "license_state": "NM", "relation": "self"},
-    {"first": "Emilio", "last": "Ingram", "dob": "1968-11-12", "license_no": "056779513", "license_state": "NM", "relation": "spouse"}
+    {"first": "Imani", "last": "Fuqua", "suffix": "", "dob": "1987-05-28", "license_no": "40900603", "license_state": "TX", "relation": "self"},
+    {"first": "Hollis", "last": "Fuqua", "suffix": "", "dob": "1986-11-05", "license_no": "45343954", "license_state": "TX", "relation": "spouse"},
+    {"first": "Danielle", "last": "Fuqua", "suffix": "", "dob": "2009-06-13", "license_no": "28380856", "license_state": "TX", "relation": "child"},
+    {"first": "Krista", "last": "Fuqua", "suffix": "", "dob": "2009-05-17", "license_no": "33697336", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "1C4AFTPZ0FH560071", "year": 2015, "make": "Jeep", "model": "Grand Cherokee"},
-    {"vin": "1GNBHHYL4NF924399", "year": 2022, "make": "Chevrolet", "model": "Tahoe"}
+    {"vin": "3KPTAA4T3EL107168", "year": 2014, "make": "Kia", "model": "Forte"},
+    {"vin": "2T1EPMM31AZ500198", "year": 2010, "make": "Toyota", "model": "Corolla"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

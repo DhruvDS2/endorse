@@ -1,14 +1,14 @@
-From: brent.delgado@mailbox.example
+From: adriana.dunaway@mailbox.example
 To: service@lonestarmutual.example
 Date: 2026-12-09 17:30
 Subject: New address
 
 Hi,
 
-We moved. The new address is 742 Bayou Bend Rd, Lafayette, LA 70503, and that's where the cars are parked now.
+We moved. The new address is 804 Redbud Ln, Norman, OK 73071, and that's where the cars are parked now.
 
 Please make this effective December 18.
 
 Thanks,
-Brent Delgado
-Policy LSM-1944438
+Adriana Dunaway
+Policy LSM-7240943

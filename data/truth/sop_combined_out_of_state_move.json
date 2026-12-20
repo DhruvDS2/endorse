@@ -6,21 +6,25 @@
   "expected_effective_date": "2026-12-22",
   "expected_changes": [
     {"type": "address", "street": "1906 Pinnacle View Dr", "city": "Little Rock", "state": "AR", "zip": "72205"},
-    {"type": "add_driver", "first": "Theo", "last": "Holloway", "suffix": "", "dob": "1999-05-09", "license_no": "L890116093", "license_state": "OK", "relation": "other"}
+    {"type": "add_driver", "first": "Theo", "last": "Vance", "suffix": "", "dob": "1999-05-09", "license_no": "42670149", "license_state": "TX", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "2964 Wheatfield Cir",
-    "garaging_city": "Oklahoma City",
-    "garaging_state": "OK",
-    "garaging_zip": "73118"
+    "garaging_street": "5831 Pecan Grove Rd",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78759",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Valerie", "last": "Holloway", "dob": "1958-02-16", "license_no": "P207251471", "license_state": "OK", "relation": "self"}
+    {"first": "Celeste", "last": "Vance", "suffix": "", "dob": "1978-03-17", "license_no": "31441787", "license_state": "TX", "relation": "self"}
   ],
   "expected_vehicles": [
-    {"vin": "2T3UU0MLXNX552502", "year": 2022, "make": "Toyota", "model": "RAV4"},
-    {"vin": "1FM5WJZ70LD055452", "year": 2020, "make": "Ford", "model": "Escape"}
+    {"vin": "1HG2AT5U1KA727195", "year": 2019, "make": "Honda", "model": "Accord"},
+    {"vin": "1GC0Z9ZS1AN530304", "year": 2010, "make": "Chevrolet", "model": "Silverado 1500"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

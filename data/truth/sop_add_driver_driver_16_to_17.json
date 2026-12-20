@@ -5,23 +5,26 @@
   "expected_outcome": "pending_uw",
   "expected_effective_date": "2026-12-20",
   "expected_changes": [
-    {"type": "add_driver", "first": "Elias", "last": "Zamora", "suffix": "", "dob": "2009-03-13", "license_no": "007515813", "license_state": "LA", "relation": "child"}
+    {"type": "add_driver", "first": "Elias", "last": "Whitfield", "suffix": "", "dob": "2009-03-13", "license_no": "097515813", "license_state": "NM", "relation": "child"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "7837 Crepe Myrtle Cir",
-    "garaging_city": "New Orleans",
-    "garaging_state": "LA",
-    "garaging_zip": "70115"
+    "garaging_street": "8898 Rio Bravo Rd",
+    "garaging_city": "Las Cruces",
+    "garaging_state": "NM",
+    "garaging_zip": "88007",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Lorena", "last": "Zamora", "dob": "1983-03-25", "license_no": "002722357", "license_state": "LA", "relation": "self"},
-    {"first": "Wyatt", "last": "Zamora", "dob": "1987-05-30", "license_no": "005791224", "license_state": "LA", "relation": "spouse"},
-    {"first": "Alonzo", "last": "Zamora", "dob": "2009-03-04", "license_no": "002443586", "license_state": "LA", "relation": "child"},
-    {"first": "Emilio", "last": "Zamora", "dob": "2005-07-24", "license_no": "004817279", "license_state": "LA", "relation": "child"}
+    {"first": "Colby", "last": "Whitfield", "suffix": "", "dob": "1999-09-26", "license_no": "091481883", "license_state": "NM", "relation": "self"},
+    {"first": "Natalie", "last": "Castellanos", "suffix": "", "dob": "1987-03-17", "license_no": "072025340", "license_state": "NM", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "3VWBUDKT9RD543060", "year": 2024, "make": "Volkswagen", "model": "Jetta"}
+    {"vin": "1G12WTWG7EZ858963", "year": 2014, "make": "Chevrolet", "model": "Malibu"},
+    {"vin": "4T1X32X65PU460684", "year": 2023, "make": "Toyota", "model": "Camry"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

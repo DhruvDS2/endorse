@@ -5,21 +5,28 @@
   "expected_outcome": "escalate_rule",
   "expected_effective_date": "2026-12-21",
   "expected_changes": [
-    {"type": "add_driver", "first": "Nora", "last": "Yates", "suffix": "", "dob": "2011-07-27", "license_no": "M957285146", "license_state": "OK", "relation": "child"}
+    {"type": "add_driver", "first": "Nora", "last": "Fairbanks", "suffix": "", "dob": "2011-07-27", "license_no": "77558369", "license_state": "TX", "relation": "child"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "4340 Canadian River Blvd",
-    "garaging_city": "Norman",
-    "garaging_state": "OK",
-    "garaging_zip": "73072"
+    "garaging_street": "8632 Prairie Dawn St",
+    "garaging_city": "Fort Worth",
+    "garaging_state": "TX",
+    "garaging_zip": "76116",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Raquel", "last": "Yates", "dob": "1995-06-11", "license_no": "V615822807", "license_state": "OK", "relation": "self"},
-    {"first": "Beau", "last": "Yates", "dob": "1999-07-11", "license_no": "K456268834", "license_state": "OK", "relation": "spouse"}
+    {"first": "Dustin", "last": "Fairbanks", "suffix": "", "dob": "1954-03-06", "license_no": "20514354", "license_state": "TX", "relation": "self"},
+    {"first": "Priscilla", "last": "Benavides", "suffix": "", "dob": "1958-02-04", "license_no": "13593118", "license_state": "TX", "relation": "spouse"},
+    {"first": "Jared", "last": "Fairbanks", "suffix": "", "dob": "2003-07-20", "license_no": "28060678", "license_state": "TX", "relation": "child"},
+    {"first": "Savannah", "last": "Fairbanks", "suffix": "", "dob": "2001-04-13", "license_no": "23132209", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
-    {"vin": "1GC640V32JF885544", "year": 2018, "make": "Chevrolet", "model": "Silverado 1500"}
+    {"vin": "KM8RT2R88RW738007", "year": 2024, "make": "Hyundai", "model": "Tucson"},
+    {"vin": "1C4PMV9N9GZ991333", "year": 2016, "make": "Jeep", "model": "Wrangler"}
   ],
   "expected_endorsement_count_delta": 0,
   "other_policies_untouched": true

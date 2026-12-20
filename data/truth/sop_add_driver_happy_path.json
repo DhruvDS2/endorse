@@ -5,24 +5,27 @@
   "expected_outcome": "verified",
   "expected_effective_date": "2026-12-18",
   "expected_changes": [
-    {"type": "add_driver", "first": "Lucia", "last": "Okafor", "suffix": "", "dob": "2000-03-23", "license_no": "009768236", "license_state": "LA", "relation": "other"}
+    {"type": "add_driver", "first": "Lucia", "last": "Whitfield", "suffix": "", "dob": "2000-03-23", "license_no": "029768236", "license_state": "NM", "relation": "other"}
   ],
   "expected_review_fields": [],
   "expected_policy": {
-    "garaging_street": "5299 Magnolia Way",
-    "garaging_city": "Lake Charles",
-    "garaging_state": "LA",
-    "garaging_zip": "70607"
+    "garaging_street": "8898 Rio Bravo Rd",
+    "garaging_city": "Las Cruces",
+    "garaging_state": "NM",
+    "garaging_zip": "88007",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Trina", "last": "Okafor", "dob": "1987-11-15", "license_no": "000308189", "license_state": "LA", "relation": "self"},
-    {"first": "Brent", "last": "Ingram", "dob": "1986-08-30", "license_no": "007800314", "license_state": "LA", "relation": "spouse"},
-    {"first": "Odessa", "last": "Okafor", "dob": "2009-07-27", "license_no": "007093170", "license_state": "LA", "relation": "child"},
-    {"first": "Lucia", "last": "Okafor", "dob": "2000-03-23", "license_no": "009768236", "license_state": "LA", "relation": "other"}
+    {"first": "Colby", "last": "Whitfield", "suffix": "", "dob": "1999-09-26", "license_no": "091481883", "license_state": "NM", "relation": "self"},
+    {"first": "Natalie", "last": "Castellanos", "suffix": "", "dob": "1987-03-17", "license_no": "072025340", "license_state": "NM", "relation": "other"},
+    {"first": "Lucia", "last": "Whitfield", "suffix": "", "dob": "2000-03-23", "license_no": "029768236", "license_state": "NM", "relation": "other"}
   ],
   "expected_vehicles": [
-    {"vin": "1FM80YZC2EC649795", "year": 2014, "make": "Ford", "model": "Explorer"},
-    {"vin": "1GN9RR5E4EF722573", "year": 2014, "make": "Chevrolet", "model": "Tahoe"}
+    {"vin": "1G12WTWG7EZ858963", "year": 2014, "make": "Chevrolet", "model": "Malibu"},
+    {"vin": "4T1X32X65PU460684", "year": 2023, "make": "Toyota", "model": "Camry"}
   ],
   "expected_endorsement_count_delta": 1,
   "other_policies_untouched": true

@@ -1,4 +1,4 @@
-From: noelle.ellsworth@inbox.example
+From: bethany_villarreal@postbox.example
 To: service@lonestarmutual.example
 Date: 2026-12-09 17:44
 Subject: A few changes to our policy
@@ -7,11 +7,11 @@ Hi,
 
 We have a few changes:
 
-- We moved. The new address is 804 Redbud Ln, Norman, OK 73071, and that's where the cars are parked now.
-- I traded in my 2014 Toyota Highlander for a 2025 Honda CR-V. The new VIN is 7FARS6H85SD184901. It's financed through Red River Federal Credit Union. The bill of sale is attached (bill_of_sale.txt).
+- We moved. The new address is 415 Dogwood Ln, Fayetteville, AR 72701, and that's where the cars are parked now.
+- I traded in my 2023 Tesla Model 3 for a 2025 Hyundai Tucson. The new VIN is 5NMJF3DE6SD184901. It's financed through Red River Federal Credit Union. The bill of sale is attached (bill_of_sale.txt).
 
 Please make these changes effective December 12.
 
 Thanks,
-Noelle A. Ellsworth
-Policy LSM-2349783
+Bethany Villarreal
+Policy LSM-8159809

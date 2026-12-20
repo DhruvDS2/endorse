@@ -1,7 +1,7 @@
 {
   "case_id": "sop_remove_driver_happy_path",
   "sop": "remove_driver",
-  "policy_id": "LSM-9435900",
+  "policy_id": "LSM-5878656",
   "faults": [],
   "attachments": []
 }
