@@ -50,12 +50,13 @@ Rules:
 - Each change has a type: address, add_driver, remove_driver, replace_vehicle, mailing_address or name_correction. Dates of birth are ISO. State is a 2-letter code. relation is how the driver relates to the sender: self, spouse, child or other.
 - In replace_vehicle, old_vin, old_year, old_make and old_model describe the vehicle being replaced; new_vin, year, make and model describe the new one. Fill in whatever the email gives about the old vehicle: its VIN, its year, make and model, or both. old_vin takes only a full 17-character VIN; mention a partial VIN in notes. The old vehicle is missing (list changes.<index>.old_vin) only when the email gives neither its VIN nor its year, make and model. A make that follows from the model name counts as stated.
 - An address change moves where the vehicles are garaged. A mailing_address change only moves where mail is sent (street, city, state, zip); use it when the sender says the vehicles and household stay where they are.
-- add_driver has an optional suffix (Jr., Sr., II, III, IV, V) copied exactly as written on the email or license; leave it empty if there is none.
-- name_correction fixes a driver's name already on the policy: driver_first and driver_last are the name now on the policy, new_first, new_last and new_suffix are the corrected name. Leave new_suffix empty if there is none.
+- add_driver and remove_driver put the driver's name in first and last. add_driver has an optional suffix (Jr., Sr., II, III, IV, V) copied exactly as written on the email or license; leave it empty if there is none.
+- name_correction fixes a driver's name already on the policy: driver_first and driver_last are the name now on the policy, new_first, new_last and new_suffix are the corrected name. Leave new_suffix empty if there is none. driver_first, driver_last and the new_ fields are only for name_correction.
 - approval_code is an underwriter approval code quoted in the email, in the form UW- followed by 5 digits. Leave it empty if the email has none.
 - For a replace_vehicle, set bill_of_sale_attachment to the file name of the attachment that is the bill of sale for the new vehicle, if one is attached; otherwise leave it empty. If there is no such attachment, do not list it in missing.
 - confidence maps a field path to a number from 0 to 1 for how sure you are of the value. Paths: "policy_id", "requester_email", "effective_date", and "approval_code", and "changes.<index>.<field>" (index counts from 0 in the order you list the changes). Give a low number for blurry, ambiguous or inferred values.
-- Put anything a human should know in notes: a lienholder or loan on a vehicle, a driver under 21, a conflicting request, a sender who is not the policy holder, a P.O. box, a move to another state."""
+- Put anything a human should know in notes: a lienholder or loan on a vehicle, a driver under 21, a conflicting request, a sender who is not the policy holder, a P.O. box, a move to another state when the email says the states differ.
+- notes hold only facts the email or attachments state. You can't see the policy, so don't guess about it (for example, don't suggest a move might be out of state when the email doesn't say where they live now)."""
 
 
 class SpendCapExceeded(RuntimeError):
@@ -90,11 +91,14 @@ def tool_schema():
         "properties": {
             "type": {"type": "string", "enum": list(FIELDS)},
             "street": str_, "city": str_, "state": str_, "zip": str_,
-            "first": str_, "last": str_, "dob": str_,
+            "first": {"type": "string", "description": "add_driver / remove_driver: the driver's first name"},
+            "last": {"type": "string", "description": "add_driver / remove_driver: the driver's last name"},
+            "dob": str_,
             "license_no": str_, "license_state": str_,
             "relation": {"type": "string", "enum": [*RELATIONS, ""]},
             "reason": str_, "suffix": str_,
-            "driver_first": str_, "driver_last": str_,
+            "driver_first": {"type": "string", "description": "name_correction only: first name now on the policy"},
+            "driver_last": {"type": "string", "description": "name_correction only: last name now on the policy"},
             "new_first": str_, "new_last": str_, "new_suffix": str_,
             "old_vin": str_, "old_year": {"type": "integer"}, "old_make": str_, "old_model": str_,
             "new_vin": str_,
@@ -205,7 +209,7 @@ def build_request(case_id, data, sent_date, attachments=()):
     if not effective and sent_date and raw_changes and all(c["type"] == "address" for c in raw_changes):
         effective = sent_date
 
-    given = data.get("confidence") or {}
+    given = dict(data.get("confidence") or {})
     confidence = {}
     old_paths = {f"changes.{i}.{name}" for i, c in enumerate(raw_changes) if c["type"] == "replace_vehicle"
                  for name in OLD_VEHICLE}
@@ -229,6 +233,14 @@ def build_request(case_id, data, sent_date, attachments=()):
     changes = []
     for i, raw in enumerate(raw_changes):
         kind = raw["type"]
+        if kind in ("add_driver", "remove_driver"):
+            for name in ("first", "last"):
+                misplaced = f"driver_{name}"
+                if not (raw.get(name) or "").strip() and (raw.get(misplaced) or "").strip():
+                    raw = {**raw, name: raw[misplaced]}
+                    given.setdefault(f"changes.{i}.{name}", given.get(f"changes.{i}.{misplaced}", 0.5))
+                    if f"changes.{i}.{name}" in missing:
+                        missing.remove(f"changes.{i}.{name}")
         fields = {}
         for name in FIELDS[kind]:
             value = raw.get(name)
