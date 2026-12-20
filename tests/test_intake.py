@@ -314,6 +314,7 @@ def test_tool_schema_and_prompt_cover_new_types():
     assert {"suffix", "driver_first", "new_last", "new_suffix"} <= set(change)
     assert "approval_code" in props
     assert "UW-" in SYSTEM and "C-00" not in SYSTEM
+    assert "that mapping is certain" in SYSTEM
 
 
 def test_add_driver_name_in_correction_fields_is_recovered():
