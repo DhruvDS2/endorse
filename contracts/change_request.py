@@ -77,3 +77,5 @@ class ChangeRequest(BaseModel):
     confidence: dict[str, float] = {}   # "changes.1.license_no" -> 0.62
     missing: list[str] = []             # field paths intake couldn't find
     notes: str = ""
+    approval_code: str = ""             # underwriter code for a backdated change, e.g. "UW-48213"
+    documents: dict[str, str] = {}      # document type -> attachment path, e.g. {"bill_of_sale": ".../bill_of_sale_honda.png"}
