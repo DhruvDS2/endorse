@@ -52,7 +52,7 @@ def test_approve(client):
     assert t["expected_review_fields"] == []
     assert t["expected_effective_date"] == "2026-12-20"
     assert t["expected_policy"]["garaging_street"] == "1290 Larkspur Ln"
-    assert t["expected_policy"]["mailing_street"] == "1 Old St"
+    assert {t["expected_policy"][k] for k in routes_regression.MAILING} == {""}
     assert t["expected_endorsement_count_delta"] == 1 and not t["should_escalate"]
     meta = json.loads((client.tmp / "cases" / "reg_C-0001" / "meta.json").read_text())
     assert meta["case_id"] == "reg_C-0001" and meta["policy_id"] == "LSM-2048813"
@@ -111,6 +111,10 @@ def test_apply_changes_kinds():
     assert out["mailing_street"] == "PO Box 1" and out["garaging_street"] == "1 Old St"
     assert [v["vin"] for v in out["vehicles"]] == ["V2"]
     assert "mailing_street" not in policy
+    plain = routes_regression.apply_changes(policy, [])
+    assert [plain[k] for k in routes_regression.MAILING] == ["", "", "", ""]
+    seeded = routes_regression.apply_changes({**policy, "mailing_street": "9 Box"}, [])
+    assert seeded["mailing_street"] == "9 Box"
 
 
 def test_idempotent(client):

@@ -28,7 +28,7 @@ def same_name(driver, first, last):
 def apply_changes(policy, changes):
     policy = copy.deepcopy(policy)
     for key in MAILING:
-        policy.setdefault(key, policy[key.replace("mailing", "garaging")])
+        policy.setdefault(key, "")
     for change in changes:
         kind = change["type"]
         if kind in ("address", "mailing_address"):
