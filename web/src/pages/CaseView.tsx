@@ -1,7 +1,8 @@
 import { FormEvent, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { CaseDetail, Change, ChangeRequest, LedgerRow, PANEL_URL, Snapshot, postReview, useFetch } from "../api";
 import { useShell } from "../shell";
+import { useGrow } from "../grow";
 import { Pill, ResultPill } from "../components/bits";
 import Timeline from "../components/Timeline";
 
@@ -207,6 +208,7 @@ export default function CaseView() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
   const [timeline, setTimeline] = useState(false);
+  const { sheet, body, back, close, grown } = useGrow(id);
 
   const setFix = (path: string, value: string) => setFixes((f) => ({ ...f, [path]: value }));
 
@@ -230,16 +232,26 @@ export default function CaseView() {
     send("approve");
   };
 
-  if (detail.loading && !d) return <section className="page"><Skeleton /></section>;
-  if (detail.error || !d) {
-    return (
-      <section className="page">
-        <div className="card panel" role="alert">
-          <h2>Could not load case {id}</h2>
-          <p className="muted">{detail.error || "Unknown error"}</p>
-          <div><button className="btn" onClick={detail.reload}>Retry</button></div>
+  const frame = (children: React.ReactNode) => (
+    <section ref={sheet} className={`card case-sheet${grown ? "" : " grow"}`} aria-live="polite">
+      <div ref={body} className="case-body">
+        <div className="case-bar">
+          <button ref={back} className="btn small" onClick={close}><span aria-hidden="true">←</span> Back</button>
+          <span className="crumb">Inbox / Case <span className="mono">{id}</span></span>
         </div>
-      </section>
+        {children}
+      </div>
+    </section>
+  );
+
+  if (detail.loading && !d) return frame(<Skeleton />);
+  if (detail.error || !d) {
+    return frame(
+      <div className="card panel" role="alert">
+        <h2>Could not load case {id}</h2>
+        <p className="muted">{detail.error || "Unknown error"}</p>
+        <div><button className="btn" onClick={detail.reload}>Retry</button></div>
+      </div>,
     );
   }
 
@@ -261,11 +273,10 @@ export default function CaseView() {
   };
   const received = d.email.date || d.received;
 
-  return (
-    <section className="page grow" aria-live="polite">
+  return frame(
+    <>
       <header className="case-head">
         <div className="stack tight">
-          <div className="crumb"><Link to={`/inbox${suffix}`}>Inbox</Link> / Case <span className="mono">{d.case_id}</span></div>
           <h1>{d.title}</h1>
           <div className="muted">
             Policy <span className="mono">{d.policy_id || "–"}</span>
@@ -386,6 +397,6 @@ export default function CaseView() {
         )}
       </Card>
       {timeline && <Timeline caseId={d.case_id} entries={d.timeline} hasRun={d.run !== null} onClose={() => setTimeline(false)} />}
-    </section>
+    </>,
   );
 }

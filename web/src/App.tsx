@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { CaseRow, Mode, RunRow, useFetch } from "./api";
-import { ShellContext } from "./shell";
+import { Origin, ShellContext } from "./shell";
+import { returning, rowButton } from "./grow";
 import Inbox from "./pages/Inbox";
 import CaseView from "./pages/CaseView";
 import Overview from "./pages/Overview";
@@ -140,28 +141,46 @@ export default function App() {
   const run = params.get("run") ?? "";
   const suffix = mode === "eval" ? `?mode=eval${run ? `&run=${run}` : ""}` : "";
   const cases = useFetch<CaseRow[]>(`/api/cases${suffix}`);
+  const [origin, setOrigin] = useState<Origin | null>(null);
+  const held = !!origin && pathname === `/cases/${origin.id}` && origin.suffix === suffix;
+
+  useLayoutEffect(() => {
+    if (pathname === "/inbox") {
+      if (origin) scrollTo(0, origin.scroll);
+      if (returning.id) rowButton(returning.id)?.focus();
+      returning.id = "";
+    }
+    if (origin && !held) setOrigin(null);
+  }, [pathname, held]);
+
+  useLayoutEffect(() => {
+    if (!origin) history.scrollRestoration = "auto";
+  }, [origin]);
 
   const setSource = (m: Mode, r: string) => setParams(m === "eval" ? (r ? { mode: m, run: r } : { mode: m }) : {});
 
   return (
-    <ShellContext.Provider value={{ mode, run, query, suffix, cases }}>
+    <ShellContext.Provider value={{ mode, run, query, suffix, cases, origin, held, setOrigin }}>
       <div className="app">
         <Sidebar cases={cases.data} />
         <div className="main">
           <Topbar mode={mode} run={run} query={query} setQuery={setQuery} setParams={setSource} />
-          <div key={pathname} className="strip" aria-hidden="true" />
-          <Routes>
-            <Route path="/" element={<Navigate to="/overview" replace />} />
-            <Route path="/overview" element={<Overview />} />
-            <Route path="/inbox" element={<Inbox />} />
-            <Route path="/cases/:id" element={<CaseView />} />
-            <Route path="/review" element={<ReviewQueue />} />
-            <Route path="/traces" element={<Traces />} />
-            <Route path="/evals" element={<Evals />} />
-            <Route path="/sops" element={<Sops />} />
-            <Route path="/faults" element={<FaultLab />} />
-            <Route path="*" element={<Navigate to="/overview" replace />} />
-          </Routes>
+          <div key={origin ? "/inbox" : pathname} className="strip" aria-hidden="true" />
+          <div className="stage">
+            {(pathname === "/inbox" || held) && <Inbox under={held} />}
+            <Routes>
+              <Route path="/" element={<Navigate to="/overview" replace />} />
+              <Route path="/overview" element={<Overview />} />
+              <Route path="/inbox" element={null} />
+              <Route path="/cases/:id" element={<CaseView />} />
+              <Route path="/review" element={<ReviewQueue />} />
+              <Route path="/traces" element={<Traces />} />
+              <Route path="/evals" element={<Evals />} />
+              <Route path="/sops" element={<Sops />} />
+              <Route path="/faults" element={<FaultLab />} />
+              <Route path="*" element={<Navigate to="/overview" replace />} />
+            </Routes>
+          </div>
         </div>
       </div>
     </ShellContext.Provider>

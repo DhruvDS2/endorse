@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useShell } from "../shell";
+import { reduced } from "../grow";
 import { ErrorState, Skeleton, StatusPill, formatTime } from "../components/bits";
 
 const CHIPS = [
@@ -11,10 +12,17 @@ const CHIPS = [
   ["escalated", "Escalated", "chip-plain"],
 ] as const;
 
-export default function Inbox() {
-  const { cases, query, suffix } = useShell();
+export default function Inbox({ under }: { under: boolean }) {
+  const { cases, query, suffix, setOrigin } = useShell();
   const navigate = useNavigate();
-  const open = (id: string) => navigate(`/cases/${id}${suffix}`);
+  const open = (id: string) => {
+    if (!reduced()) {
+      // The case view puts the inbox back at this scroll itself when it closes.
+      history.scrollRestoration = "manual";
+      setOrigin({ id, scroll: scrollY, suffix });
+    }
+    navigate(`/cases/${id}${suffix}`);
+  };
   const [filter, setFilter] = useState("all");
   const q = query.trim().toLowerCase();
   const all = [...(cases.data ?? [])].sort((a, b) => b.received.localeCompare(a.received));
@@ -24,7 +32,7 @@ export default function Inbox() {
   const count = (id: string) => (id === "all" ? searched.length : searched.filter((c) => c.status === id).length);
   const rows = filter === "all" ? searched : searched.filter((c) => c.status === filter);
   return (
-    <section className="page enter">
+    <section className={`page enter${under ? " under" : ""}`} aria-hidden={under || undefined}>
       <div className="case-head">
         <div>
           <h1>Inbox</h1>
@@ -60,7 +68,7 @@ export default function Inbox() {
               </thead>
               <tbody>
                 {rows.map((c) => (
-                  <tr key={c.case_id} className={c.low_confidence ? "low" : ""} onClick={() => open(c.case_id)}>
+                  <tr key={c.case_id} data-case={c.case_id} className={c.low_confidence ? "low" : ""} onClick={() => open(c.case_id)}>
                     <th scope="row" className="mono small-text">
                       <button className="row-link" onClick={(e) => { e.stopPropagation(); open(c.case_id); }}>{c.case_id}</button>
                     </th>
