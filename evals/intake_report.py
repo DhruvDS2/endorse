@@ -1,12 +1,15 @@
 import argparse
 import json
+import re
 from pathlib import Path
 
 from evals.score import score_intake
 
 
 def split_of(case_id):
-    return "dev" if int(case_id.split("-")[-1]) % 2 else "test"
+    """Odd trailing number = dev, even = test. Ids with no trailing number are test: never tune on them."""
+    number = re.search(r"(\d+)$", case_id)
+    return "dev" if number and int(number[1]) % 2 else "test"
 
 
 def main():

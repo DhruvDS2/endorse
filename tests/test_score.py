@@ -6,7 +6,7 @@ import pytest
 
 from contracts.agent import Outcome
 from contracts.trace import TraceEvent
-from evals.score import aggregate, human_answer, load_meta, load_truth, policy_snapshot, score_case
+from evals.score import aggregate, human_answer, load_meta, load_truth, pass_k, policy_snapshot, score_case
 from panel import db
 
 TS = "2026-12-14T10:00:00+00:00"
@@ -15,7 +15,7 @@ AUDIT = (
     "VALUES (?, 'test-session', ?, ?, ?, ?, ?)"
 )
 ORDER = {"address": 0, "add_driver": 1, "remove_driver": 1, "replace_vehicle": 2}
-DRIVER_COLS = ("first", "last", "dob", "license_no", "license_state", "relation")
+DRIVER_COLS = ("first", "last", "suffix", "dob", "license_no", "license_state", "relation")
 
 
 def save(db_path, case_id, changes=None, effective=None, policy_id=None):
@@ -46,9 +46,9 @@ def save(db_path, case_id, changes=None, effective=None, policy_id=None):
                 )
             elif c["type"] == "add_driver":
                 cur = conn.execute(
-                    "INSERT INTO drivers (policy_id, first, last, dob, license_no, license_state, relation) "
-                    "VALUES (?, ?, ?, ?, ?, ?, ?)",
-                    (policy_id, *(c[k] for k in DRIVER_COLS)),
+                    "INSERT INTO drivers (policy_id, first, last, suffix, dob, license_no, license_state, relation) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (policy_id, *(c.get(k, "") for k in DRIVER_COLS)),
                 )
                 audit("drivers", cur.lastrowid, "insert", None, fetch("SELECT * FROM drivers WHERE id = ?", cur.lastrowid))
             elif c["type"] == "remove_driver":
@@ -71,10 +71,12 @@ def save(db_path, case_id, changes=None, effective=None, policy_id=None):
                 )
                 audit("vehicles", cur.lastrowid, "insert", None, fetch("SELECT * FROM vehicles WHERE id = ?", cur.lastrowid))
         audit("policies", policy_id, "update", before, fetch("SELECT * FROM policies WHERE id = ?", policy_id))
-        count = conn.execute("SELECT COUNT(*) FROM endorsements").fetchone()[0]
+        number = conn.execute(
+            "SELECT COALESCE(MAX(CAST(SUBSTR(id, 5) AS INTEGER)), 1000) + 1 FROM endorsements"
+        ).fetchone()[0]
         kinds = {c["type"] for c in changes}
         endorsement = {
-            "id": f"END-{1001 + count}",
+            "id": f"END-{number}",
             "policy_id": policy_id,
             "type": kinds.pop() if len(kinds) == 1 else "combined",
             "effective_date": effective,
@@ -103,8 +105,10 @@ def db_path(tmp_path):
 
 def test_one_correct_save_is_accurate(db_path):
     save(db_path, "C-0001")
-    result = score_case("C-0001", db_path)
+    result = score_case("C-0001", db_path, Outcome(status="done"))
     assert result["accurate"] and result["passed"], result["details"]
+    assert all(result["graders"].values())
+    assert result["outcome_class"] == "verified" and result["verified_changes"] == 1
     assert result["duplicates"] == 0
     assert result["wrong_policy_writes"] == 0
 
@@ -127,10 +131,14 @@ def test_wrong_zip_is_inaccurate(db_path):
 
 def test_wrong_effective_date_is_inaccurate(db_path):
     save(db_path, "C-0001", effective="2026-12-21")
-    result = score_case("C-0001", db_path)
-    assert not result["accurate"]
+    result = score_case("C-0001", db_path, Outcome(status="done"))
+    assert not result["accurate"] and not result["passed"]
     assert result["duplicates"] == 0
-    assert result["details"] == ["END-1001 effective_date: got '2026-12-21', want '2026-12-20'"]
+    endorsement = policy_snapshot("C-0001", db_path)["endorsements"][-1]
+    assert result["details"] == [
+        f"{endorsement['id']} effective_date: got '2026-12-21', want '2026-12-20'",
+        "failed graders: effective_date_ok",
+    ]
 
 
 def test_untouched_db_is_inaccurate(db_path):
@@ -238,6 +246,10 @@ def test_cost_tokens_and_steps_come_from_the_trace(db_path, tmp_path):
     assert result["steps"] == 2
 
 
+def test_human_answer_says_a_missing_document_arrived():
+    assert human_answer("C-0006", ["documents.bill_of_sale"]) == {"documents.bill_of_sale": True}
+
+
 def test_human_answer_reads_truth():
     answers = human_answer("C-0005", ["changes.0.license_no", "changes.0.dob", "effective_date", "changes.4.dob", "x"])
     assert answers == {
@@ -251,7 +263,7 @@ def test_human_answer_reads_truth():
 
 def run_row(escalated=False, should_escalate=False, review_expected=False, review_found=False, **fields):
     return {
-        "accurate": True, "completed": True, "duplicates": 0, "wrong_policy_writes": 0, "cost_usd": 0.02,
+        "case_id": "C-0001", "fault": "none", "accurate": True, "completed": True, "duplicates": 0, "wrong_policy_writes": 0, "cost_usd": 0.02,
         "steps": 10, "seconds": 3.0, "escalated": escalated, "should_escalate": should_escalate,
         "review_expected": review_expected, "review_found": review_found, **fields,
     }
@@ -277,6 +289,41 @@ def test_escalation_precision_and_recall():
     assert agg["mean_steps"] == 10 and agg["mean_seconds"] == 3.0
 
 
+def graded(case_id="C-0001", k=0, model="m", ok=True, expected="verified", cost=0.0, changes=0, **fields):
+    grades = dict.fromkeys(("right_policy", "correct_outcome"), True)
+    if not ok:
+        grades["correct_outcome"] = False
+    return run_row(case_id=case_id, k=k, model=model, passed=ok, graders=grades, expected_outcome=expected,
+                   cost_usd=cost, verified_changes=changes, unintended_changes=0, **fields)
+
+
+def test_pass_k_counts_a_case_fault_model_only_when_all_k_runs_pass():
+    rows = [
+        graded(k=0), graded(k=1), graded(k=2, ok=False),
+        graded("C-0002", k=0), graded("C-0002", k=1), graded("C-0002", k=2),
+        graded("C-0002", k=0, model="other", ok=False),
+        graded("C-0002", k=0, fault="slow"),
+    ]
+    assert pass_k(rows) == (2, 4)
+    agg = aggregate(rows)
+    assert agg["pass_k_passed"] == 2 and agg["pass_k_groups"] == 4 and agg["pass_k"] == 0.5
+    assert agg["passed"] == 6 and agg["pass_at_1"] == 6 / 8
+
+
+def test_correct_escalation_per_outcome_class_and_cost_per_verified_change():
+    rows = [
+        graded(cost=0.03, changes=2),
+        graded(k=1, cost=0.01, changes=1),
+        graded("C-0004", expected="escalate_rule", cost=0.02),
+        graded("C-0004", k=1, expected="escalate_rule", ok=False, cost=0.02),
+    ]
+    agg = aggregate(rows)
+    assert agg["by_outcome"] == {"verified": {"runs": 2, "correct": 2}, "escalate_rule": {"runs": 2, "correct": 1}}
+    assert agg["correct_escalation"] == 3 / 4
+    assert agg["cost_per_verified_change"] == pytest.approx(0.08 / 3)
+    assert agg["grader_passes"]["right_policy"] == 4 and agg["grader_rates"]["correct_outcome"] == 3 / 4
+
+
 def test_nothing_to_divide_is_none():
     agg = aggregate([run_row()])
     assert agg["escalation_precision"] is None
@@ -291,9 +338,8 @@ def test_policy_snapshot_reads_the_case_policy_before_and_after_a_save(tmp_path)
     assert before["policy"]["id"] == "LSM-2048813"
     assert before["policy"]["garaging_street"] == "4417 Pecan Hollow Dr"
     assert [d["first"] for d in before["drivers"]] == ["Dana", "Elliot"]
-    assert before["endorsements"] == []
     save(db_path, "C-0001")
     after = policy_snapshot("C-0001", db_path)
     assert after["policy"]["garaging_street"] == "1290 Larkspur Ln"
-    assert [e["type"] for e in after["endorsements"]] == ["address"]
+    assert [e["type"] for e in after["endorsements"][len(before["endorsements"]):]] == ["address"]
     assert after["vehicles"] == before["vehicles"]
