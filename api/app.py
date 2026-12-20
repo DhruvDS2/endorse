@@ -158,6 +158,45 @@ def title_of(request, meta):
     return sop.replace("_", " ").capitalize() if sop else "Policy change"
 
 
+FIELD_NAMES = {"first": "first name", "last": "last name", "license_no": "license #", "dob": "DOB", "zip": "ZIP"}
+KIND_TITLES = {
+    "observe": "Observe", "decide": "Decide", "act": "Action", "verify": "Check",
+    "recover": "Recovered", "escalate": "Paused for review", "done": "Done",
+}
+
+
+def intake_entry(request, email_date):
+    found = len(request.changes)
+    if low_fields(request):
+        parts = []
+        for path in low_fields(request):
+            key = path.split(".")[-1]
+            name = FIELD_NAMES.get(key, key.replace("_", " "))
+            conf = request.confidence.get(path)
+            parts.append(f"{name} at {conf:.2f} confidence" if conf is not None else f"{name} missing")
+        detail = ", ".join(parts)
+    else:
+        detail = f"all fields \u2265 {bar():g}"
+    found_text = f"{found} {'change' if found == 1 else 'changes'} found"
+    match = re.search(r"\b(\d{1,2}):(\d{2})(?::(\d{2}))?", email_date)
+    time = f"{int(match[1]):02d}:{match[2]}:{match[3] or '00'}" if match else ""
+    return {
+        "time": time, "kind": "intake", "title": "Intake", "ok": True,
+        "summary": f"{found_text} \u00b7 {detail}",
+        "tone": "needs-review" if low_fields(request) else "ok",
+    }
+
+
+def build_timeline(request, events, email_date):
+    entries = [intake_entry(request, email_date)] if request else []
+    for e in events:
+        entries.append({
+            "time": e["ts"][11:19], "kind": e["kind"], "title": KIND_TITLES[e["kind"]], "ok": e["ok"],
+            "summary": " \u2192 ".join(x for x in (e["input_summary"], e["output"]) if x), "tone": e["kind"],
+        })
+    return entries
+
+
 def connect():
     db = sqlite3.connect(DB_PATH)
     db.execute(
@@ -242,9 +281,10 @@ def case(case_id: str, mode: Literal["live", "eval"] = "live", run: str | None =
     events = read_trace(row)
     summary = case_summary(case_id, data, request)
     confidence = request.confidence if request else {}
+    email = parse_email(case_id)
     return {
         **summary,
-        "email": parse_email(case_id),
+        "email": email,
         "attachments": list_attachments(case_id),
         "request": request.model_dump() if request else None,
         "confidence_bar": bar(),
@@ -266,6 +306,7 @@ def case(case_id: str, mode: Literal["live", "eval"] = "live", run: str | None =
         "policy_after": row.get("policy_after") if row else None,
         "ledger": build_ledger(events) if events else {"rows": [], "paused": False},
         "review": review_state(case_id),
+        "timeline": build_timeline(request, events, email["date"]),
     }
 
 

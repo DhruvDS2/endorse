@@ -302,8 +302,8 @@ export default function CaseView() {
             </>
           ) : (
             <>
-              <span className="stat-value">Not run</span>
-              <span className="stat-sub">No agent run for this case in this view</span>
+              <span className="stat-value">{d.status.charAt(0).toUpperCase() + d.status.slice(1)}</span>
+              <span className="stat-sub">No agent run yet</span>
             </>
           )}
         </div>
@@ -350,7 +350,7 @@ export default function CaseView() {
 
       <Card title="Policy before → after" aside={d.policy_after && <span className="muted small-text">Read back in a fresh session</span>}>
         {!d.run ? (
-          <p className="state">No agent run for this case yet.</p>
+          <p className="state">No agent run yet.</p>
         ) : d.policy_before && d.policy_after ? (
           <PolicyTable before={d.policy_before} after={d.policy_after} />
         ) : (
@@ -360,10 +360,10 @@ export default function CaseView() {
 
       <Card
         title="Agent run · verification ledger"
-        aside={<button className="btn dark" onClick={() => setTimeline(true)}>View step-by-step timeline</button>}
+        aside={<button className="btn dark" disabled={d.timeline.length === 0} onClick={() => setTimeline(true)}>View step-by-step timeline</button>}
       >
         {rows.length === 0 ? (
-          <p className="state">{d.run ? "The agent made no writes in this run." : "No agent run for this case yet."}</p>
+          <p className="state">{d.run ? "The agent made no writes in this run." : "No agent run yet. The agent picks this case up once it's connected."}</p>
         ) : (
           <div className="table-wrap">
             <table className="t">
@@ -385,7 +385,7 @@ export default function CaseView() {
           </div>
         )}
       </Card>
-      {timeline && <Timeline caseId={d.case_id} runId={d.run?.id ?? null} onClose={() => setTimeline(false)} />}
+      {timeline && <Timeline caseId={d.case_id} entries={d.timeline} hasRun={d.run !== null} onClose={() => setTimeline(false)} />}
     </section>
   );
 }
