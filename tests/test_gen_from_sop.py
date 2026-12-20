@@ -1,15 +1,14 @@
 import json
 import re
 import shutil
-import subprocess
 from datetime import date, datetime
 
 import pytest
+import yaml
 
 from contracts.change_request import ChangeRequest
 from evals import gen_from_sop as gen
 
-ROOT = gen.ROOT
 SEED = {p["id"]: p for p in json.loads(gen.SEED_FILE.read_text())}
 TEMPLATE = json.loads(gen.TEMPLATE_FILE.read_text())
 SOPS = gen.sop_names()
@@ -48,13 +47,36 @@ def tmp_repo(tmp_path):
 
 
 @pytest.mark.parametrize("sop", SOPS)
-def test_front_matter_on_top_of_unchanged_prose(sop):
-    front, prose = gen.split_front_matter((gen.SOPS_DIR / f"{sop}.md").read_text())
-    assert front["sop"] == sop and gen.rules(sop)
-    shown = subprocess.run(["git", "show", f"origin/next:sops/{sop}.md"], cwd=ROOT, capture_output=True, text=True)
-    if shown.returncode:
-        pytest.skip("origin/next not available")
-    assert prose == gen.split_front_matter(shown.stdout)[1]
+def test_sop_starts_with_front_matter(sop):
+    text = (gen.SOPS_DIR / f"{sop}.md").read_text()
+    assert text.startswith("---\n")
+    head, found, prose = text[4:].partition("\n---\n")
+    assert found and prose.strip()
+    front = yaml.safe_load(head)
+    assert front["sop"] == sop and front["rules"]
+    ids = [rule["id"] for rule in front["rules"]]
+    assert len(set(ids)) == len(ids)
+    for rule in front["rules"]:
+        assert set(rule) == {"id", "when", "outcome"}
+        assert re.fullmatch(r"[a-z][a-z0-9]*(_[a-z0-9]+)*", rule["id"]) and rule["id"] != gen.HAPPY
+        assert isinstance(rule["when"], str) and rule["when"].strip()
+        assert rule["outcome"] in gen.OUTCOMES
+    assert gen.rules(sop) == front["rules"]
+
+
+def test_editing_the_prose_changes_no_rules_or_cases(tmp_repo, tmp_path):
+    sops_dir, data_dir = tmp_repo
+    gen.generate(sops_dir=sops_dir, data_dir=data_dir)
+    before = snapshot(data_dir)
+    edited = tmp_path / "edited"
+    shutil.copytree(sops_dir, edited)
+    for sop in SOPS:
+        path = edited / f"{sop}.md"
+        front = path.read_text().partition("\n---\n")[0]
+        path.write_text(f"{front}\n---\n# {sop}, rewritten\n\nNew wording.\n\n---\n\nid: not_a_rule\noutcome: verified\n")
+        assert gen.rules(sop, edited) == gen.rules(sop, sops_dir)
+    gen.generate(sops_dir=edited, data_dir=data_dir)
+    assert snapshot(data_dir) == before
 
 
 @pytest.mark.parametrize("sop", SOPS)
