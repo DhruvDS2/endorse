@@ -25,6 +25,24 @@ def load_meta(case_id):
     return json.loads((CASES_DIR / case_id / "meta.json").read_text())
 
 
+def policy_snapshot(case_id, db_path):
+    policy_id = load_meta(case_id)["policy_id"]
+    with closing(sqlite3.connect(db_path)) as conn:
+        conn.row_factory = sqlite3.Row
+        policy = conn.execute("SELECT * FROM policies WHERE id = ?", (policy_id,)).fetchone()
+        if policy is None:
+            return None
+        rows = {
+            "drivers": "SELECT first, last, dob, license_no, license_state, relation FROM drivers",
+            "vehicles": "SELECT vin, year, make, model, value_cents FROM vehicles",
+            "endorsements": "SELECT id, type, effective_date, premium_before, premium_after FROM endorsements",
+        }
+        snapshot = {"policy": dict(policy)}
+        for name, sql in rows.items():
+            snapshot[name] = [dict(r) for r in conn.execute(f"{sql} WHERE policy_id = ? ORDER BY id", (policy_id,))]
+    return snapshot
+
+
 def score_case(case_id, db_path, outcome=None, asked=(), trace_path=None):
     truth = load_truth(case_id)
     policy_id = load_meta(case_id)["policy_id"]
