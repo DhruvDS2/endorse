@@ -158,6 +158,14 @@ select.chip-box, .chip-box select { border: 0; background: transparent; }
 .step-sum { color: var(--text-2); overflow-wrap: anywhere; }
 
 .grow { animation: grow 260ms var(--ease); transform-origin: top center; }
+.tabs { position: relative; display: inline-flex; align-self: flex-start; gap: 4px; max-width: 100%; overflow-x: auto; padding: 4px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+.tab { position: relative; border: 0; background: transparent; border-radius: 8px; padding: 8px 14px; color: var(--text-2); font-weight: 500; white-space: nowrap; }
+.tab[aria-selected="true"] { color: #111; }
+.tab:not([aria-selected="true"]):hover { background: #f1f1ee; color: var(--text); transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.tab-pill { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 8px; background: var(--lime); transition: transform 280ms var(--ease-pill), width 280ms var(--ease-pill); }
+.tab-box .t tbody tr { transition: none; }
+.tab-box .t tbody tr:hover { transition: background-color 150ms var(--ease); }
+.tab-in, .tab-in .ledger tbody tr { animation: fade 160ms var(--ease-out) backwards, lift 240ms var(--ease-out) backwards; }
 .enter > * { animation: rise 240ms var(--ease) backwards; }
 .enter > :nth-child(2) { animation-delay: 40ms; }
 .enter > :nth-child(3) { animation-delay: 80ms; }
@@ -168,6 +176,7 @@ select.chip-box, .chip-box select { border: 0; background: transparent; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes grow { from { opacity: 0; transform: scale(0.97); } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes lift { from { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .strip { display: none; }

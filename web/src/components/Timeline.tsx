@@ -39,7 +39,7 @@ export default function Timeline({ caseId, entries, hasRun, onClose }: { caseId:
         </div>
         <ol className="steps">
           {entries.map((e, i) => (
-            <li key={i} className="step" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
+            <li key={i} className="step" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
               <span className="time mono">{e.time}</span>
               <span className={`dot ${e.tone}${e.ok ? "" : " bad"}`} aria-hidden="true" />
               <div>
