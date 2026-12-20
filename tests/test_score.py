@@ -58,7 +58,10 @@ def save(db_path, case_id, changes=None, effective=None, policy_id=None):
                     conn.execute("DELETE FROM drivers WHERE id = ?", (old["id"],))
                     audit("drivers", old["id"], "delete", old, None)
             else:
-                old = fetch("SELECT * FROM vehicles WHERE policy_id = ? AND vin = ?", policy_id, c["old_vin"])
+                named = {"vin": c["old_vin"]} if c["old_vin"] else {
+                    k: c[f"old_{k}"] for k in ("year", "make", "model") if c.get(f"old_{k}")}
+                where = "".join(f" AND {k} = ?" for k in named)
+                old = named and fetch(f"SELECT * FROM vehicles WHERE policy_id = ?{where}", policy_id, *named.values())
                 if old:
                     conn.execute("DELETE FROM vehicles WHERE id = ?", (old["id"],))
                     audit("vehicles", old["id"], "delete", old, None)

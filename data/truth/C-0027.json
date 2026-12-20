@@ -4,7 +4,7 @@
   "escalate_reason": "",
   "expected_effective_date": "2026-12-23",
   "expected_changes": [
-    {"type": "replace_vehicle", "old_vin": "4T105TGM9GA707061", "new_vin": "1HGCY1F39PA033954", "year": 2023, "make": "Honda", "model": "Accord", "has_lienholder": false}
+    {"type": "replace_vehicle", "old_vin": "", "old_year": null, "old_make": "Toyota", "old_model": "Camry", "new_vin": "1HGCY1F39PA033954", "year": 2023, "make": "Honda", "model": "Accord", "has_lienholder": false}
   ],
   "expected_review_fields": [],
   "expected_policy": {

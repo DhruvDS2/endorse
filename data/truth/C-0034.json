@@ -6,7 +6,7 @@
   "expected_changes": [
     {"type": "address", "street": "3012 Brushy Bend Dr", "city": "Round Rock", "state": "TX", "zip": "78681"},
     {"type": "remove_driver", "first": "Dante", "last": "Varner", "reason": "moved out, has his own policy"},
-    {"type": "replace_vehicle", "old_vin": "1G1PGKBMXHY066308", "new_vin": "JM3KFBCM7S1402183", "year": 2025, "make": "Mazda", "model": "CX-5", "has_lienholder": false}
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2017, "old_make": "Chevrolet", "old_model": "Malibu", "new_vin": "JM3KFBCM7S1402183", "year": 2025, "make": "Mazda", "model": "CX-5", "has_lienholder": false}
   ],
   "expected_review_fields": [],
   "expected_policy": {

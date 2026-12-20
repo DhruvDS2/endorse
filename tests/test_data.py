@@ -75,6 +75,15 @@ def paused_indexes(t):
     return {int(path.split(".")[1]) for path in t["expected_review_fields"]}
 
 
+def old_vehicle(vehicles, change):
+    """Positions of the car a replace_vehicle change points at: by old_vin, or else by whatever of
+    old_year / old_make / old_model the customer gave."""
+    if change["old_vin"]:
+        return [n for n, v in enumerate(vehicles) if v["vin"] == change["old_vin"]]
+    named = {k: change[f"old_{k}"] for k in ("year", "make", "model") if change[f"old_{k}"]}
+    return [n for n, v in enumerate(vehicles) if named and all(v[k] == want for k, want in named.items())]
+
+
 def apply(policy, changes):
     """End state after the changes, the way the SOPs describe it. Returns the state and how many changes did
     anything (re-adding a driver who is already listed changes nothing)."""
@@ -96,7 +105,7 @@ def apply(policy, changes):
             assert len(matches) == 1, change
             drivers.remove(matches[0])
         elif change["type"] == "replace_vehicle":
-            spots = [n for n, v in enumerate(vehicles) if v["vin"] == change["old_vin"]]
+            spots = old_vehicle(vehicles, change)
             assert len(spots) == 1, change
             vehicles[spots[0]] = {"vin": change["new_vin"], **{k: change[k] for k in ("year", "make", "model")}}
         effective.append(i)
@@ -109,6 +118,27 @@ def seed_state(policy):
 
 def truth_state(t):
     return {"policy": t["expected_policy"], "drivers": t["expected_drivers"], "vehicles": t["expected_vehicles"]}
+
+
+def test_apply_finds_old_vehicle_by_vin_or_by_year_make_model():
+    older = {"vin": "1G1PGKBMXHY066308", "year": 2017, "make": "Chevrolet", "model": "Malibu"}
+    newer = {"vin": "1G1PL8TZ0RV609600", "year": 2024, "make": "Chevrolet", "model": "Malibu"}
+    policy = {**{k: "" for k in GARAGING}, "drivers": [], "vehicles": [older, newer]}
+
+    def swap(**old):
+        change = CHANGE.validate_python({"type": "replace_vehicle", "old_vin": "", **old,
+                                         "new_vin": "JM3KFBCM7S1402183", "year": 2025, "make": "Mazda",
+                                         "model": "CX-5"}).model_dump()
+        return [v["vin"] for v in apply(policy, [change])[0]["vehicles"]]
+
+    assert swap(old_vin=newer["vin"]) == [older["vin"], "JM3KFBCM7S1402183"]
+    assert swap(old_year=2017, old_make="Chevrolet", old_model="Malibu") == ["JM3KFBCM7S1402183", newer["vin"]]
+    assert swap(old_vin=older["vin"], old_year=2017, old_make="Chevrolet", old_model="Malibu") == [
+        "JM3KFBCM7S1402183", newer["vin"]]
+    unclear = ({"old_make": "Chevrolet", "old_model": "Malibu"}, {"old_year": 2019, "old_model": "Malibu"}, {})
+    for old in unclear:
+        with pytest.raises(AssertionError):
+            swap(**old)
 
 
 def test_case_and_truth_ids_line_up():
@@ -221,7 +251,6 @@ def test_truth_follows_the_sops(case_id):
         broken.add("wrong_requester")
     if effective < sent - timedelta(days=30):
         broken.add("backdated_over_30_days")
-    vins = {v["vin"] for v in policy["vehicles"]}
     for c in changes:
         if c["type"] == "address" and c["state"] != policy["garaging_state"]:
             broken.add("out_of_state_move")
@@ -232,7 +261,7 @@ def test_truth_follows_the_sops(case_id):
             if relation == "self":
                 broken.add("removing_named_insured")
         if c["type"] == "replace_vehicle":
-            if c["old_vin"] not in vins:
+            if len(old_vehicle(policy["vehicles"], c)) != 1:
                 broken.add("old_vehicle_not_on_policy")
             if not vin_ok(c["new_vin"]):
                 broken.add("vin_check_digit_fails")

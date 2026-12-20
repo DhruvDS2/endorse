@@ -103,6 +103,52 @@ def test_bad_vin_check_digit_lowers_confidence():
     assert needs_review(request) == ["changes.0.new_vin"]
 
 
+SWAP_PATHS = ("policy_id", "requester_email", "effective_date", "changes.0.old_vin", "changes.0.old_year",
+              "changes.0.old_make", "changes.0.old_model", "changes.0.new_vin", "changes.0.year", "changes.0.make",
+              "changes.0.model")
+SWAP = {
+    "policy_id": "LSM-2048813", "requester_email": "a@b.example", "effective_date": "2026-12-20",
+    "changes": [{"type": "replace_vehicle", "old_vin": "", "old_year": 2015, "old_make": "Ford", "old_model": "Focus",
+                 "new_vin": VALID_VIN, "year": 2022, "make": "Honda", "model": "Accord"}],
+    "confidence": {p: 0.95 for p in SWAP_PATHS},
+    "missing": ["changes.0.old_vin"],
+}
+
+
+def swap_with(**old):
+    return {**SWAP, "changes": [{**SWAP["changes"][0], **old}]}
+
+
+def test_old_vehicle_by_year_make_model_is_not_missing():
+    request = extract(C1, client=FakeClient(SWAP), spend=Spend(5))
+    change = request.changes[0]
+    assert (change.old_vin, change.old_year, change.old_make, change.old_model) == ("", 2015, "Ford", "Focus")
+    assert request.missing == []
+    assert needs_review(request) == []
+
+    by_vin = {**swap_with(old_vin="1g1pgkbmxhy066308", old_year=0, old_make="", old_model=""),
+              "missing": ["changes.0.old_year", "changes.0.old_make", "changes.0.old_model"]}
+    request = extract(C1, client=FakeClient(by_vin), spend=Spend(5))
+    assert request.changes[0].old_vin == "1G1PGKBMXHY066308"
+    assert request.changes[0].old_year is None
+    assert needs_review(request) == []
+
+    request = extract(C1, client=FakeClient(swap_with(old_year=0)), spend=Spend(5))
+    assert request.changes[0].old_year is None
+    assert request.missing == ["changes.0.old_vin"]
+    assert needs_review(request) == ["changes.0.old_vin"]
+
+
+def test_implausible_old_year_lowers_confidence():
+    for year in (1975, 2031):
+        request = extract(C1, client=FakeClient(swap_with(old_year=year)), spend=Spend(5))
+        assert request.changes[0].old_year == year
+        assert request.confidence["changes.0.old_year"] <= 0.4
+        assert needs_review(request) == ["changes.0.old_year"]
+    request = extract(C1, client=FakeClient(swap_with(old_year=2027)), spend=Spend(5))
+    assert request.confidence["changes.0.old_year"] == 0.95
+
+
 def test_format_checks():
     data = {**ADDRESS, "policy_id": "12345", "changes": [
         {"type": "address", "street": "1 A St", "city": "Austin", "state": "Texas", "zip": "7862"}]}
@@ -203,3 +249,27 @@ def test_score_intake_c0001_perfect():
     request = extract(C1, client=FakeClient(ADDRESS), spend=Spend(5)).model_dump()
     result = score_intake("C-0001", request)
     assert (result["correct"], result["flagged"], result["confident_error"]) == (6, 0, 0)
+    assert (result["needless_review"], result["sent_to_review"]) == (0, False)
+
+
+def test_score_intake_counts_needless_review(tmp_path):
+    (tmp_path / "cases" / "C-9003").mkdir(parents=True)
+    (tmp_path / "truth").mkdir()
+    (tmp_path / "cases" / "C-9003" / "meta.json").write_text(json.dumps({"policy_id": "LSM-2048813"}))
+    (tmp_path / "truth" / "C-9003.json").write_text(json.dumps({
+        "expected_effective_date": "2026-12-20",
+        "expected_changes": [{"type": "replace_vehicle", "old_vin": "", "old_year": None, "old_make": "Ford",
+                              "old_model": "Focus", "new_vin": VALID_VIN, "year": 2022, "make": "Honda",
+                              "model": "Accord", "has_lienholder": False}],
+        "expected_review_fields": [],
+    }))
+    kw = {"cases_dir": tmp_path / "cases", "truth_dir": tmp_path / "truth"}
+
+    request = extract(C1, client=FakeClient(swap_with(old_year=0)), spend=Spend(5)).model_dump()
+    result = score_intake("C-9003", request, **kw)
+    assert (result["correct"], result["flagged"], result["confident_error"]) == (11, 0, 0)
+    assert (result["needless_review"], result["sent_to_review"]) == (1, True)
+
+    request["confidence"]["changes.0.make"] = 0.6
+    result = score_intake("C-9003", request, **kw)
+    assert (result["correct"], result["needless_review"]) == (11, 2)

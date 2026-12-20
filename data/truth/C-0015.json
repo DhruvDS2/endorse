@@ -5,7 +5,7 @@
   "expected_effective_date": "2026-12-22",
   "expected_changes": [
     {"type": "address", "street": "917 Hidden Creek Dr", "city": "Waco", "state": "TX", "zip": "76710"},
-    {"type": "replace_vehicle", "old_vin": "5NPFE2Y51CP774357", "new_vin": "7FARS4H56RE104729", "year": 2024, "make": "Honda", "model": "CR-V", "has_lienholder": true}
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2012, "old_make": "Hyundai", "old_model": "Elantra", "new_vin": "7FARS4H56RE104729", "year": 2024, "make": "Honda", "model": "CR-V", "has_lienholder": true}
   ],
   "expected_review_fields": [],
   "expected_policy": {

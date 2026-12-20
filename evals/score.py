@@ -249,11 +249,16 @@ def score_intake(case_id, request, bar=0.85, cases_dir=CASES_DIR, truth_dir=TRUT
     def flagged(path):
         return path in missing or confidence.get(path, 0.0) < bar
 
-    result = {"case_id": case_id, "correct": 0, "flagged": 0, "confident_error": 0, "errors": []}
+    def sent_to_review(path):
+        return path in missing or confidence.get(path, bar) < bar
+
+    result = {"case_id": case_id, "correct": 0, "flagged": 0, "confident_error": 0, "needless_review": 0,
+              "errors": []}
 
     def check(path, got, want):
         if got == want:
             result["correct"] += 1
+            result["needless_review"] += sent_to_review(path)
         elif flagged(path):
             result["flagged"] += 1
         else:
@@ -276,4 +281,5 @@ def score_intake(case_id, request, bar=0.85, cases_dir=CASES_DIR, truth_dir=TRUT
     review = truth["expected_review_fields"]
     result["review_expected"] = len(review)
     result["review_found"] = sum(flagged(path) for path in review)
+    result["sent_to_review"] = bool(missing) or any(c < bar for c in confidence.values())
     return result

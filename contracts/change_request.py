@@ -32,6 +32,9 @@ class RemoveDriver(BaseModel):
 class ReplaceVehicle(BaseModel):
     type: Literal["replace_vehicle"]
     old_vin: str
+    old_year: int | None = None
+    old_make: str = ""
+    old_model: str = ""
     new_vin: str
     year: int
     make: str
