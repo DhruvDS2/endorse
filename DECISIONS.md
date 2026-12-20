@@ -7,3 +7,4 @@ Answers given while Dhruv was away. Review these when back.
 
 ## Parked
 - 2026-12-19 17:55 · Live intake run on all 40 cases (`python -m intake`, then `python -m evals.intake_report <dir> --split dev`) for L4's "accuracy reported". It calls the API with Dhruv's key and spends money (well under the $5 SPEND_CAP_USD). judge.md says park anything about his keys or money, so it waits for Dhruv. A dry run over all 40 cases works end to end at $0.
+  → Resolved: Dhruv approved on return; dev run done ($0.22, see PROGRESS.md).

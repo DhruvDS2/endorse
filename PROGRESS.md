@@ -10,3 +10,5 @@
 | 2026-12-19 | L2 Fault lab | done | #5 | slow, popup, timeout, false_fail, stale; per case from meta.json; /faultlab UI |
 | 2026-12-19 | L3 data | done | #6 | 60 seed policies (5 states), 40 cases, 9 license PNGs, truth checked case by case; 7 rule-blocked, 4 field review, 1 no-op |
 | 2026-12-19 | W1 scorer fix | done | #7 | free-text remove reason not scored in intake. Suite on next: 260 passed in ~8s; C-0001 accuracy 1/1, duplicates 0. Live intake run parked (paid) |
+| 2026-12-19 | L5 prep | done | #8 | C7 agent entrypoint contract; intake CLI loads .env |
+| 2026-12-19 | intake live run (dev) | reported | – | 20 dev cases, claude-sonnet-5-5: field accuracy 147/156, confident errors 0, review recall 2/2, $0.22 total. 12/20 cases flagged for review vs 2 expected (5 correct-but-low-confidence, 6 old vehicle given by year/make/model, which C4 can't express) |
