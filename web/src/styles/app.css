@@ -140,6 +140,7 @@ select.chip-box, .chip-box select { border: 0; background: transparent; }
 .step:last-child { border-bottom: 0; }
 .time { width: 64px; flex: none; font-size: 13px; color: var(--text-2); }
 .dot { width: 10px; height: 10px; flex: none; margin-top: 5px; border-radius: 50%; background: #8dbf2a; }
+.dot.needs-review { background: var(--yellow); }
 .dot.observe { background: #b8b8b1; }
 .dot.act { background: var(--black); }
 .dot.recover { background: var(--text-2); }

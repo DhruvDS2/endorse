@@ -175,3 +175,25 @@ def test_never_opens_truth_or_other_dbs(client, monkeypatch):
     assert opened
     assert not [p for p in opened if "truth" in Path(p).parts]
     assert not [p for p in opened if p.endswith(".db") and Path(p).name != "endorse.db"]
+
+
+def test_timeline_intake_first(client):
+    low = client.get("/api/cases/C-0002").json()["timeline"]
+    assert len(low) == 1
+    assert low[0]["title"] == "Intake" and low[0]["tone"] == "needs-review"
+    assert "license # at" in low[0]["summary"] and "2 changes found" in low[0]["summary"]
+    clean = client.get("/api/cases/C-0001").json()["timeline"]
+    assert clean[0]["tone"] == "ok" and "all fields" in clean[0]["summary"]
+    assert clean[0]["time"] == "09:42:00"
+    assert client.get("/api/cases/C-0003").json()["timeline"] == []
+
+
+def test_timeline_eval_has_intake_then_trace(client):
+    timeline = client.get("/api/cases/C-0002?mode=eval&run=run1").json()["timeline"]
+    assert [t["kind"] for t in timeline] == ["intake", "decide", "verify", "act", "recover", "verify", "escalate"]
+    assert timeline[-1]["title"] == "Paused for review"
+
+
+def test_list_and_detail_status_agree(client):
+    for row in client.get("/api/cases").json():
+        assert client.get(f"/api/cases/{row['case_id']}").json()["status"] == row["status"]

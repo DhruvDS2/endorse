@@ -1,18 +1,7 @@
 import { useEffect, useRef } from "react";
-import { TraceEvent, useFetch } from "../api";
+import { TimelineEntry } from "../api";
 
-const LABEL: Record<TraceEvent["kind"], string> = {
-  observe: "Observe",
-  decide: "Decide",
-  act: "Action",
-  verify: "Check",
-  recover: "Recovered",
-  escalate: "Paused for review",
-  done: "Done",
-};
-
-export default function Timeline({ caseId, runId, onClose }: { caseId: string; runId: string | null; onClose: () => void }) {
-  const trace = useFetch<TraceEvent[]>(runId ? `/api/cases/${caseId}/trace?run=${runId}` : null);
+export default function Timeline({ caseId, entries, hasRun, onClose }: { caseId: string; entries: TimelineEntry[]; hasRun: boolean; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -41,7 +30,6 @@ export default function Timeline({ caseId, runId, onClose }: { caseId: string; r
     }
   };
 
-  const events = trace.data ?? [];
   return (
     <div className="backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()} onKeyDown={onKeyDown}>
       <div className="modal" role="dialog" aria-modal="true" aria-label="Agent run timeline" ref={dialogRef}>
@@ -49,24 +37,24 @@ export default function Timeline({ caseId, runId, onClose }: { caseId: string; r
           <h2>Agent run · {caseId}</h2>
           <button ref={closeRef} className="btn icon" onClick={onClose} aria-label="Close">×</button>
         </div>
-        {trace.loading && <p className="state" role="status">Loading timeline…</p>}
-        {trace.error && <p className="state error" role="alert">Could not load the trace ({trace.error}).</p>}
-        {!trace.loading && !trace.error && events.length === 0 && <p className="state">No trace for this case yet.</p>}
         <ol className="steps">
-          {events.map((e, i) => (
-            <li key={e.step} className="step" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
-              <span className="time mono">{e.ts.slice(11, 19)}</span>
-              <span className={`dot ${e.kind}${e.ok ? "" : " bad"}`} aria-hidden="true" />
+          {entries.map((e, i) => (
+            <li key={i} className="step" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
+              <span className="time mono">{e.time}</span>
+              <span className={`dot ${e.tone}${e.ok ? "" : " bad"}`} aria-hidden="true" />
               <div>
                 <div className="step-title">
-                  {LABEL[e.kind]}
+                  {e.title}
                   {!e.ok && <span className="sr"> (failed)</span>}
                 </div>
-                <div className="step-sum">{[e.input_summary, e.output].filter(Boolean).join(" → ")}</div>
+                <div className="step-sum">{e.summary}</div>
               </div>
             </li>
           ))}
         </ol>
+        {!hasRun && (
+          <p className="state">{entries.length ? "No agent run yet. The agent picks this case up once it's connected." : "Intake hasn't run on this case yet."}</p>
+        )}
       </div>
     </div>
   );

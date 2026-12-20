@@ -65,6 +65,15 @@ export interface ReviewState {
   ts: string;
 }
 
+export interface TimelineEntry {
+  time: string;
+  kind: string;
+  title: string;
+  summary: string;
+  tone: string;
+  ok: boolean;
+}
+
 export interface CaseDetail extends CaseRow {
   email: { from: string; to: string; date: string; subject: string; body: string };
   attachments: { name: string; kind: string }[];
@@ -88,6 +97,7 @@ export interface CaseDetail extends CaseRow {
   policy_after: Snapshot | null;
   ledger: { rows: LedgerRow[]; paused: boolean };
   review: ReviewState | null;
+  timeline: TimelineEntry[];
 }
 
 export interface TraceEvent {
