@@ -14,3 +14,4 @@ data/runs/
 .claude/preship/screens/
 .claude/settings.local.json
 .DS_Store
+data/documents/
