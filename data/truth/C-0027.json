@@ -12,12 +12,16 @@
     "garaging_street": "4383 Dogwood Way",
     "garaging_city": "Jonesboro",
     "garaging_state": "AR",
-    "garaging_zip": "72404"
+    "garaging_zip": "72404",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Spencer", "last": "Esparza", "dob": "1972-04-07", "license_no": "956835474", "license_state": "AR", "relation": "self"},
-    {"first": "Jolene", "last": "Esparza", "dob": "1974-08-15", "license_no": "946302908", "license_state": "AR", "relation": "spouse"},
-    {"first": "Owen", "last": "Esparza", "dob": "2008-08-15", "license_no": "931954945", "license_state": "AR", "relation": "child"}
+    {"first": "Spencer", "last": "Esparza", "suffix": "", "dob": "1972-04-07", "license_no": "956835474", "license_state": "AR", "relation": "self"},
+    {"first": "Jolene", "last": "Esparza", "suffix": "", "dob": "1974-08-15", "license_no": "946302908", "license_state": "AR", "relation": "spouse"},
+    {"first": "Owen", "last": "Esparza", "suffix": "", "dob": "2008-08-15", "license_no": "931954945", "license_state": "AR", "relation": "child"}
   ],
   "expected_vehicles": [
     {"vin": "1HGCY1F39PA033954", "year": 2023, "make": "Honda", "model": "Accord"},

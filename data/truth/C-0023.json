@@ -13,12 +13,16 @@
     "garaging_street": "9312 Turner Falls Dr",
     "garaging_city": "Broken Arrow",
     "garaging_state": "OK",
-    "garaging_zip": "74012"
+    "garaging_zip": "74012",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Noelle", "last": "Ellsworth", "dob": "1958-03-02", "license_no": "D344150581", "license_state": "OK", "relation": "self"},
-    {"first": "Terrence", "last": "Ellsworth", "dob": "1962-06-24", "license_no": "P919961699", "license_state": "OK", "relation": "spouse"},
-    {"first": "Logan", "last": "Pryor", "dob": "2006-05-17", "license_no": "P718205364", "license_state": "OK", "relation": "other"}
+    {"first": "Noelle", "last": "Ellsworth", "suffix": "", "dob": "1958-03-02", "license_no": "D344150581", "license_state": "OK", "relation": "self"},
+    {"first": "Terrence", "last": "Ellsworth", "suffix": "", "dob": "1962-06-24", "license_no": "P919961699", "license_state": "OK", "relation": "spouse"},
+    {"first": "Logan", "last": "Pryor", "suffix": "", "dob": "2006-05-17", "license_no": "P718205364", "license_state": "OK", "relation": "other"}
   ],
   "expected_vehicles": [
     {"vin": "5TDKDRBH8RS052281", "year": 2024, "make": "Toyota", "model": "Highlander"},

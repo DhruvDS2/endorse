@@ -3,5 +3,7 @@
   "sop": "replace_vehicle",
   "policy_id": "LSM-1150509",
   "faults": [],
-  "attachments": []
+  "attachments": [
+    "bill_of_sale_ford.png"
+  ]
 }

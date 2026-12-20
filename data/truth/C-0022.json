@@ -13,11 +13,15 @@
     "garaging_street": "8898 Rio Bravo Rd",
     "garaging_city": "Las Cruces",
     "garaging_state": "NM",
-    "garaging_zip": "88007"
+    "garaging_zip": "88007",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Colby", "last": "Whitfield", "dob": "1999-09-26", "license_no": "091481883", "license_state": "NM", "relation": "self"},
-    {"first": "Hector", "last": "Lucero", "dob": "1998-08-03", "license_no": "074529183", "license_state": "NM", "relation": "other"}
+    {"first": "Colby", "last": "Whitfield", "suffix": "", "dob": "1999-09-26", "license_no": "091481883", "license_state": "NM", "relation": "self"},
+    {"first": "Hector", "last": "Lucero", "suffix": "", "dob": "1998-08-03", "license_no": "074529183", "license_state": "NM", "relation": "other"}
   ],
   "expected_vehicles": [
     {"vin": "1G12WTWG7EZ858963", "year": 2014, "make": "Chevrolet", "model": "Malibu"},

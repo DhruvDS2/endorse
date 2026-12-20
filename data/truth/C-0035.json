@@ -12,11 +12,15 @@
     "garaging_street": "2359 Spanish Moss St",
     "garaging_city": "Baton Rouge",
     "garaging_state": "LA",
-    "garaging_zip": "70810"
+    "garaging_zip": "70810",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Terrence", "last": "Dunaway", "dob": "1978-09-06", "license_no": "003098410", "license_state": "LA", "relation": "self"},
-    {"first": "Shelby", "last": "Dunaway", "dob": "1982-07-08", "license_no": "006349245", "license_state": "LA", "relation": "spouse"}
+    {"first": "Terrence", "last": "Dunaway", "suffix": "", "dob": "1978-09-06", "license_no": "003098410", "license_state": "LA", "relation": "self"},
+    {"first": "Shelby", "last": "Dunaway", "suffix": "", "dob": "1982-07-08", "license_no": "006349245", "license_state": "LA", "relation": "spouse"}
   ],
   "expected_vehicles": [
     {"vin": "3TM5DS6SXHF415208", "year": 2017, "make": "Toyota", "model": "Tacoma"}

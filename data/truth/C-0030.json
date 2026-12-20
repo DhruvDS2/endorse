@@ -12,10 +12,14 @@
     "garaging_street": "5977 Chinquapin Ln",
     "garaging_city": "Springdale",
     "garaging_state": "AR",
-    "garaging_zip": "72764"
+    "garaging_zip": "72764",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Brianna", "last": "Zelinski", "dob": "1985-03-25", "license_no": "946468885", "license_state": "AR", "relation": "self"}
+    {"first": "Brianna", "last": "Zelinski", "suffix": "", "dob": "1985-03-25", "license_no": "946468885", "license_state": "AR", "relation": "self"}
   ],
   "expected_vehicles": [
     {"vin": "3KP1J8M18NM307617", "year": 2022, "make": "Kia", "model": "Forte"},

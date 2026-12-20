@@ -1,0 +1,9 @@
+{
+  "case_id": "C-0052",
+  "sop": "add_driver",
+  "policy_id": "LSM-1841659",
+  "faults": [],
+  "attachments": [
+    "license_maya.png"
+  ]
+}

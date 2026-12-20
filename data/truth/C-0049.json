@@ -1,0 +1,31 @@
+{
+  "case_id": "C-0049",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "pending_uw",
+  "expected_effective_date": "2026-12-16",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": null, "old_make": "Dodge", "old_model": "Charger", "new_vin": "WP1AA2AY3VDA41738", "year": 2027, "make": "Porsche", "model": "Cayenne", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "543 Agarita Ln",
+    "garaging_city": "Fort Worth",
+    "garaging_state": "TX",
+    "garaging_zip": "76107",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Bethany", "last": "Kincaid", "suffix": "", "dob": "1996-02-10", "license_no": "47930800", "license_state": "TX", "relation": "self"},
+    {"first": "Danielle", "last": "Okafor", "suffix": "", "dob": "1965-01-20", "license_no": "48527584", "license_state": "TX", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "2C3BZHGY0KY704419", "year": 2019, "make": "Dodge", "model": "Charger"},
+    {"vin": "1HG78PKDXSU505539", "year": 2025, "make": "Honda", "model": "Accord"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

@@ -2,6 +2,7 @@
 
     uv run python data/gen/build_seed.py
 """
+import calendar
 import json
 import random
 from datetime import date, timedelta
@@ -24,14 +25,22 @@ FIRST_POLICY = {
     "premium_cents": 74350,
     "status": "active",
     "drivers": [
-        {"first": "Dana", "last": "Whitcombe", "dob": "1984-03-12", "license_no": "31847726",
+        {"first": "Dana", "last": "Whitcombe", "suffix": "", "dob": "1984-03-12", "license_no": "31847726",
          "license_state": "TX", "relation": "self"},
-        {"first": "Elliot", "last": "Whitcombe", "dob": "1982-11-05", "license_no": "27610493",
+        {"first": "Elliot", "last": "Whitcombe", "suffix": "", "dob": "1982-11-05", "license_no": "27610493",
          "license_state": "TX", "relation": "spouse"},
     ],
     "vehicles": [
         {"vin": "4T1B11HKXKU7F0042", "year": 2019, "make": "Toyota", "model": "Camry", "value_cents": 1850000},
     ],
+}
+
+# Bound changes already on a policy, dated after the change its case asks for (out-of-sequence cases).
+SEED_ENDORSEMENTS = {
+    "LSM-9912375": {"id": "END-1187", "type": "add_driver", "effective_date": "2026-12-21",
+                    "created_at": "2026-12-02T15:31:07+00:00", "premium_before": 112600},
+    "LSM-1525198": {"id": "END-1203", "type": "remove_driver", "effective_date": "2026-12-31",
+                    "created_at": "2026-12-04T19:02:44+00:00", "premium_before": 231850},
 }
 
 STATE_COUNTS = {"TX": 19, "OK": 10, "LA": 10, "AR": 10, "NM": 10}
@@ -210,6 +219,7 @@ def driver(rng, first, last, age, state, relation):
     return {
         "first": first,
         "last": last,
+        "suffix": "",
         "dob": dob_for_age(rng, age),
         "license_no": license_no(rng, state),
         "license_state": state,
@@ -309,6 +319,30 @@ def policy(rng, policy_id, state):
     }
 
 
+def add_months(day, months):
+    year, month = divmod(day.month - 1 + months, 12)
+    year, month = day.year + year, month + 1
+    return date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
+
+
+def with_term(policy):
+    out = {}
+    for key, value in policy.items():
+        out[key] = value
+        if key == "effective_date":
+            out["term_start"] = value
+            out["term_end"] = add_months(date.fromisoformat(value), 6).isoformat()
+    return out
+
+
+def seed_endorsement(policy, e):
+    start, end = date.fromisoformat(policy["term_start"]), date.fromisoformat(policy["term_end"])
+    left = (end - date.fromisoformat(e["effective_date"])).days
+    delta = policy["premium_cents"] - e["premium_before"]
+    return {**e, "premium_after": policy["premium_cents"], "status": "bound",
+            "prorated_delta_cents": round(delta * left / (end - start).days), "is_rating": 1}
+
+
 def build():
     rng = random.Random(RNG_SEED)
     states = [state for state, count in STATE_COUNTS.items() for _ in range(count)]
@@ -321,6 +355,10 @@ def build():
             policy_id = f"LSM-{rng.randint(1000000, 9999999)}"
         ids.add(policy_id)
         policies.append(policy(rng, policy_id, state))
+    policies = [with_term(p) for p in policies]
+    for p in policies:
+        if p["id"] in SEED_ENDORSEMENTS:
+            p["endorsements"] = [seed_endorsement(p, SEED_ENDORSEMENTS[p["id"]])]
     return json.dumps(policies, indent=2) + "\n"
 
 

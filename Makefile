@@ -1,4 +1,4 @@
-.PHONY: setup panel api web eval sop-tests test check-attribution
+.PHONY: setup panel api web eval sop-tests rules-index test check-attribution
 
 setup:
 	uv sync
@@ -20,6 +20,9 @@ eval:
 
 sop-tests:
 	uv run python -m evals.gen_from_sop
+
+rules-index:
+	uv run python -m rules.index
 
 test:
 	uv run pytest -q

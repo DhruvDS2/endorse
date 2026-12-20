@@ -12,11 +12,15 @@
     "garaging_street": "7716 Brazos Bend Cir",
     "garaging_city": "Fort Worth",
     "garaging_state": "TX",
-    "garaging_zip": "76116"
+    "garaging_zip": "76116",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Celeste", "last": "Arceneaux", "dob": "1983-09-14", "license_no": "43652805", "license_state": "TX", "relation": "self"},
-    {"first": "Porter", "last": "Arceneaux", "dob": "1980-07-15", "license_no": "A302947716", "license_state": "OK", "relation": "spouse"}
+    {"first": "Celeste", "last": "Arceneaux", "suffix": "", "dob": "1983-09-14", "license_no": "43652805", "license_state": "TX", "relation": "self"},
+    {"first": "Porter", "last": "Arceneaux", "suffix": "", "dob": "1980-07-15", "license_no": "A302947716", "license_state": "OK", "relation": "spouse"}
   ],
   "expected_vehicles": [
     {"vin": "3KPGHAAM6RL556439", "year": 2024, "make": "Kia", "model": "Forte"}

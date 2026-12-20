@@ -1,12 +1,15 @@
 import argparse
 import json
+import re
 from pathlib import Path
 
 from evals.score import score_intake
 
 
 def split_of(case_id):
-    return "dev" if int(case_id.split("-")[-1]) % 2 else "test"
+    """Odd case number = dev, even = test (C-0001, reg_C-0002). Ids without one, like sop_*, are test."""
+    number = re.search(r"C-(\d+)$", case_id)
+    return "dev" if number and int(number[1]) % 2 else "test"
 
 
 def main():
