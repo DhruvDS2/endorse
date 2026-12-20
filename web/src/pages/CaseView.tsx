@@ -1,7 +1,8 @@
 import { FormEvent, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { CaseDetail, Change, ChangeRequest, LedgerRow, PANEL_URL, Snapshot, postReview, useFetch } from "../api";
 import { useShell } from "../shell";
+import { useGrow } from "../grow";
 import { Pill, ResultPill } from "../components/bits";
 import Timeline from "../components/Timeline";
 
@@ -207,6 +208,7 @@ export default function CaseView() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
   const [timeline, setTimeline] = useState(false);
+  const { sheet, body, back, close, grown } = useGrow(id);
 
   const setFix = (path: string, value: string) => setFixes((f) => ({ ...f, [path]: value }));
 
@@ -230,16 +232,33 @@ export default function CaseView() {
     send("approve");
   };
 
-  if (detail.loading && !d) return <section className="page"><Skeleton /></section>;
+  const frame = (head: React.ReactNode, actions: React.ReactNode, children: React.ReactNode) => (
+    <section ref={sheet} className="case-sheet" aria-live="polite">
+      <div ref={body} className={`case-body${grown ? "" : " enter"}`}>
+        <header className="case-head">
+          <div className="stack tight">
+            <div className="crumb">
+              <button ref={back} className="row-link" aria-label="Back to Inbox" onClick={close}>Inbox</button> / Case <span className="mono">{id}</span>
+            </div>
+            {head}
+          </div>
+          {actions}
+        </header>
+        {children}
+      </div>
+    </section>
+  );
+
+  if (detail.loading && !d) return frame(null, null, <Skeleton />);
   if (detail.error || !d) {
-    return (
-      <section className="page">
-        <div className="card panel" role="alert">
-          <h2>Could not load case {id}</h2>
-          <p className="muted">{detail.error || "Unknown error"}</p>
-          <div><button className="btn" onClick={detail.reload}>Retry</button></div>
-        </div>
-      </section>
+    return frame(
+      null,
+      null,
+      <div className="card panel" role="alert">
+        <h2>Could not load case {id}</h2>
+        <p className="muted">{detail.error || "Unknown error"}</p>
+        <div><button className="btn" onClick={detail.reload}>Retry</button></div>
+      </div>,
     );
   }
 
@@ -261,23 +280,20 @@ export default function CaseView() {
   };
   const received = d.email.date || d.received;
 
-  return (
-    <section className="page grow" aria-live="polite">
-      <header className="case-head">
-        <div className="stack tight">
-          <div className="crumb"><Link to={`/inbox${suffix}`}>Inbox</Link> / Case <span className="mono">{d.case_id}</span></div>
-          <h1>{d.title}</h1>
-          <div className="muted">
-            Policy <span className="mono">{d.policy_id || "–"}</span>
-            {received && <> · received {received}</>}
-            {mode === "eval" && <> · eval run {d.run?.id ?? run}</>}
-          </div>
-        </div>
-        <div className="actions">
-          <button className="btn" onClick={() => send("reject")} disabled={busy || d.review?.state === "rejected"}>Reject</button>
-          <a className="btn" href={`${PANEL_URL}/policy/${d.policy_id}`} target="_blank" rel="noreferrer">Open in PolicyDesk</a>
-        </div>
-      </header>
+  return frame(
+    <>
+      <h1>{d.title}</h1>
+      <div className="muted">
+        Policy <span className="mono">{d.policy_id || "–"}</span>
+        {received && <> · received {received}</>}
+        {mode === "eval" && <> · eval run {d.run?.id ?? run}</>}
+      </div>
+    </>,
+    <div className="actions">
+      <button className="btn" onClick={() => send("reject")} disabled={busy || d.review?.state === "rejected"}>Reject</button>
+      <a className="btn" href={`${PANEL_URL}/policy/${d.policy_id}`} target="_blank" rel="noreferrer">Open in PolicyDesk</a>
+    </div>,
+    <>
       {problem && <p className="state error" role="alert">{problem}</p>}
 
       <div className="stats">
@@ -386,6 +402,6 @@ export default function CaseView() {
         )}
       </Card>
       {timeline && <Timeline caseId={d.case_id} entries={d.timeline} hasRun={d.run !== null} onClose={() => setTimeline(false)} />}
-    </section>
+    </>,
   );
 }

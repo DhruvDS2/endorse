@@ -1,4 +1,5 @@
 * { box-sizing: border-box; }
+html:has(.case-sheet, tr[data-case]) { scrollbar-gutter: stable; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; }
 a { color: var(--text); text-decoration: none; }
 a:hover { color: #3f6212; }
@@ -17,6 +18,11 @@ button { cursor: pointer; }
 .app { display: flex; flex-wrap: wrap; gap: var(--gap); align-items: flex-start; padding: var(--gap); min-height: 100vh; }
 .main { position: relative; flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
 .page { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.stage { position: relative; display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.under { position: absolute; top: 0; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+[data-grow] .under { position: static; height: auto; overflow: visible; visibility: visible; }
+.case-sheet { min-width: 0; border-radius: var(--radius); }
+.case-body { display: flex; flex-direction: column; gap: var(--gap); }
 .stack { display: flex; flex-direction: column; gap: var(--gap); }
 .stack.tight { gap: 4px; }
 .card, .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
@@ -25,7 +31,7 @@ button { cursor: pointer; }
 .logo { display: flex; align-items: center; gap: 10px; padding: 0 6px; font-weight: 700; font-size: 17px; }
 .logo-mark { width: 32px; height: 32px; border-radius: 9px; background: var(--lime); display: flex; align-items: center; justify-content: center; }
 .nav { position: relative; display: flex; flex-direction: column; gap: 2px; }
-.nav-pill { position: absolute; background: var(--black); border-radius: 10px; transition: top 280ms cubic-bezier(.3, .7, .2, 1), left 280ms cubic-bezier(.3, .7, .2, 1), width 280ms cubic-bezier(.3, .7, .2, 1), height 280ms cubic-bezier(.3, .7, .2, 1); }
+.nav-pill { position: absolute; background: var(--black); border-radius: 10px; transition: top 280ms var(--ease-pill), left 280ms var(--ease-pill), width 280ms var(--ease-pill), height 280ms var(--ease-pill); }
 .nav.foot { border-top: 1px solid var(--row-line); padding-top: 12px; }
 .nav a { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: #3f3f3a; transition: background 150ms var(--ease), color 150ms var(--ease); }
 .nav a svg { flex: none; }
