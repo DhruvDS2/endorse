@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Out-of-Sequence Conflict</h3>
+<p>This change is effective <b>{{ draft.effective_date }}</b>, before endorsement(s) already bound on policy {{ policy.id }}:</p>
+<table border="1" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<tr bgcolor="#cccccc"><th>Endorsement</th><th>Type</th><th>Effective</th><th>Premium</th><th>Prorated</th></tr>
+{% for e in later %}
+<tr><td>{{ e.id }}</td><td>{{ e.type }}</td><td>{{ e.effective_date }}</td><td>{{ e.premium_before|money }} &rarr; {{ e.premium_after|money }}</td><td>{{ e.prorated_delta_cents|signed }}</td></tr>
+{% endfor %}
+</table>
+<p>Resolve binds this change and re-rates the later endorsement(s).</p>
+<form method="post" action="/policy/{{ policy.id }}/resolve" style="display:inline"><input type="submit" value="Resolve"></form>
+<form method="post" action="/policy/{{ policy.id }}/cancel" style="display:inline"><input type="submit" value="Cancel Policy Change"></form>
+{% endblock %}

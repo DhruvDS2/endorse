@@ -24,7 +24,7 @@ def _zip3_table():
 TERRITORY = _zip3_table()
 
 MAKE_FACTOR = {"toyota": 1.0, "honda": 1.0, "ford": 1.05, "chevrolet": 1.0, "nissan": 0.95, "subaru": 1.05,
-               "bmw": 1.6, "mercedes": 1.7, "audi": 1.5, "tesla": 1.8}
+               "bmw": 1.6, "mercedes": 1.7, "audi": 1.5, "tesla": 1.8, "porsche": 3.0, "land rover": 2.8}
 
 
 def age_on(dob, on):

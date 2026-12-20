@@ -18,7 +18,7 @@ from fastapi.templating import Jinja2Templates
 
 from panel import db
 
-FAULTS = ("slow", "popup", "timeout", "false_fail", "stale")
+FAULTS = ("slow", "popup", "timeout", "false_fail", "stale", "false_success")
 SAVE_ERROR = "ERR 0x5F: Transaction could not be completed. Please try again."
 SESSION_COOKIE = "PDSESSID"
 EDIT_TABS = ("address", "drivers", "vehicles")
@@ -65,7 +65,7 @@ def _on(fault):
     if _state.get("nonce") != config["nonce"]:
         _state.clear()
         _state.update(nonce=config["nonce"], seed=config["seed"], hits={}, form_renders=0, posts={},
-                      timed_out=False, false_failed=False, searches={})
+                      timed_out=False, false_failed=False, false_succeeded=False, searches={})
     return _state
 
 
@@ -155,8 +155,13 @@ def save_error(request: Request) -> str:
 
 def bind_is_fake(request: Request) -> bool:
     """false_success: called at Bind & Issue before anything is written. True means show the bound
-    confirmation and commit nothing. Stub until Wave 3 lane B adds `false_success` to FAULTS."""
-    return False
+    confirmation and commit nothing. Only the first Bind of an activation is fake."""
+    with _lock:
+        state = _on("false_success")
+        if state is None or state["false_succeeded"]:
+            return False
+        state["false_succeeded"] = True
+        return True
 
 
 def search_rows(q: str, rows: list) -> list:

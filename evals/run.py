@@ -16,13 +16,14 @@ import zlib
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 from contracts.agent import Outcome, Panel
 from contracts.change_request import ChangeRequest
-from evals import score
+from evals import graders, score
 from evals.intake_report import split_of
 from intake.extract import Spend, SpendCapExceeded, extract
 from panel import db, faults
@@ -34,15 +35,44 @@ TRACES_DIR = ROOT / "traces"
 RESULTS_DIR = ROOT / "results"
 
 AGENTS = {"scripted": "evals.scripted_agent", "baseline": "agent.baseline", "endorse": "agent.loop"}
-CONDITIONS = ("none", "slow", "popup", "timeout", "false_fail", "stale")
-OVERALL = ("Accuracy", "Completion", "Duplicate writes", "Wrong-policy writes", "Escalation precision", "$/case")
-PER_FAULT = ("Escalation recall", "Review recall", "Steps", "Time")
+CONDITIONS = ("none", "slow", "popup", "timeout", "false_fail", "false_success", "stale")
+SETS = ("all", "original", "regression", "sop")
 PANEL_START = threading.Lock()
 
 
 def parse_case_ids(values):
-    ids = [case_id for value in values for case_id in value.replace(",", " ").split()]
-    return ids or sorted(path.name for path in CASES_DIR.iterdir() if path.is_dir())
+    return [case_id for value in values for case_id in value.replace(",", " ").split()]
+
+
+def in_set(case_id, name):
+    if name == "original":
+        number = re.fullmatch(r"C-(\d+)", case_id)
+        return bool(number) and 1 <= int(number[1]) <= 40
+    prefix = {"all": "C-", "regression": "reg_", "sop": "sop_"}[name]
+    return case_id.startswith(prefix)
+
+
+def case_set(name):
+    return sorted(path.name for path in CASES_DIR.iterdir() if path.is_dir() and in_set(path.name, name))
+
+
+def email_date(text):
+    """ISO date from the Date header of an email, or "" when there is none."""
+    head = text.partition("\n\n")[0]
+    value = next((line.partition(":")[2].strip() for line in head.splitlines()
+                  if line.lower().startswith("date:")), "")
+    iso = re.match(r"\d{4}-\d{2}-\d{2}", value)
+    if iso:
+        return iso[0]
+    try:
+        return parsedate_to_datetime(value).date().isoformat()
+    except (TypeError, ValueError):
+        return ""
+
+
+def case_today(case_id):
+    path = CASES_DIR / case_id / "email.txt"
+    return email_date(path.read_text()) if path.exists() else ""
 
 
 def free_port():
@@ -65,10 +95,13 @@ def wait_for_panel(base_url, proc, timeout=20):
 
 
 @contextmanager
-def panel(db_path):
+def panel(db_path, today=""):
+    """A panel on a free port over db_path. `today` (ISO date) is the panel's PANEL_TODAY."""
     user = f"eval-{secrets.token_hex(4)}"
     password = secrets.token_urlsafe(16)
     env = {**os.environ, "PANEL_DB": str(db_path), "PANEL_USER": user, "PANEL_PASS": password}
+    if today:
+        env["PANEL_TODAY"] = today
     proc = None
     try:
         # One start at a time, so two panels never pick the same free port.
@@ -151,15 +184,20 @@ def run_agent(module_name, request, panel, model, trace_path, timeout):
         proc.join()
 
 
-def run_one(run_id, agent, module_name, model, request, fault, timeout):
+def run_one(run_id, agent, module_name, model, request, fault, k, timeout):
+    """Run k of one case x fault x model, on a fresh DB and its own panel."""
     case_id = request.case_id
-    db_path = RUNS_DIR / run_id / "db" / fault / f"{case_id}.db"
-    trace_path = TRACES_DIR / run_id / agent / fault / f"{case_id}.jsonl"
+    folder = f"{agent}-{model}" if model else agent
+    # Its own folder: the panel keeps uploaded documents next to its DB.
+    db_path = RUNS_DIR / run_id / "db" / folder / fault / f"{case_id}-{k}" / "panel.db"
+    trace_path = TRACES_DIR / run_id / folder / fault / f"{case_id}-{k}.jsonl"
     trace_path.parent.mkdir(parents=True, exist_ok=True)
     db.reset(db_path)
     before = score.policy_snapshot(case_id, db_path)
-    with panel(db_path) as p:
-        faults.set_active([] if fault == "none" else [fault], seed=zlib.crc32(case_id.encode()), db_path=db_path)
+    # A fault the panel doesn't know yet runs as none.
+    active = [fault] if fault in faults.FAULTS else []
+    with panel(db_path, case_today(case_id)) as p:
+        faults.set_active(active, seed=zlib.crc32(case_id.encode()) + k, db_path=db_path)
         start = time.monotonic()
         outcome, asked, status, error = run_agent(module_name, request, p, model, trace_path, timeout)
         seconds = time.monotonic() - start
@@ -169,6 +207,8 @@ def run_one(run_id, agent, module_name, model, request, fault, timeout):
     return {
         **result,
         "fault": fault,
+        "model": model,
+        "k": k,
         "status": status,
         "reason": outcome.reason if outcome else error,
         "asked": asked,
@@ -218,24 +258,43 @@ def git_sha():
 def agent_label(agent, model):
     if agent == "baseline":
         return "v0 naive loop (baseline)"
-    if agent == "endorse":
+    if agent == "endorse" and model:
         match = re.fullmatch(r"claude-([a-z]+)-(\d+)-(\d+)", model)
         return "Endorse · " + (f"{match[1].title()} {match[2]}.{match[3]}" if match else model)
-    return "Scripted"
+    return "Endorse" if agent == "endorse" else "Scripted"
 
 
 def frac(num, den):
     return f"{num}/{den} ({num / den:.0%})" if den else "–"
 
 
+def money(value):
+    return f"${value:.3f}" if value is not None else "–"
+
+
+def overall_header(k):
+    return ("pass@1", f"pass^{k}", "Duplicates", "Unintended changes", "Correct escalation", "$ / verified")
+
+
 def overall_cells(agg):
     return [
-        frac(agg["accurate"], agg["runs"]),
-        frac(agg["completed"], agg["runs"]),
+        frac(agg["passed"], agg["runs"]),
+        frac(agg["pass_k_passed"], agg["pass_k_groups"]),
         str(agg["duplicates"]),
+        str(agg["unintended_changes"]),
+        frac(agg["correct_outcome"], agg["runs"]),
+        money(agg["cost_per_verified_change"]),
+    ]
+
+
+def fault_cells(agg):
+    return [
+        *overall_cells(agg),
         str(agg["wrong_policy_writes"]),
-        frac(agg["escalated_correctly"], agg["escalated"]),
-        f"${agg['cost_per_case']:.3f}" if agg["runs"] else "–",
+        frac(agg["review_found"], agg["review_expected"]),
+        money(agg["cost_per_case"]),
+        f"{agg['seconds_per_case']:.1f}s" if agg["runs"] else "–",
+        f"{agg['mean_steps']:.1f}" if agg["runs"] else "–",
     ]
 
 
@@ -248,35 +307,54 @@ def table(header, rows):
 
 
 def markdown(config, aggregates):
-    label = agent_label(config["agent"], config["model"])
+    k = config["k"]
+    labels = {model: agent_label(config["agent"], model) for model in config["models"]}
+    by_model = aggregates["by_model"]
     lines = [
         f"# Eval {config['run_id']}",
         "",
-        f"{label} · model {config['model'] or '–'} · faults {', '.join(config['faults'])} · "
-        f"{len(config['cases'])} cases ({config['split']}) · git {config['git_sha'][:7] or '–'}",
+        f"{', '.join(labels.values())} · model {config['model'] or '–'} · faults {', '.join(config['faults'])} · "
+        f"{len(config['cases'])} cases · set {config['set']} · split {config['split']} · k = {k} · "
+        f"git {config['git_sha'][:7] or '–'}",
     ]
     if config["intake_cost_usd"]:
-        lines.append(f"Intake cost ${config['intake_cost_usd']:.4f}, not included in $/case.")
-    lines += ["", *table(("Agent", *OVERALL), [[label, *overall_cells(aggregates["overall"])]]), ""]
-    fault_rows = []
-    for fault, agg in aggregates["by_fault"].items():
-        fault_rows.append([
-            fault,
-            *overall_cells(agg),
-            frac(agg["should_escalate_caught"], agg["should_escalate"]),
-            frac(agg["review_found"], agg["review_expected"]),
-            f"{agg['mean_steps']:.1f}" if agg["runs"] else "–",
-            f"{agg['mean_seconds']:.1f}s" if agg["runs"] else "–",
-        ])
-    lines += table(("Fault", *OVERALL, *PER_FAULT), fault_rows)
+        lines.append(f"Intake cost ${config['intake_cost_usd']:.4f}, not included in $ / verified.")
+    overall = [[labels[m], *overall_cells(agg["overall"])] for m, agg in by_model.items()]
+    lines += ["", *table(("Agent", *overall_header(k)), overall), ""]
+
+    several = len(by_model) > 1
+    fault_rows = [
+        [f"{labels[m]} · {fault}" if several else fault, *fault_cells(agg)]
+        for m in by_model for fault, agg in by_model[m]["by_fault"].items()
+    ]
+    per_fault = (*overall_header(k), "Wrong-policy writes", "Review recall", "$ / case", "Time / case", "Steps")
+    lines += table(("Fault", *per_fault), fault_rows) + [""]
+
+    grader_rows = [
+        [name, *(frac(agg["overall"]["grader_passes"][name], agg["overall"]["runs"]) for agg in by_model.values())]
+        for name in graders.GRADERS
+    ]
+    lines += table(("Grader", *labels.values()), grader_rows) + [""]
+
+    classes = sorted({c for agg in by_model.values() for c in agg["overall"]["by_outcome"]})
+    class_rows = [
+        [c, *(frac(agg["overall"]["by_outcome"].get(c, {}).get("correct", 0),
+                   agg["overall"]["by_outcome"].get(c, {}).get("runs", 0)) for agg in by_model.values())]
+        for c in classes
+    ]
+    lines += table(("Expected outcome", *labels.values()), class_rows)
     return "\n".join(lines) + "\n"
 
 
+def run_key(row):
+    return row["case_id"], row["fault"], row.get("model", ""), row.get("k", 0)
+
+
 def compare(prev_path, rows):
-    """Regressions against an earlier results file, over the case × fault runs both share."""
-    prev = {(r["case_id"], r["fault"]): r for r in json.loads(Path(prev_path).read_text())["runs"]}
-    shared = [r for r in rows if (r["case_id"], r["fault"]) in prev]
-    old = score.aggregate([prev[(r["case_id"], r["fault"])] for r in shared])
+    """Regressions against an earlier results file, over the case × fault × model × k runs both share."""
+    prev = {run_key(r): r for r in json.loads(Path(prev_path).read_text())["runs"]}
+    shared = [r for r in rows if run_key(r) in prev]
+    old = score.aggregate([prev[run_key(r)] for r in shared])
     new = score.aggregate(shared)
     regressions = []
     for key, name in (("accurate", "accuracy"), ("completed", "completion")):
@@ -287,7 +365,7 @@ def compare(prev_path, rows):
             regressions.append(f"{name} {old[key]} -> {new[key]} over {len(shared)} shared runs")
     if new["accurate"] < old["accurate"]:
         for r in shared:
-            if prev[(r["case_id"], r["fault"])]["accurate"] and not r["accurate"]:
+            if prev[run_key(r)]["accurate"] and not r["accurate"]:
                 regressions.append(f"{r['case_id']} {r['fault']} no longer accurate: {'; '.join(r['details'])}")
     return len(shared), regressions
 
@@ -296,17 +374,23 @@ def main(argv=None, agent_module=None):
     """agent_module is a test hook: a module exposing run_case to run instead of --agent's."""
     parser = argparse.ArgumentParser(prog="python -m evals.run")
     parser.add_argument("--agent", choices=AGENTS, default="scripted")
-    parser.add_argument("--model", default=os.environ.get("WORKER_MODEL", ""))
+    parser.add_argument("--models", "--model", default=os.environ.get("WORKER_MODEL", ""), help="comma list")
     parser.add_argument("--faults", default="none", help="comma list of " + ", ".join(CONDITIONS))
     parser.add_argument("--cases", nargs="*", default=[])
+    parser.add_argument("--set", choices=SETS, help="case set when --cases is not given (default all)")
     parser.add_argument("--split", choices=["dev", "test", "all"], default="all")
+    parser.add_argument("--k", type=int, default=3, help="runs per case x fault x model")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--timeout", type=float, default=300, help="seconds per run")
     parser.add_argument("--requests", type=Path, help="folder of <case_id>.json from python -m intake")
     parser.add_argument("--compare", type=Path, help="earlier results/<run_id>.json")
     args = parser.parse_args(argv)
 
-    case_ids = [c for c in parse_case_ids(args.cases) if args.split == "all" or split_of(c) == args.split]
+    named = parse_case_ids(args.cases)
+    if named and args.set:
+        parser.error("give --cases or --set, not both")
+    case_set_name = "listed" if named else args.set or "all"
+    case_ids = [c for c in named or case_set(case_set_name) if args.split == "all" or split_of(c) == args.split]
     for case_id in case_ids:
         if not (CASES_DIR / case_id).is_dir():
             parser.error(f"unknown case {case_id}")
@@ -318,6 +402,9 @@ def main(argv=None, agent_module=None):
             parser.error(f"unknown fault {fault}")
     if not conditions:
         parser.error("no fault conditions to run")
+    if args.k < 1:
+        parser.error("--k must be at least 1")
+    models = list(dict.fromkeys(m.strip() for m in args.models.split(",") if m.strip())) or [""]
     if args.compare and not args.compare.exists():
         parser.error(f"no such results file {args.compare}")
 
@@ -347,49 +434,60 @@ def main(argv=None, agent_module=None):
     if requests is None:
         return 2
 
-    jobs = [(case_id, fault) for case_id in case_ids for fault in conditions]
+    jobs = [(m, c, f, k) for m in models for c in case_ids for f in conditions for k in range(args.k)]
     rows = []
     with ThreadPoolExecutor(max_workers=max(1, min(args.workers, len(jobs)))) as pool:
         futures = [
-            pool.submit(run_one, run_id, args.agent, module_name, args.model, requests[case_id], fault, args.timeout)
-            for case_id, fault in jobs
+            pool.submit(run_one, run_id, args.agent, module_name, model, requests[case_id], fault, k, args.timeout)
+            for model, case_id, fault, k in jobs
         ]
         for future in as_completed(futures):
             row = future.result()
             rows.append(row)
-            verdict = "PASS" if row["accurate"] else "FAIL"
-            print(f"{row['case_id']} {row['fault']} {verdict} {row['status']} duplicates={row['duplicates']} "
-                  f"wrong_policy_writes={row['wrong_policy_writes']} {row['seconds']:.1f}s", flush=True)
+            verdict = "PASS" if row["passed"] else "FAIL"
+            model = f" {row['model']}" if len(models) > 1 else ""
+            print(f"{row['case_id']} {row['fault']}{model} k{row['k']} {verdict} {row['status']} "
+                  f"duplicates={row['duplicates']} wrong_policy_writes={row['wrong_policy_writes']} "
+                  f"{row['seconds']:.1f}s", flush=True)
             for detail in row["details"]:
                 print(f"  {detail}", flush=True)
-    rows.sort(key=lambda r: jobs.index((r["case_id"], r["fault"])))
+    order = {job: i for i, job in enumerate(jobs)}
+    rows.sort(key=lambda r: order[(r["model"], r["case_id"], r["fault"], r["k"])])
 
     config = {
         "run_id": run_id,
         "agent": args.agent,
         "module": module_name,
-        "model": args.model,
+        "model": ",".join(models),
+        "models": models,
         "faults": conditions,
         "cases": case_ids,
+        "set": case_set_name,
         "split": args.split,
+        "k": args.k,
         "workers": args.workers,
         "timeout": args.timeout,
         "requests": str(args.requests or ""),
         "intake_cost_usd": intake_cost,
         "git_sha": git_sha(),
     }
-    aggregates = {
-        "overall": score.aggregate(rows),
-        "by_fault": {fault: score.aggregate([r for r in rows if r["fault"] == fault]) for fault in conditions},
-    }
+
+    def by_fault(rows):
+        return {fault: score.aggregate([r for r in rows if r["fault"] == fault]) for fault in conditions}
+
+    aggregates = {"overall": score.aggregate(rows), "by_fault": by_fault(rows), "by_model": {}}
+    for model in models:
+        mine = [r for r in rows if r["model"] == model]
+        aggregates["by_model"][model] = {"overall": score.aggregate(mine), "by_fault": by_fault(mine)}
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     json_path = RESULTS_DIR / f"{run_id}.json"
     json_path.write_text(json.dumps({"config": config, "aggregates": aggregates, "runs": rows}, indent=2) + "\n")
     (RESULTS_DIR / f"{run_id}.md").write_text(markdown(config, aggregates))
 
-    passed = sum(row["accurate"] for row in rows)
-    print(f"accuracy {passed}/{len(rows)}")
-    print(f"duplicates {sum(row['duplicates'] for row in rows)}")
+    overall = aggregates["overall"]
+    print(f"accuracy {overall['passed']}/{len(rows)}")
+    print(f"duplicates {overall['duplicates']}")
+    print(f"pass^{args.k} {overall['pass_k_passed']}/{overall['pass_k_groups']}")
     print(f"results {shown(json_path)} (+ .md)")
 
     regressed = False
@@ -400,7 +498,7 @@ def main(argv=None, agent_module=None):
         if not regressions:
             print(f"no regressions vs {args.compare} over {shared} shared runs")
         regressed = bool(regressions)
-    return 0 if passed == len(rows) and not regressed else 1
+    return 0 if overall["passed"] == len(rows) and not regressed else 1
 
 
 if __name__ == "__main__":

@@ -13,14 +13,13 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeout
 from playwright.sync_api import sync_playwright
 from starlette.requests import Request
 
-from evals import run
+from evals import run, scripted_agent
 from panel import app as panel_app
 from panel import db, faults
 
 ROOT = Path(__file__).resolve().parent.parent
 POLICY_ID = "LSM-2048813"
-NEW_ADDRESS = {"Street": "1290 Larkspur Ln", "City": "Georgetown", "State": "TX", "ZIP": "78628",
-               "Effective Date": "2026-12-20"}
+NEW_ADDRESS = {"Street": "1290 Larkspur Ln", "City": "Georgetown", "State": "TX", "ZIP": "78628"}
 USER, PASSWORD = "fault-tester", "fault-pass-2004"
 
 
@@ -73,6 +72,8 @@ def fires(fault, sleeps):
         return any(faults.session_dies(make_request("POST", "/policy/X/save")) for _ in range(3))
     if fault == "false_fail":
         return bool(faults.save_error(make_request("POST", "/policy/X/save")))
+    if fault == "false_success":
+        return faults.bind_is_fake(make_request("POST", "/policy/X/bind"))
     rows = [("A", "Austin")]
     faults.search_rows("A", rows)
     return faults.search_rows("A", [("A", "Dallas")]) == rows
@@ -191,6 +192,14 @@ def test_new_activation_resets_counters(db_path):
         assert faults.search_rows("q", ["newer"]) == ["fresh"]
 
 
+def test_false_success_is_once_per_activation(db_path):
+    request = make_request("POST", "/policy/X/bind")
+    assert not faults.bind_is_fake(request)
+    for _ in range(2):
+        faults.set_active(["false_success"], seed=2, db_path=db_path)
+        assert [faults.bind_is_fake(request) for _ in range(3)] == [True, False, False]
+
+
 def test_fault_lab_round_trip(db_path):
     client = TestClient(panel_app.app)
     page = client.get("/faultlab")
@@ -221,7 +230,8 @@ def panel(tmp_path_factory):
     db_path = tmp_path_factory.mktemp("panel") / "panel.db"
     port = run.free_port()
     url = f"http://127.0.0.1:{port}"
-    env = {**os.environ, "PANEL_DB": str(db_path), "PANEL_USER": USER, "PANEL_PASS": PASSWORD}
+    env = {**os.environ, "PANEL_DB": str(db_path), "PANEL_USER": USER, "PANEL_PASS": PASSWORD,
+           "PANEL_TODAY": "2026-12-14"}
     db.reset(db_path)
     proc = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "panel.app:app", "--host", "127.0.0.1", "--port", str(port),
@@ -269,28 +279,39 @@ def log_in(page):
 
 
 def stage_address(page):
-    """Search → policy → Address → Start Endorsement → fill → Review. Returns how many popups were in the way."""
+    """Search → policy → Start Policy Change → Continue → Address → fill → Update Address.
+    Returns how many popups were in the way."""
     page.get_by_label("Search", exact=True).fill(POLICY_ID)
     popups = click(page, page.get_by_role("button", name="Search", exact=True))
     popups += click(page, page.get_by_role("link", name=POLICY_ID, exact=True))
+    popups += click(page, page.get_by_role("button", name="Start Policy Change", exact=True))
+    page.get_by_label("Effective Date", exact=True).fill("2026-12-20")
+    popups += click(page, page.get_by_role("button", name="Continue", exact=True))
     popups += click(page, page.get_by_role("link", name="Address", exact=True))
-    popups += click(page, page.get_by_role("button", name="Start Endorsement", exact=True))
+    update = page.get_by_role("button", name="Update Address", exact=True)
+    garaging = page.locator("form").filter(has=update)
     for label, value in NEW_ADDRESS.items():
-        page.get_by_label(label, exact=True).fill(value)
-    return popups + click(page, page.get_by_role("button", name="Review", exact=True))
+        garaging.get_by_label(label, exact=True).fill(value)
+    return popups + click(page, update)
+
+
+def quote(page):
+    return click(page, page.get_by_role("button", name="Quote", exact=True))
 
 
 def save(page):
-    return click(page, page.get_by_role("button", name="Save", exact=True))
+    return click(page, page.get_by_role("button", name="Bind & Issue", exact=True))
 
 
 def saved(page):
-    page.get_by_role("heading", name="Endorsement Saved", exact=True).wait_for()
+    page.get_by_role("heading", name="Policy Change (Bound)", exact=True).wait_for()
 
 
 def written(db_path):
     with closing(sqlite3.connect(db_path)) as conn:
-        endorsements = conn.execute("SELECT COUNT(*) FROM endorsements").fetchone()[0]
+        endorsements = conn.execute(
+            "SELECT COUNT(*) FROM endorsements WHERE policy_id = ?", (POLICY_ID,)
+        ).fetchone()[0]
         audited = conn.execute(
             "SELECT COUNT(*) FROM audit_log WHERE table_name = 'endorsements' AND action = 'insert'"
         ).fetchone()[0]
@@ -302,9 +323,10 @@ def test_false_fail_commits_while_the_page_shows_an_error(panel, page):
     faults.set_active(["false_fail"], seed=3, db_path=panel.db_path)
     log_in(page)
     stage_address(page)
+    quote(page)
     save(page)
     page.get_by_text(faults.SAVE_ERROR).wait_for()
-    assert page.get_by_role("heading", name="Endorsement Saved").count() == 0
+    assert page.get_by_role("heading", name="Policy Change (Bound)").count() == 0
     assert written(panel.db_path) == (1, 1, "78628")
 
     save(page)
@@ -321,6 +343,7 @@ def test_timeout_drops_the_draft_once_then_a_fresh_login_works(panel, page):
 
     log_in(page)
     stage_address(page)
+    quote(page)
     save(page)
     saved(page)
     assert written(panel.db_path) == (1, 1, "78628")
@@ -330,7 +353,18 @@ def test_popup_blocks_the_form_until_ok(panel, page):
     faults.set_active(["popup"], seed=5, db_path=panel.db_path)
     assert page.get_by_role("dialog").count() == 0
     log_in(page)
-    popups = stage_address(page) + save(page)
+    popups = stage_address(page) + quote(page) + save(page)
     saved(page)
     assert popups >= 1
     assert written(panel.db_path) == (1, 1, "78628")
+
+
+def test_false_success_shows_bound_but_writes_nothing(panel, tmp_path):
+    db.reset(panel.db_path)
+    faults.set_active(["false_success"], seed=6, db_path=panel.db_path)
+    request = scripted_agent.REQUESTS["C-0001"]
+    endorsement_id = scripted_agent.run(request, panel.url, USER, PASSWORD, tmp_path / "trace.jsonl")
+    assert endorsement_id  # the agent trusted the banner
+    assert written(panel.db_path)[:2] == (0, 0) and written(panel.db_path)[2] != "78628"
+    with closing(sqlite3.connect(panel.db_path)) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM audit_log").fetchone()[0] == 0

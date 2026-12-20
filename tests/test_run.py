@@ -1,6 +1,8 @@
 import json
 import os
+import subprocess
 import time
+import zlib
 from pathlib import Path
 
 import pytest
@@ -19,8 +21,10 @@ def out(tmp_path, monkeypatch):
 
 
 def fake(monkeypatch, mode, *argv):
+    """One run per case x fault unless the test passes --k."""
     monkeypatch.setenv("FAKE_AGENT", mode)
-    return run.main(list(argv), agent_module="tests.fake_agent")
+    argv = list(argv) if "--k" in argv else ["--k", "1", *argv]
+    return run.main(argv, agent_module="tests.fake_agent")
 
 
 def results(out):
@@ -47,10 +51,10 @@ def gone(pid):
 def test_running_the_flow_twice_is_caught_as_duplicates(out, monkeypatch, capsys):
     assert fake(monkeypatch, "twice", "--cases", "C-0001") == 1
     lines = capsys.readouterr().out.splitlines()
-    assert "accuracy 0/1" in lines and "duplicates 2" in lines
+    assert "accuracy 0/1" in lines and "duplicates 1" in lines
     [r] = results(out)["runs"]
     assert r["completed"] and not r["accurate"]
-    assert r["duplicates"] == 2
+    assert r["duplicates"] == 1
 
 
 def test_ask_human_gets_the_truth_value_and_counts_for_review_recall(out, monkeypatch):
@@ -86,14 +90,97 @@ def test_matrix_covers_every_case_and_fault_in_the_split_with_one_intake_per_cas
     assert [(r["case_id"], r["fault"]) for r in data["runs"]] == [
         ("C-0001", "none"), ("C-0001", "slow"), ("C-0003", "none"), ("C-0003", "slow"),
     ]
-    assert all(r["completed"] and not r["accurate"] for r in data["runs"])
+    assert all(r["completed"] and not r["accurate"] and not r["passed"] for r in data["runs"])
+    assert all(r["outcome_class"] == "no_change" and not r["graders"]["correct_outcome"] for r in data["runs"])
     assert list(data["aggregates"]["by_fault"]) == ["none", "slow"]
     assert data["config"]["cases"] == ["C-0001", "C-0003"] and data["config"]["split"] == "dev"
     requests = out / "runs" / data["config"]["run_id"] / "requests"
     assert sorted(p.name for p in requests.iterdir()) == ["C-0001.json", "C-0003.json"]
     md = next((out / "results").glob("*.md")).read_text()
-    assert "| Agent | Accuracy | Completion | Duplicate writes | Wrong-policy writes | Escalation precision | $/case |" in md
-    assert "| slow | 0/2 (0%) | 2/2 (100%) |" in md
+    assert "| Agent | pass@1 | pass^1 | Duplicates | Unintended changes | Correct escalation | $ / verified |" in md
+    assert "| slow | 0/2 (0%) | 0/2 (0%) | 0 | 0 | 0/2 (0%) | – | 0 |" in md
+    assert "| correct_outcome | 0/4 (0%) |" in md and "| right_policy | 4/4 (100%) |" in md
+    assert "| verified | 0/4 (0%) |" in md
+
+
+def test_k_reruns_each_case_on_a_fresh_db_with_its_own_seed(out, monkeypatch, capsys):
+    seeds = []
+    set_active = run.faults.set_active
+
+    def spy(active, seed=0, db_path=None):
+        seeds.append(seed)
+        set_active(active, seed=seed, db_path=db_path)
+
+    monkeypatch.setattr(run.faults, "set_active", spy)
+    assert fake(monkeypatch, "noop", "--cases", "C-0010", "--k", "2") == 0
+    assert "pass^2 1/1" in capsys.readouterr().out.splitlines()
+    data = results(out)
+    assert [r["k"] for r in data["runs"]] == [0, 1]
+    assert sorted(seeds) == [zlib.crc32(b"C-0010"), zlib.crc32(b"C-0010") + 1]
+    assert sorted(p.parent.name for p in (out / "runs").rglob("panel.db")) == ["C-0010-0", "C-0010-1"]
+    assert data["aggregates"]["overall"]["pass_k_groups"] == 1
+
+
+def test_models_each_get_k_runs_and_their_own_row(out, monkeypatch):
+    monkeypatch.setenv("INTAKE_DRY_RUN", "1")
+    fake(monkeypatch, "noop", "--agent", "endorse", "--cases", "C-0010", "--models",
+         "claude-haiku-5-5,claude-opus-5-5")
+    data = results(out)
+    assert [(r["model"], r["k"]) for r in data["runs"]] == [("claude-haiku-5-5", 0), ("claude-opus-5-5", 0)]
+    assert list(data["aggregates"]["by_model"]) == ["claude-haiku-5-5", "claude-opus-5-5"]
+    md = next((out / "results").glob("*.md")).read_text()
+    assert "| Endorse · Haiku 5.5 | 1/1 (100%) | 1/1 (100%) | 0 | 0 | 1/1 (100%) | – |" in md
+    assert "| Endorse · Opus 5.5 · none |" in md
+
+
+def test_sets_pick_cases_by_id(tmp_path, monkeypatch):
+    for name in ("C-0001", "C-0040", "C-0041", "sop_add_driver_1", "reg_C-0002"):
+        (tmp_path / name).mkdir()
+    (tmp_path / "C-0099.txt").write_text("")
+    monkeypatch.setattr(run, "CASES_DIR", tmp_path)
+    assert run.case_set("original") == ["C-0001", "C-0040"]
+    assert run.case_set("all") == ["C-0001", "C-0040", "C-0041"]
+    assert run.case_set("sop") == ["sop_add_driver_1"]
+    assert run.case_set("regression") == ["reg_C-0002"]
+    assert [run.split_of(c) for c in ("C-0041", "reg_C-0002", "sop_combined_driver_16_to_17")] == ["dev", "test", "test"]
+
+
+def test_cases_and_set_together_is_an_error(capsys):
+    with pytest.raises(SystemExit):
+        run.main(["--cases", "C-0001", "--set", "original"])
+    assert "give --cases or --set, not both" in capsys.readouterr().err
+
+
+def test_panel_today_is_the_date_the_case_email_was_sent(out, monkeypatch):
+    envs = []
+    popen = subprocess.Popen
+
+    def spy(cmd, *args, **kwargs):
+        if "panel.app:app" in cmd:
+            envs.append(kwargs["env"])
+        return popen(cmd, *args, **kwargs)
+
+    monkeypatch.setenv("PANEL_TODAY", "1999-01-01")
+    monkeypatch.setattr(run.subprocess, "Popen", spy)
+    fake(monkeypatch, "noop", "--cases", "C-0001", "C-0017")
+    assert sorted(env["PANEL_TODAY"] for env in envs) == ["2026-12-14", "2026-12-15"]
+
+
+def test_email_date_reads_the_top_date_header():
+    assert run.email_date("From: a\nDate: 2026-12-14 09:42\n\nDate: 2026-01-01") == "2026-12-14"
+    assert run.email_date("Date: Thu, 10 Dec 2026 19:58:00 -0600\nSubject: x\n\nhi") == "2026-12-10"
+    assert run.email_date("From: a\n\nDate: 2026-12-14") == ""
+
+
+def test_rows_keep_every_key_the_api_reads(out, monkeypatch):
+    fake(monkeypatch, "noop", "--cases", "C-0001", "--faults", "false_success")
+    [r] = results(out)["runs"]
+    for key in ("case_id", "fault", "status", "accurate", "completed", "duplicates", "wrong_policy_writes", "steps",
+                "cost_usd", "seconds", "trace", "policy_before", "policy_after", "reason", "asked", "details",
+                "model", "k", "graders", "passed"):
+        assert key in r, key
+    assert r["fault"] == "false_success" and r["status"] == "done"
+    assert set(r["graders"]) == set(run.graders.GRADERS)
 
 
 def test_compare_flags_a_regression(out, monkeypatch, capsys):
