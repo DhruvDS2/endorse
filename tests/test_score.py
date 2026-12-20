@@ -6,7 +6,7 @@ import pytest
 
 from contracts.agent import Outcome
 from contracts.trace import TraceEvent
-from evals.score import aggregate, human_answer, load_meta, load_truth, score_case
+from evals.score import aggregate, human_answer, load_meta, load_truth, policy_snapshot, score_case
 from panel import db
 
 TS = "2026-12-14T10:00:00+00:00"
@@ -282,3 +282,18 @@ def test_nothing_to_divide_is_none():
     assert agg["escalation_precision"] is None
     assert agg["escalation_recall"] is None
     assert agg["review_recall"] is None
+
+
+def test_policy_snapshot_reads_the_case_policy_before_and_after_a_save(tmp_path):
+    db_path = tmp_path / "panel.db"
+    db.reset(db_path)
+    before = policy_snapshot("C-0001", db_path)
+    assert before["policy"]["id"] == "LSM-2048813"
+    assert before["policy"]["garaging_street"] == "4417 Pecan Hollow Dr"
+    assert [d["first"] for d in before["drivers"]] == ["Dana", "Elliot"]
+    assert before["endorsements"] == []
+    save(db_path, "C-0001")
+    after = policy_snapshot("C-0001", db_path)
+    assert after["policy"]["garaging_street"] == "1290 Larkspur Ln"
+    assert [e["type"] for e in after["endorsements"]] == ["address"]
+    assert after["vehicles"] == before["vehicles"]

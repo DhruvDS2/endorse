@@ -157,6 +157,7 @@ def run_one(run_id, agent, module_name, model, request, fault, timeout):
     trace_path = TRACES_DIR / run_id / agent / fault / f"{case_id}.jsonl"
     trace_path.parent.mkdir(parents=True, exist_ok=True)
     db.reset(db_path)
+    before = score.policy_snapshot(case_id, db_path)
     with panel(db_path) as p:
         faults.set_active([] if fault == "none" else [fault], seed=zlib.crc32(case_id.encode()), db_path=db_path)
         start = time.monotonic()
@@ -173,6 +174,8 @@ def run_one(run_id, agent, module_name, model, request, fault, timeout):
         "asked": asked,
         "seconds": round(seconds, 2),
         "trace": shown(trace_path),
+        "policy_before": before,
+        "policy_after": score.policy_snapshot(case_id, db_path),
     }
 
 
