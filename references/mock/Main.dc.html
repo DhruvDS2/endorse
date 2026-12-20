@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Endorse – Case view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F3F1}
+a{color:#111111;text-decoration:none}a:hover{color:#3F6212}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th,.t td{padding:11px 12px;border-bottom:1px solid #EFEFEC;text-align:left;vertical-align:top}
+.t thead th{font-size:12px;font-weight:500;color:#5F5F5A;background:#FAFAF8}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:#3F3F3A;font-size:14px}
+.nav a:hover{background:#F1F1EE;color:#111111}
+.nav svg{flex:none}
+</style>
+</helmet>
+<div style="position: relative; font-family: Inter, system-ui, sans-serif; color: #111111; background: #F3F3F1; padding: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+
+<aside style="flex: 1 1 200px; max-width: 220px; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
+    <span style="width: 32px; height: 32px; border-radius: 9px; background: #C8F06A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3L15 6.5" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span style="font-weight: 700; font-size: 17px">Endorse</span>
+  </div>
+  <nav class="nav" style="display: flex; flex-direction: column; gap: 2px">
+    <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</a>
+    <a href="#" style="background: #111111; color: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg>Inbox<span style="margin-left: auto; font-size: 12px; background: #C8F06A; color: #111; border-radius: 999px; padding: 1px 8px">12</span></a>
+    <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Review queue<span style="margin-left: auto; font-size: 12px; background: #F7D94C; color: #111; border-radius: 999px; padding: 1px 8px">3</span></a>
+    <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Traces</a>
+    <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Evals</a>
+    <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>SOPs</a>
+    <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Policies</a>
+    <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Fault lab</a>
+  </nav>
+  <div style="border-top: 1px solid #EFEFEC; padding-top: 12px" class="nav">
+    <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</a>
+  </div>
+</aside>
+
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+  <header style="background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+    <label for="q" style="flex: 1 1 260px; display: flex; align-items: center; gap: 8px; border: 1px solid #E7E7E4; border-radius: 10px; padding: 0 12px; height: 40px; color: #5F5F5A">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" placeholder="Search cases, policies, traces…" style="border: 0; outline: 0; flex: 1; font: 14px Inter, sans-serif; background: transparent">
+    </label>
+    <span style="display: flex; gap: 4px; background: #F3F3F1; border-radius: 10px; padding: 4px; font-size: 13px">
+      <span style="background: #111111; color: #FFFFFF; border-radius: 7px; padding: 6px 10px">Live</span>
+      <span style="padding: 6px 10px; color: #3F3F3A">Eval run</span>
+    </span>
+    <span style="border: 1px solid #E7E7E4; border-radius: 10px; padding: 8px 12px; font-size: 13px">Worker: Sonnet 5.5</span>
+    <span style="width: 36px; height: 36px; border-radius: 50%; background: #111111; color: #C8F06A; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">DS</span>
+  </header>
+
+  <section style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; padding: 4px 4px 0">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 13px; color: #5F5F5A">Inbox / Case C-0142</div>
+      <h1 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Address change + add driver</h1>
+      <div style="font-size: 14px; color: #5F5F5A">Policy <span style="font-family: 'JetBrains Mono', monospace">LSM-2048813</span> · Priya Nair · Personal auto, TX · received 2:14 PM</div>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button style="height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #E7E7E4; background: #FFFFFF; font: 500 14px Inter, sans-serif">Reject</button>
+      <button style="height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #E7E7E4; background: #FFFFFF; font: 500 14px Inter, sans-serif">Open in PolicyDesk</button>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+    <div style="background: #C8F06A; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 14px; color: #2B3A0E">Avg confidence</span>
+      <span style="font-size: 34px; font-weight: 600; letter-spacing: -0.02em">0.93</span>
+      <span style="font-size: 13px; color: #2B3A0E">1 field below the 0.85 bar</span>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 14px; color: #5F5F5A">Changes</span>
+      <span style="font-size: 34px; font-weight: 600; letter-spacing: -0.02em">2</span>
+      <div style="display: flex; gap: 8px; font-size: 13px"><span style="background: #F3F3F1; border-radius: 8px; padding: 6px 10px">1 verified</span><span style="background: #F3F3F1; border-radius: 8px; padding: 6px 10px">1 paused</span></div>
+    </div>
+    <div style="background: #F7D94C; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 14px; color: #4A3B00">Agent run</span>
+      <span style="font-size: 34px; font-weight: 600; letter-spacing: -0.02em">38 steps</span>
+      <span style="font-size: 13px; color: #4A3B00">1 recovery · 0 duplicate writes · $0.027</span>
+    </div>
+    <div style="background: #111111; color: #FFFFFF; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 14px; color: #C9C9C4">Needs review</span>
+      <span style="font-size: 18px; font-weight: 600; line-height: 1.35">License # unreadable in photo (0.62)</span>
+      <button style="height: 40px; border-radius: 10px; border: 0; background: #C8F06A; color: #111111; font: 600 14px Inter, sans-serif">Approve &amp; resume agent</button>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+    <div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Customer email</h2>
+      <div style="font-size: 13px; color: #5F5F5A; line-height: 1.6">From priya.nair@example.com<br>Subject <span style="color: #111111; font-weight: 500">Moved + my son got his license</span></div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-line">Hi,
+We moved last week to 4120 Elm St, Plano TX 75024. Also my son Arjun (DOB 03/14/2009) just got his license, please add him to our car insurance. Pic of his license attached.
+
+Thanks,
+Priya</p>
+      <div style="border: 1px solid #E7E7E4; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+        <div style="background: #F3F3F1; border-radius: 8px; padding: 12px; display: flex; gap: 12px">
+          <div style="width: 48px; height: 60px; border-radius: 4px; background: #DCDCD6"></div>
+          <div style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: #3F3F3A">
+            <div style="font-weight: 700; letter-spacing: .06em">TEXAS · DRIVER LICENSE</div><div>NAIR, ARJUN</div><div>DOB 03/14/2009</div>
+            <div style="filter: blur(1.6px); font-family: 'JetBrains Mono', monospace">DL 48170362</div>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span>arjun_license.jpg</span><span style="color: #8A5A00">blurry</span></div>
+      </div>
+      <div style="border: 1px solid #E7E7E4; border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; font-size: 13px"><span>utility_bill_elm_st.pdf</span><span style="color: #5F5F5A">address proof</span></div>
+    </div>
+
+    <div style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Extracted request</h2>
+      <div style="border: 1px solid #E7E7E4; border-radius: 12px; overflow: hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #FAFAF8"><span style="font-weight: 600; font-size: 14px">1 · Address change</span><span style="padding: 3px 9px; border-radius: 999px; background: #C8F06A; font-size: 12px; font-weight: 600">Verified</span></div>
+        <div style="padding: 12px 14px; display: grid; grid-template-columns: 100px minmax(0, 1fr) 40px; row-gap: 8px; column-gap: 10px; font-size: 14px">
+          <span style="color: #5F5F5A">Street</span><span>4120 Elm St</span><span style="text-align: right">0.99</span>
+          <span style="color: #5F5F5A">City</span><span>Plano, TX 75024</span><span style="text-align: right">0.99</span>
+          <span style="color: #5F5F5A">Effective</span><span>12/12/2026</span><span style="text-align: right">0.91</span>
+        </div>
+      </div>
+      <div style="border: 1px solid #EAD27A; border-radius: 12px; overflow: hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #FDF6D8"><span style="font-weight: 600; font-size: 14px">2 · Add driver</span><span style="padding: 3px 9px; border-radius: 999px; background: #F7D94C; font-size: 12px; font-weight: 600">Paused</span></div>
+        <div style="padding: 12px 14px; display: grid; grid-template-columns: 100px minmax(0, 1fr) 40px; row-gap: 8px; column-gap: 10px; font-size: 14px">
+          <span style="color: #5F5F5A">Name</span><span>Arjun Nair</span><span style="text-align: right">0.98</span>
+          <span style="color: #5F5F5A">DOB</span><span>03/14/2009 · 17</span><span style="text-align: right">0.97</span>
+          <span style="color: #5F5F5A">Relation</span><span>Son</span><span style="text-align: right">0.95</span>
+          <span style="color: #5F5F5A">License #</span><span style="font-family: 'JetBrains Mono', monospace">4817??62</span><span style="text-align: right; font-weight: 700; color: #8A5A00">0.62</span>
+        </div>
+        <div style="margin: 0 14px 14px; display: flex; flex-direction: column; gap: 6px">
+          <label for="lic" style="font-size: 13px; color: #5F5F5A">Type the license number (2 digits unreadable)</label>
+          <input id="lic" value="4817" style="height: 40px; padding: 0 12px; border: 1px solid #D6D6D0; border-radius: 10px; font: 14px 'JetBrains Mono', monospace">
+        </div>
+      </div>
+    </div>
+
+    <div style="flex: 1.4 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Policy before → after</h2><span style="font-size: 12px; color: #5F5F5A">Read back in a fresh session · 2:16 PM</span></div>
+      <div style="overflow-x: auto; border: 1px solid #E7E7E4; border-radius: 12px">
+        <table class="t">
+          <thead><tr><th scope="col" style="width: 22%">Field</th><th scope="col" style="width: 28%">Before</th><th scope="col" style="width: 28%">After</th><th scope="col" style="width: 22%">Check</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" style="font-weight: 500">Address</th><td style="color: #5F5F5A; text-decoration: line-through">812 Oak Hollow Dr, Richardson TX 75080</td><td style="background: #F3FBDF">4120 Elm St, Plano TX 75024</td><td>✓ matches</td></tr>
+            <tr><th scope="row" style="font-weight: 500">Drivers</th><td>Priya Nair<br>Vikram Nair</td><td>Priya Nair<br>Vikram Nair<br><span style="color: #8A5A00">+ Arjun Nair (pending)</span></td><td style="color: #8A5A00">Waiting on license #</td></tr>
+            <tr><th scope="row" style="font-weight: 500">Premium (6 mo)</th><td>$1,284.00</td><td style="background: #F3FBDF">$1,241.60</td><td>Re-rates after driver</td></tr>
+            <tr><th scope="row" style="font-weight: 500">Endorsements</th><td>0 this term</td><td>1 · END-7731</td><td>✓ no duplicates</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Agent run · verification ledger</h2>
+      <button onClick="{{ openRun }}" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 0; background: #111111; color: #FFFFFF; font: 500 14px Inter, sans-serif">View step-by-step timeline</button>
+    </div>
+    <div style="overflow-x: auto; border: 1px solid #E7E7E4; border-radius: 12px">
+      <table class="t">
+        <thead><tr><th scope="col" style="width: 24%">Change</th><th scope="col" style="width: 19%">Pre-check</th><th scope="col" style="width: 23%">Action</th><th scope="col" style="width: 17%">Read-back</th><th scope="col" style="width: 17%">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight: 600">Address → 4120 Elm St</th><td>✓ not yet applied</td><td>Saved (false error, not retried)</td><td>✓ matches</td><td><span style="padding: 3px 9px; border-radius: 999px; background: #C8F06A; font-size: 12px; font-weight: 600">Verified</span></td></tr>
+          <tr><th scope="row" style="font-weight: 600">Add driver Arjun Nair</th><td>✓ not on policy</td><td style="color: #5F5F5A">Not started</td><td style="color: #5F5F5A">–</td><td><span style="padding: 3px 9px; border-radius: 999px; background: #F7D94C; font-size: 12px; font-weight: 600">Needs review</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<sc-if value="{{ showRun }}" hint-placeholder-val="{{ false }}">
+  <div style="position: absolute; inset: 0; background: rgba(17,17,17,0.45); display: flex; justify-content: center; align-items: flex-start; padding: 96px 24px">
+    <div role="dialog" aria-label="Agent run timeline" style="width: 100%; max-width: 760px; background: #FFFFFF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px">
+        <h2 style="margin: 0; font-size: 18px; font-weight: 600">Agent run · C-0142</h2>
+        <button onClick="{{ closeRun }}" aria-label="Close" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E7E7E4; background: #FFFFFF; font: 18px Inter, sans-serif">×</button>
+      </div>
+      <div style="display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EFEFEC"><span style="width: 64px; font: 13px 'JetBrains Mono', monospace; color: #5F5F5A">2:14:03</span><span style="width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: #8DBF2A"></span><div style="flex: 1"><div style="font-weight: 600">Intake</div><div style="font-size: 14px; color: #5F5F5A">2 changes found · license # at 0.62 confidence</div></div></div>
+      <div style="display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EFEFEC"><span style="width: 64px; font: 13px 'JetBrains Mono', monospace; color: #5F5F5A">2:14:07</span><span style="width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: #8DBF2A"></span><div style="flex: 1"><div style="font-weight: 600">Plan from SOP</div><div style="font-size: 14px; color: #5F5F5A">Address first, then driver · youthful driver flag</div></div></div>
+      <div style="display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EFEFEC"><span style="width: 64px; font: 13px 'JetBrains Mono', monospace; color: #5F5F5A">2:14:09</span><span style="width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: #8DBF2A"></span><div style="flex: 1"><div style="font-weight: 600">Pre-check</div><div style="font-size: 14px; color: #5F5F5A">Old address on file · Arjun not on policy → safe to write</div></div></div>
+      <div style="display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EFEFEC"><span style="width: 64px; font: 13px 'JetBrains Mono', monospace; color: #5F5F5A">2:15:31</span><span style="width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: #111111"></span><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><div style="font-weight: 600">Save address · recovered</div><div style="font-size: 14px; color: #5F5F5A">Panel said “Error saving” → re-read in fresh session → already saved, no retry</div><div style="display: flex; gap: 6px; font-size: 12px"><span style="padding: 3px 9px; border-radius: 999px; background: #C8F06A">pre-check ✓</span><span style="padding: 3px 9px; border-radius: 999px; background: #F3F3F1">save ↻</span><span style="padding: 3px 9px; border-radius: 999px; background: #C8F06A">read-back ✓</span></div></div></div>
+      <div style="display: flex; gap: 14px; padding: 12px 0"><span style="width: 64px; font: 13px 'JetBrains Mono', monospace; color: #5F5F5A">2:15:55</span><span style="width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: #F7D94C"></span><div style="flex: 1"><div style="font-weight: 600">Add driver · paused</div><div style="font-size: 14px; color: #5F5F5A">Stopped before writing · license # needs a human</div></div></div>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1440}}'>
+class Component extends DCLogic {
+  state = { showRun: false };
+  renderVals() {
+    return {
+      showRun: this.state.showRun,
+      openRun: () => this.setState({ showRun: true }),
+      closeRun: () => this.setState({ showRun: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

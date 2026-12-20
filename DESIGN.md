@@ -1,7 +1,8 @@
 # Design
 
 Approved mock (case view): https://claude.ai/artifact/CUWdheD92CVtyrnSJaKSBu
-Other pages: **mock first, Dhruv approves, then build.**
+Local copies for agents: `references/mock/` — `Main.dc.html` (case view, approved), `Sidebar`/`Topbar` (shell), `AgentRunOptions` (option C = the ledger, option A = the timeline), `Transitions` + `MotionSpec` (motion). Copy layout, colors and card types, not the sample customer data.
+Other pages: **mock first, Dhruv approves, then build.** Their boards exist on the canvas but are not approved yet.
 
 ## Dashboard (`web/`) — light, colorful cards
 - **Background** `#F3F3F1` · **cards** white, `1px #E7E7E4` border, 16px radius, 16px gaps

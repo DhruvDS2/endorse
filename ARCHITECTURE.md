@@ -1,6 +1,6 @@
 # Architecture
 
-**Stack:** Python 3.12 (uv) · FastAPI · SQLite · Jinja · Playwright · Anthropic SDK · `web/` is Vite + TypeScript (Bun)
+**Stack:** Python 3.12 (uv) · FastAPI · SQLite · Jinja · Playwright · Anthropic SDK · `web/` is Vite + React + TypeScript (Bun)
 
 ## Components
 
