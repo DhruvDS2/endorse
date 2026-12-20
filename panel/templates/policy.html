@@ -1,12 +1,22 @@
 {% extends "base.html" %}
 {% from "forms.html" import change_form %}
 {% block body %}
+{% set stage = "/policy/" ~ policy.id ~ "/stage/" %}
 <h3>Policy {{ policy.id }} &mdash; {{ policy.insured_name }} <font size="2">[{{ policy.status|upper }}]</font></h3>
 {% if draft %}
-<form method="post" action="/policy/{{ policy.id }}/cancel">
-<font color="#990000"><b>Endorsement in progress ({{ draft.changes|length }} change(s) staged).</b></font>
-<input type="submit" value="Cancel Endorsement">
-{% if draft.changes %}<a href="/policy/{{ policy.id }}/review">Review</a>{% endif %}
+<table border="1" cellpadding="4" cellspacing="0" width="640" bgcolor="#ffffcc"><tr><td>
+<font color="#990000"><b>Policy Change in progress</b></font> &middot; Effective {{ draft.effective_date }}{% if draft.description %} &middot; {{ draft.description }}{% endif %} &middot; {{ draft.changes|length }} change(s) staged.
+{% for c in draft.changes %}{% for label, old, new in c.lines %}
+<br>&nbsp;&nbsp;{{ label }}: {% if old %}{{ old }} &rarr; {% endif %}{{ new }}
+{% endfor %}{% endfor %}
+<br>
+{% if draft.changes %}<form method="get" action="/policy/{{ policy.id }}/quote" style="display:inline"><input type="submit" value="Quote"></form>{% endif %}
+<form method="post" action="/policy/{{ policy.id }}/cancel" style="display:inline"><input type="submit" value="Cancel Policy Change"></form>
+</td></tr></table>
+{% else %}
+<form method="get" action="/policy/{{ policy.id }}/start">
+<input type="hidden" name="tab" value="{{ tab }}">
+<input type="submit" value="Start Policy Change">
 </form>
 {% endif %}
 <table border="0" cellpadding="4" cellspacing="2">
@@ -18,38 +28,46 @@
 </table>
 <table border="1" cellpadding="8" cellspacing="0" width="640" bgcolor="#ffffff">
 <tr><td>
+{% if error %}<p><font color="red"><b>{{ error }}</b></font></p>{% endif %}
 {% if tab == "summary" %}
 <table border="1" cellpadding="3" cellspacing="0">
 <tr><td><b>Insured</b></td><td>{{ policy.insured_name }}</td></tr>
 <tr><td><b>Email</b></td><td>{{ policy.insured_email }}</td></tr>
 <tr><td><b>Garaging Address</b></td><td>{{ policy.garaging_street }}<br>{{ policy.garaging_city }}, {{ policy.garaging_state }} {{ policy.garaging_zip }}</td></tr>
+<tr><td><b>Mailing Address</b></td><td>{% if policy.mailing_street %}{{ policy.mailing_street }}<br>{{ policy.mailing_city }}, {{ policy.mailing_state }} {{ policy.mailing_zip }}{% else %}Same as garaging{% endif %}</td></tr>
 <tr><td><b>Term Effective</b></td><td>{{ policy.effective_date }}</td></tr>
+<tr><td><b>Current Term</b></td><td>{{ term[0] }} to {{ term[1] }}</td></tr>
 <tr><td><b>Premium (6 mo)</b></td><td>{{ policy.premium_cents|money }}</td></tr>
 </table>
 {% elif tab == "history" %}
 <table border="1" cellpadding="3" cellspacing="0">
-<tr bgcolor="#cccccc"><th>Endorsement</th><th>Type</th><th>Effective</th><th>Premium</th><th>Created</th></tr>
+<tr bgcolor="#cccccc"><th>Endorsement</th><th>Type</th><th>Effective</th><th>Status</th><th>Premium</th><th>Prorated</th><th>Created</th></tr>
 {% for e in endorsements %}
-<tr><td>{{ e.id }}</td><td>{{ e.type }}</td><td>{{ e.effective_date }}</td><td>{{ e.premium_before|money }} &rarr; {{ e.premium_after|money }}</td><td>{{ e.created_at }}</td></tr>
+<tr><td>{{ e.id }}</td><td>{{ e.type }}</td><td>{{ e.effective_date }}</td><td>{{ "PENDING UW" if e.status == "pending_uw" else e.status|upper }}</td><td>{{ e.premium_before|money }} &rarr; {{ e.premium_after|money }}</td><td>{{ e.prorated_delta_cents|signed }}</td><td>{{ e.created_at }}</td></tr>
 {% else %}
-<tr><td colspan="5">No endorsements on file.</td></tr>
+<tr><td colspan="7">No endorsements on file.</td></tr>
 {% endfor %}
 </table>
-{% else %}
-{% if tab == "address" %}
-<b>Current Garaging Address</b><br>
-{{ policy.garaging_street }}<br>
-{{ policy.garaging_city }}, {{ policy.garaging_state }} {{ policy.garaging_zip }}
+{% elif tab == "address" %}
+<h4>Garaging Address</h4>
+{% if draft %}{{ change_form(stage ~ "address", forms.address, values, buttons.address) }}
+{% else %}{{ policy.garaging_street }}<br>{{ policy.garaging_city }}, {{ policy.garaging_state }} {{ policy.garaging_zip }}{% endif %}
+<h4>Mailing Address</h4>
+{% if draft %}<font size="1">Non-rating. Leave as is if mail goes to the garaging address.</font>{{ change_form(stage ~ "mailing_address", forms.mailing_address, values, buttons.mailing_address) }}
+{% elif policy.mailing_street %}{{ policy.mailing_street }}<br>{{ policy.mailing_city }}, {{ policy.mailing_state }} {{ policy.mailing_zip }}
+{% else %}Same as garaging address{% endif %}
 {% elif tab == "drivers" %}
 <table border="1" cellpadding="3" cellspacing="0">
 <tr bgcolor="#cccccc"><th>Name</th><th>DOB</th><th>License</th><th>State</th><th>Relation</th>{% if draft %}<th>&nbsp;</th>{% endif %}</tr>
 {% for d in drivers %}
-<tr><td>{{ d.first }} {{ d.last }}</td><td>{{ d.dob }}</td><td>{{ d.license_no }}</td><td>{{ d.license_state }}</td><td>{{ d.relation }}</td>
-{% if draft %}<td><form method="post" action="/policy/{{ policy.id }}/driver/{{ d.id }}/remove"><input type="submit" value="Remove"></form></td>{% endif %}</tr>
+<tr><td>{{ d.first }} {{ d.last }}{% if d.suffix %} {{ d.suffix }}{% endif %}</td><td>{{ d.dob }}</td><td>{{ d.license_no }}</td><td>{{ d.license_state }}</td><td>{{ d.relation }}</td>
+{% if draft %}<td nowrap><form method="post" action="{{ stage }}remove_driver" style="display:inline"><input type="hidden" name="target_id" value="{{ d.id }}"><input type="submit" value="Remove"></form>
+<form method="post" action="/policy/{{ policy.id }}/driver/{{ d.id }}/correct" style="display:inline"><input type="submit" value="Correct Name"></form></td>{% endif %}</tr>
 {% else %}
 <tr><td colspan="5">No drivers.</td></tr>
 {% endfor %}
 </table>
+{% if draft %}<br><b>Add Driver</b>{{ change_form(stage ~ "add_driver", forms.add_driver, values, buttons.add_driver) }}{% endif %}
 {% else %}
 <table border="1" cellpadding="3" cellspacing="0">
 <tr bgcolor="#cccccc"><th>VIN</th><th>Year</th><th>Make</th><th>Model</th><th>Value</th>{% if draft %}<th>&nbsp;</th>{% endif %}</tr>
@@ -60,18 +78,6 @@
 <tr><td colspan="5">No vehicles.</td></tr>
 {% endfor %}
 </table>
-{% endif %}
-<br>
-{% if not draft %}
-<form method="post" action="/policy/{{ policy.id }}/start">
-<input type="hidden" name="tab" value="{{ tab }}">
-<input type="submit" value="Start Endorsement">
-</form>
-{% elif tab == "address" %}
-<br>{{ change_form(policy, "address", forms.address, address_values, "") }}
-{% elif tab == "drivers" %}
-<br><b>Add Driver</b>{{ change_form(policy, "add_driver", forms.add_driver, {}, "") }}
-{% endif %}
 {% endif %}
 </td></tr>
 </table>

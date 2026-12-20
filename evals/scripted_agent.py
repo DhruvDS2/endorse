@@ -24,7 +24,7 @@ def run_case(request, panel, model, trace_path, ask_human):
     if scripted is None:
         return Outcome(status="error", reason="no scripted request")
     endorsement_id = run(scripted, panel.base_url, panel.user, panel.password, trace_path)
-    return Outcome(status="done", reason=f"saved {endorsement_id}")
+    return Outcome(status="done", reason=f"bound {endorsement_id}")
 
 
 def run(request, base_url, user, password, trace_path):
@@ -49,6 +49,9 @@ def run(request, base_url, user, password, trace_path):
             )
             trace.write(event.model_dump_json() + "\n")
 
+        def button(name):
+            return page.get_by_role("button", name=name, exact=True)
+
         browser = p.chromium.launch()
         page = browser.new_page()
         page.set_default_timeout(10_000)
@@ -56,42 +59,45 @@ def run(request, base_url, user, password, trace_path):
             page.goto(f"{base_url}/login")
             page.get_by_label("Username", exact=True).fill(user)
             page.get_by_label("Password", exact=True).fill(password)
-            page.get_by_role("button", name="Log In", exact=True).click()
+            button("Log In").click()
             page.get_by_label("Search", exact=True).wait_for()
             log("act", "log in", user)
 
             page.get_by_label("Search", exact=True).fill(request.policy_id)
-            page.get_by_role("button", name="Search", exact=True).click()
+            button("Search").click()
             log("act", "search policy", request.policy_id)
 
             page.get_by_role("link", name=request.policy_id, exact=True).click()
             log("act", "open policy", request.policy_id)
 
+            button("Start Policy Change").click()
+            page.get_by_label("Effective Date", exact=True).fill(request.effective_date)
+            button("Continue").click()
+            button("Cancel Policy Change").wait_for()
+            log("act", "start policy change", request.effective_date)
+
             page.get_by_role("link", name="Address", exact=True).click()
             log("act", "open Address tab")
 
-            page.get_by_role("button", name="Start Endorsement", exact=True).click()
-            log("act", "click Start Endorsement")
-
-            for label, value in (
-                ("Street", change.street),
-                ("City", change.city),
-                ("State", change.state),
-                ("ZIP", change.zip),
-                ("Effective Date", request.effective_date),
-            ):
-                page.get_by_label(label, exact=True).fill(value)
+            garaging = page.locator("form").filter(has=button("Update Address"))
+            for label, value in (("Street", change.street), ("City", change.city), ("State", change.state),
+                                 ("ZIP", change.zip)):
+                garaging.get_by_label(label, exact=True).fill(value)
                 log("act", f"fill {label}", value)
 
-            page.get_by_role("button", name="Review", exact=True).click()
-            log("act", "click Review")
+            button("Update Address").click()
+            log("act", "click Update Address")
 
-            page.get_by_role("button", name="Save", exact=True).click()
-            page.get_by_role("heading", name="Endorsement Saved", exact=True).wait_for()
+            button("Quote").click()
+            delta = page.locator("tr", has_text="Premium Change (prorated)").inner_text()
+            log("act", "click Quote", " ".join(delta.split()))
+
+            button("Bind & Issue").click()
+            page.get_by_role("heading", name="Policy Change (Bound)", exact=True).wait_for()
             endorsement_id = re.search(r"END-\d+", page.inner_text("body")).group(0)
-            log("act", "click Save", endorsement_id)
+            log("act", f"click Bind & Issue: {endorsement_id}", "Bind & Issue (save)")
 
-            log("done", "address change saved", endorsement_id)
+            log("done", "address change bound", endorsement_id)
             return endorsement_id
         except Exception as exc:
             log("done", "scripted run failed", f"{type(exc).__name__}: {exc}", ok=False)
