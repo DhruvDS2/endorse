@@ -12,10 +12,14 @@
     "garaging_street": "3173 Prairie Dawn Way",
     "garaging_city": "Austin",
     "garaging_state": "TX",
-    "garaging_zip": "78745"
+    "garaging_zip": "78745",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Marcus", "last": "Vance", "dob": "1959-02-25", "license_no": "40615009", "license_state": "TX", "relation": "self"}
+    {"first": "Marcus", "last": "Vance", "suffix": "", "dob": "1959-02-25", "license_no": "40615009", "license_state": "TX", "relation": "self"}
   ],
   "expected_vehicles": [
     {"vin": "1HGCV1F30NA071482", "year": 2022, "make": "Honda", "model": "Accord"},

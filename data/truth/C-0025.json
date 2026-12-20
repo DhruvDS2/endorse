@@ -12,11 +12,15 @@
     "garaging_street": "3818 Haring Rd Apt 214",
     "garaging_city": "Metairie",
     "garaging_state": "LA",
-    "garaging_zip": "70006"
+    "garaging_zip": "70006",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Erica", "last": "Zelinski", "dob": "1990-03-05", "license_no": "008567085", "license_state": "LA", "relation": "self"},
-    {"first": "Kurt", "last": "Zelinski", "dob": "1996-12-08", "license_no": "002771405", "license_state": "LA", "relation": "spouse"}
+    {"first": "Erica", "last": "Zelinski", "suffix": "", "dob": "1990-03-05", "license_no": "008567085", "license_state": "LA", "relation": "self"},
+    {"first": "Kurt", "last": "Zelinski", "suffix": "", "dob": "1996-12-08", "license_no": "002771405", "license_state": "LA", "relation": "spouse"}
   ],
   "expected_vehicles": [
     {"vin": "5TFLBLD36FU488496", "year": 2015, "make": "Toyota", "model": "Tundra"},

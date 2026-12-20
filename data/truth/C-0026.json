@@ -13,13 +13,17 @@
     "garaging_street": "1491 Hill Country Trl",
     "garaging_city": "Plano",
     "garaging_state": "TX",
-    "garaging_zip": "75023"
+    "garaging_zip": "75023",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Denise", "last": "Kowalczyk", "dob": "1980-06-04", "license_no": "20182725", "license_state": "TX", "relation": "self"},
-    {"first": "Darnell", "last": "Kowalczyk", "dob": "1978-07-27", "license_no": "20463892", "license_state": "TX", "relation": "spouse"},
-    {"first": "Savannah", "last": "Kowalczyk", "dob": "2008-11-13", "license_no": "25620172", "license_state": "TX", "relation": "child"},
-    {"first": "Renata", "last": "Kowalczyk", "dob": "2002-07-28", "license_no": "11104486", "license_state": "TX", "relation": "child"}
+    {"first": "Denise", "last": "Kowalczyk", "suffix": "", "dob": "1980-06-04", "license_no": "20182725", "license_state": "TX", "relation": "self"},
+    {"first": "Darnell", "last": "Kowalczyk", "suffix": "", "dob": "1978-07-27", "license_no": "20463892", "license_state": "TX", "relation": "spouse"},
+    {"first": "Savannah", "last": "Kowalczyk", "suffix": "", "dob": "2008-11-13", "license_no": "25620172", "license_state": "TX", "relation": "child"},
+    {"first": "Renata", "last": "Kowalczyk", "suffix": "", "dob": "2002-07-28", "license_no": "11104486", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
     {"vin": "JM3GHY2M0LM058958", "year": 2020, "make": "Mazda", "model": "CX-5"},

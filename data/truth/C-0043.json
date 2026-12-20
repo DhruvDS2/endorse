@@ -1,0 +1,30 @@
+{
+  "case_id": "C-0043",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-12-03",
+  "expected_changes": [
+    {"type": "address", "street": "5021 Ocean Dr Apt 314", "city": "Corpus Christi", "state": "TX", "zip": "78412"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "5021 Ocean Dr Apt 314",
+    "garaging_city": "Corpus Christi",
+    "garaging_state": "TX",
+    "garaging_zip": "78412",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Wade", "last": "Fuqua", "suffix": "", "dob": "2002-11-13", "license_no": "27599917", "license_state": "TX", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5XY88LRH8JF389672", "year": 2018, "make": "Kia", "model": "Sorento"},
+    {"vin": "1HGDBSU35FM832884", "year": 2015, "make": "Honda", "model": "Accord"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

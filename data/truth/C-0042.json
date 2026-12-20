@@ -1,0 +1,32 @@
+{
+  "case_id": "C-0042",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-12-10",
+  "expected_changes": [
+    {"type": "mailing_address", "street": "PO Box 13382", "city": "New Orleans", "state": "LA", "zip": "70185"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "7837 Crepe Myrtle Cir",
+    "garaging_city": "New Orleans",
+    "garaging_state": "LA",
+    "garaging_zip": "70115",
+    "mailing_street": "PO Box 13382",
+    "mailing_city": "New Orleans",
+    "mailing_state": "LA",
+    "mailing_zip": "70185"
+  },
+  "expected_drivers": [
+    {"first": "Lorena", "last": "Zamora", "suffix": "", "dob": "1983-03-25", "license_no": "002722357", "license_state": "LA", "relation": "self"},
+    {"first": "Wyatt", "last": "Zamora", "suffix": "", "dob": "1987-05-30", "license_no": "005791224", "license_state": "LA", "relation": "spouse"},
+    {"first": "Alonzo", "last": "Zamora", "suffix": "", "dob": "2009-03-04", "license_no": "002443586", "license_state": "LA", "relation": "child"},
+    {"first": "Emilio", "last": "Zamora", "suffix": "", "dob": "2005-07-24", "license_no": "004817279", "license_state": "LA", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "3VWBUDKT9RD543060", "year": 2024, "make": "Volkswagen", "model": "Jetta"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

@@ -44,6 +44,15 @@ LICENSES = [
     dict(case="C-0037", first="Porter", last="Arceneaux", dob="07/15/1980", number="A302947716", state="OK",
          street="2210 E 51st St", city="Tulsa, OK 74105", sex="M", height="6-01", eyes="BLU",
          issued="06/02/2023", expires="07/15/2027", blur=""),
+    dict(case="C-0041", first="Raymond", last="Ortiz", suffix="Sr.", dob="04/22/1958", number="17730592", state="TX",
+         street="1207 W 39th St", city="Austin, TX 78756", sex="M", height="5-08", eyes="BRO",
+         issued="05/03/2022", expires="04/22/2030", blur=""),
+    dict(case="C-0051", first="Beau", last="Landry", suffix="III", dob="09/30/2002", number="004718263", state="LA",
+         street="1520 Lafitte St", city="Lafayette, LA 70501", sex="M", height="6-00", eyes="HAZ",
+         issued="10/11/2024", expires="09/30/2030", blur=""),
+    dict(case="C-0052", first="Maya", last="Wainwright", dob="03/11/2009", number="092648315", state="NM",
+         street="3429 Camino Alto Rd", city="Rio Rancho, NM 87124", sex="F", height="5-04", eyes="GRN",
+         issued="12/05/2026", expires="03/11/2030", blur=""),
 ]
 
 CSS = """
@@ -81,6 +90,12 @@ body { margin: 0; padding: 24px; background: #d9d4c7; font-family: Helvetica, Ar
 """
 
 
+def suffix_row(lic):
+    if not lic.get("suffix"):
+        return ""
+    return f'\n      <div class="row"><span class="label">SFX</span><span class="name">{escape(lic["suffix"])}</span></div>'
+
+
 def card_html(lic):
     e = {key: escape(str(value)) for key, value in lic.items()}
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
@@ -92,7 +107,7 @@ def card_html(lic):
     <div class="fields">
       <div class="row"><span class="label">DL NO.</span><span class="dlno">{e['number']}</span></div>
       <div class="row"><span class="label">LN</span><span class="name">{e['last']}</span></div>
-      <div class="row"><span class="label">FN</span><span class="name">{e['first']}</span></div>
+      <div class="row"><span class="label">FN</span><span class="name">{e['first']}</span></div>{suffix_row(lic)}
       <div class="row">{e['street']}<br>{e['city']}</div>
       <div class="grid">
         <div><span class="label">DOB</span>{e['dob']}</div>

@@ -12,10 +12,14 @@
     "garaging_street": "6936 Dogwood Trl",
     "garaging_city": "Little Rock",
     "garaging_state": "AR",
-    "garaging_zip": "72205"
+    "garaging_zip": "72205",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Tessa", "last": "Landry", "dob": "1978-11-18", "license_no": "940751460", "license_state": "AR", "relation": "self"}
+    {"first": "Tessa", "last": "Landry", "suffix": "", "dob": "1978-11-18", "license_no": "940751460", "license_state": "AR", "relation": "self"}
   ],
   "expected_vehicles": [
     {"vin": "1FMS7TZ9XNV334157", "year": 2022, "make": "Ford", "model": "Escape"}

@@ -1,0 +1,30 @@
+{
+  "case_id": "C-0053",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "review_field",
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": null, "old_make": "Hyundai", "old_model": "Elantra", "new_vin": "JM3KFBDM7M0412879", "year": 2021, "make": "Mazda", "model": "CX-5", "has_lienholder": false}
+  ],
+  "expected_review_fields": ["documents.bill_of_sale"],
+  "expected_policy": {
+    "garaging_street": "8003 Sandia Vista Cir",
+    "garaging_city": "Farmington",
+    "garaging_state": "NM",
+    "garaging_zip": "87401",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Grant", "last": "McAllister", "suffix": "", "dob": "2004-07-19", "license_no": "066300703", "license_state": "NM", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JM3KFBDM7M0412879", "year": 2021, "make": "Mazda", "model": "CX-5"},
+    {"vin": "2HGDSGNV8LT260721", "year": 2020, "make": "Honda", "model": "Civic"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

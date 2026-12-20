@@ -12,12 +12,16 @@
     "garaging_street": "1119 Agarita Dr",
     "garaging_city": "Waco",
     "garaging_state": "TX",
-    "garaging_zip": "76710"
+    "garaging_zip": "76710",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Brooke", "last": "Jessup", "dob": "1979-05-17", "license_no": "17908497", "license_state": "TX", "relation": "self"},
-    {"first": "Spencer", "last": "Jessup", "dob": "1977-12-09", "license_no": "20833615", "license_state": "TX", "relation": "spouse"},
-    {"first": "Aaron", "last": "Jessup", "dob": "2010-10-16", "license_no": "33936772", "license_state": "TX", "relation": "child"}
+    {"first": "Brooke", "last": "Jessup", "suffix": "", "dob": "1979-05-17", "license_no": "17908497", "license_state": "TX", "relation": "self"},
+    {"first": "Spencer", "last": "Jessup", "suffix": "", "dob": "1977-12-09", "license_no": "20833615", "license_state": "TX", "relation": "spouse"},
+    {"first": "Aaron", "last": "Jessup", "suffix": "", "dob": "2010-10-16", "license_no": "33936772", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
     {"vin": "5NPE6THM8MZ228697", "year": 2021, "make": "Hyundai", "model": "Elantra"}

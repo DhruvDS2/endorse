@@ -13,11 +13,15 @@
     "garaging_street": "1640 Calle Ponderosa",
     "garaging_city": "Santa Fe",
     "garaging_state": "NM",
-    "garaging_zip": "87505"
+    "garaging_zip": "87505",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Darnell", "last": "Navarro", "dob": "1982-10-24", "license_no": "082073045", "license_state": "NM", "relation": "self"},
-    {"first": "Adriana", "last": "Navarro", "dob": "1984-05-09", "license_no": "061937482", "license_state": "NM", "relation": "spouse"}
+    {"first": "Darnell", "last": "Navarro", "suffix": "", "dob": "1982-10-24", "license_no": "082073045", "license_state": "NM", "relation": "self"},
+    {"first": "Adriana", "last": "Navarro", "suffix": "", "dob": "1984-05-09", "license_no": "061937482", "license_state": "NM", "relation": "spouse"}
   ],
   "expected_vehicles": [
     {"vin": "1N6AGXESXKY818193", "year": 2019, "make": "Nissan", "model": "Frontier"}

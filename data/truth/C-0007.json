@@ -13,12 +13,16 @@
     "garaging_street": "4512 Cottonwood Bend Dr NE",
     "garaging_city": "Rio Rancho",
     "garaging_state": "NM",
-    "garaging_zip": "87144"
+    "garaging_zip": "87144",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Odessa", "last": "Ingram", "dob": "1970-11-13", "license_no": "058444692", "license_state": "NM", "relation": "self"},
-    {"first": "Emilio", "last": "Ingram", "dob": "1968-11-12", "license_no": "056779513", "license_state": "NM", "relation": "spouse"},
-    {"first": "Ramona", "last": "Tafoya", "dob": "1949-07-21", "license_no": "019284537", "license_state": "NM", "relation": "other"}
+    {"first": "Odessa", "last": "Ingram", "suffix": "", "dob": "1970-11-13", "license_no": "058444692", "license_state": "NM", "relation": "self"},
+    {"first": "Emilio", "last": "Ingram", "suffix": "", "dob": "1968-11-12", "license_no": "056779513", "license_state": "NM", "relation": "spouse"},
+    {"first": "Ramona", "last": "Tafoya", "suffix": "", "dob": "1949-07-21", "license_no": "019284537", "license_state": "NM", "relation": "other"}
   ],
   "expected_vehicles": [
     {"vin": "1C4AFTPZ0FH560071", "year": 2015, "make": "Jeep", "model": "Grand Cherokee"},
