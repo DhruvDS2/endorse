@@ -168,8 +168,8 @@ select.chip-box, .chip-box select { border: 0; background: transparent; }
 }
 
 @media (max-width: 700px) {
-  .sidebar { max-width: none; flex-basis: 100%; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .nav { flex-direction: row; overflow-x: auto; flex: 1 1 100%; order: 3; }
+  .sidebar { max-width: none; min-width: 0; flex-basis: 100%; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .nav { flex-direction: row; overflow-x: auto; flex: 1 1 100%; min-width: 0; order: 3; }
   .nav a { white-space: nowrap; }
   .nav.foot { display: none; }
   .fields { grid-template-columns: 80px minmax(0, 1fr) 44px; }
