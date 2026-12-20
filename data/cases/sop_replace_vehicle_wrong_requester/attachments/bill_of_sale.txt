@@ -1,0 +1,10 @@
+BILL OF SALE
+
+Date of sale: 2026-12-02
+Seller: Lakeside Auto Sales, Springdale, AR
+Buyer: Lowell Vance
+
+Vehicle: 2024 Toyota RAV4
+VIN: 2T3P1RFV5RY226213
+Sale price: $29,900.00
+Payment: paid in full, no lien

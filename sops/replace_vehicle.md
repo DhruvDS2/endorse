@@ -1,6 +1,7 @@
 ---
 sop: replace_vehicle
 rules:
+  - {id: wrong_requester, when: "the sender isn't the named insured", outcome: escalate_rule}
   - {id: missing_new_vin, when: "the new VIN isn't given yet (and there's no bill of sale)", outcome: review_field}
   - {id: vin_not_17_chars, when: "the new VIN isn't 17 characters", outcome: escalate_rule}
   - {id: vin_check_digit_fails, when: "the new VIN fails the check digit", outcome: escalate_rule}
