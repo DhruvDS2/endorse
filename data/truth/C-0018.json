@@ -4,7 +4,7 @@
   "escalate_reason": "vin_check_digit_fails",
   "expected_effective_date": "2026-12-14",
   "expected_changes": [
-    {"type": "replace_vehicle", "old_vin": "5NPVNY5A5CT078141", "new_vin": "5YFEPMAE3MP216370", "year": 2021, "make": "Toyota", "model": "Corolla", "has_lienholder": false}
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2012, "old_make": "Hyundai", "old_model": "Elantra", "new_vin": "5YFEPMAE3MP216370", "year": 2021, "make": "Toyota", "model": "Corolla", "has_lienholder": false}
   ],
   "expected_review_fields": [],
   "expected_policy": {

@@ -23,13 +23,14 @@ REQUIRED = {
     "address": ["street", "city", "state", "zip"],
     "add_driver": ["first", "last", "dob", "license_no", "license_state", "relation"],
     "remove_driver": ["first", "last"],
-    "replace_vehicle": ["old_vin", "new_vin", "year", "make", "model"],
+    "replace_vehicle": ["new_vin", "year", "make", "model"],
 }
+OLD_VEHICLE = ["old_vin", "old_year", "old_make", "old_model"]
 FIELDS = {
     "address": REQUIRED["address"],
     "add_driver": REQUIRED["add_driver"],
     "remove_driver": REQUIRED["remove_driver"] + ["reason"],
-    "replace_vehicle": REQUIRED["replace_vehicle"] + ["has_lienholder"],
+    "replace_vehicle": OLD_VEHICLE + REQUIRED["replace_vehicle"] + ["has_lienholder"],
 }
 RELATIONS = ("self", "spouse", "child", "other")
 
@@ -40,6 +41,7 @@ Rules:
 - policy_id looks like LSM-1234567. requester_email is the sender's address from the From header.
 - effective_date is ISO (YYYY-MM-DD). Resolve relative dates ("next Monday", "the 1st") against the email's Date header. For an address change with no stated date, use the email's date. If several changes have different dates, use the earliest and say so in notes.
 - Each change has a type: address, add_driver, remove_driver or replace_vehicle. Dates of birth are ISO. State is a 2-letter code. relation is how the driver relates to the sender: self, spouse, child or other.
+- In replace_vehicle, old_vin, old_year, old_make and old_model describe the vehicle being replaced; new_vin, year, make and model describe the new one. Fill in whatever the email gives about the old vehicle: its VIN, its year, make and model, or both. old_vin takes only a full 17-character VIN; mention a partial VIN in notes. The old vehicle is missing (list changes.<index>.old_vin) only when the email gives neither its VIN nor its year, make and model. A make that follows from the model name counts as stated.
 - confidence maps a field path to a number from 0 to 1 for how sure you are of the value. Paths: "policy_id", "requester_email", "effective_date", and "changes.<index>.<field>" (index counts from 0 in the order you list the changes). Give a low number for blurry, ambiguous or inferred values.
 - Put anything a human should know in notes: a lienholder or loan on a vehicle, a driver under 21, a conflicting request, a sender who is not the policy holder, a P.O. box, a move to another state."""
 
@@ -80,7 +82,8 @@ def tool_schema():
             "license_no": str_, "license_state": str_,
             "relation": {"type": "string", "enum": [*RELATIONS, ""]},
             "reason": str_,
-            "old_vin": str_, "new_vin": str_,
+            "old_vin": str_, "old_year": {"type": "integer"}, "old_make": str_, "old_model": str_,
+            "new_vin": str_,
             "year": {"type": "integer"}, "make": str_, "model": str_,
             "has_lienholder": {"type": "boolean"},
         },
@@ -172,8 +175,11 @@ def build_request(case_id, data, sent_date):
 
     given = data.get("confidence") or {}
     confidence = {}
-    missing = [m for m in data.get("missing") or []]
+    old_paths = {f"changes.{i}.{name}" for i, c in enumerate(raw_changes) if c["type"] == "replace_vehicle"
+                 for name in OLD_VEHICLE}
+    missing = [m for m in data.get("missing") or [] if m not in old_paths]
     caps = set()
+    latest_year = int((sent_date or date.today().isoformat())[:4]) + 1
 
     def conf(path, value, bad=False):
         confidence[path] = 0.0 if not value else float(given.get(path, 0.5))
@@ -196,11 +202,13 @@ def build_request(case_id, data, sent_date):
             value = raw.get(name)
             if name == "year":
                 value = int(value) if str(value or "").isdigit() else 0
+            elif name == "old_year":
+                value = int(value) if str(value or "").isdigit() and int(value) else None
             elif name == "has_lienholder":
                 value = bool(value)
             else:
                 value = (value or "").strip() if isinstance(value, str) or value is None else str(value)
-            if name == "state" or name == "license_state":
+            if name in ("state", "license_state", "old_vin", "new_vin"):
                 value = value.upper()
             if name == "relation" and value not in RELATIONS:
                 value = "" if not value else "other"
@@ -211,14 +219,22 @@ def build_request(case_id, data, sent_date):
                     (name in ("state", "license_state") and not re.fullmatch(r"[A-Z]{2}", value))
                     or (name == "zip" and not re.fullmatch(r"\d{5}", value))
                     or (name == "dob" and not valid_iso(value))
-                    or (name in ("old_vin", "new_vin") and not vin_ok(value.upper()))
+                    or (name == "new_vin" and not vin_ok(value))
                     or (name == "year" and not 1900 <= value <= 2100)
                 )
-                if name in ("old_vin", "new_vin"):
-                    fields[name] = value = value.upper()
                 conf(path, value, bad)
+            elif name in OLD_VEHICLE:
+                if value:
+                    bad = (name == "old_vin" and not vin_ok(value)) or (
+                        name == "old_year" and not 1980 <= value <= latest_year
+                    )
+                    conf(path, value, bad)
             elif path in given:
                 confidence[path] = float(given[path])
+        if kind == "replace_vehicle" and not (
+            fields["old_vin"] or (fields["old_year"] and fields["old_make"] and fields["old_model"])
+        ):
+            conf(f"changes.{i}.old_vin", "")
         changes.append(TypeAdapter(Change).validate_python({"type": kind, **fields}))
 
     for path in caps:
