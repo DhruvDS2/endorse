@@ -1,0 +1,21 @@
+{
+  "case_id": "C-0001",
+  "policy_id": "LSM-2048813",
+  "requester_email": "dana.whitcombe@mailbox.example",
+  "effective_date": "2026-12-20",
+  "changes": [
+    {
+      "type": "address",
+      "street": "1290 Larkspur Ln",
+      "city": "Georgetown",
+      "state": "TX",
+      "zip": "78628"
+    }
+  ],
+  "confidence": {
+    "changes.0.street": 0.97,
+    "changes.0.zip": 0.99
+  },
+  "missing": [],
+  "notes": ""
+}
