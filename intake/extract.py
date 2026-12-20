@@ -24,15 +24,22 @@ REQUIRED = {
     "add_driver": ["first", "last", "dob", "license_no", "license_state", "relation"],
     "remove_driver": ["first", "last"],
     "replace_vehicle": ["new_vin", "year", "make", "model"],
+    "mailing_address": ["street", "city", "state", "zip"],
+    "name_correction": ["driver_first", "driver_last", "new_first", "new_last"],
 }
 OLD_VEHICLE = ["old_vin", "old_year", "old_make", "old_model"]
 FIELDS = {
     "address": REQUIRED["address"],
-    "add_driver": REQUIRED["add_driver"],
+    "add_driver": REQUIRED["add_driver"][:2] + ["suffix"] + REQUIRED["add_driver"][2:],
     "remove_driver": REQUIRED["remove_driver"] + ["reason"],
     "replace_vehicle": OLD_VEHICLE + REQUIRED["replace_vehicle"] + ["has_lienholder"],
+    "mailing_address": REQUIRED["mailing_address"],
+    "name_correction": REQUIRED["name_correction"] + ["new_suffix"],
 }
 RELATIONS = ("self", "spouse", "child", "other")
+SUFFIXES = {"jr": "Jr.", "sr": "Sr.", "ii": "II", "iii": "III", "iv": "IV", "v": "V"}
+SUFFIX_FIELDS = ("suffix", "new_suffix")
+APPROVAL_CODE = re.compile(r"UW-\d{5}")
 
 SYSTEM = """You read a customer's email (and any attached images or documents) asking for changes to a personal auto policy, and record it by calling submit_change_request exactly once.
 
@@ -40,9 +47,14 @@ Rules:
 - Only use what the email and attachments say. Never guess a value. If a field is not stated or cannot be read, leave it as an empty string (year as 0) and list its path in missing.
 - policy_id looks like LSM-1234567. requester_email is the sender's address from the From header.
 - effective_date is ISO (YYYY-MM-DD). Resolve relative dates ("next Monday", "the 1st") against the email's Date header. For an address change with no stated date, use the email's date. If several changes have different dates, use the earliest and say so in notes.
-- Each change has a type: address, add_driver, remove_driver or replace_vehicle. Dates of birth are ISO. State is a 2-letter code. relation is how the driver relates to the sender: self, spouse, child or other.
+- Each change has a type: address, add_driver, remove_driver, replace_vehicle, mailing_address or name_correction. Dates of birth are ISO. State is a 2-letter code. relation is how the driver relates to the sender: self, spouse, child or other.
 - In replace_vehicle, old_vin, old_year, old_make and old_model describe the vehicle being replaced; new_vin, year, make and model describe the new one. Fill in whatever the email gives about the old vehicle: its VIN, its year, make and model, or both. old_vin takes only a full 17-character VIN; mention a partial VIN in notes. The old vehicle is missing (list changes.<index>.old_vin) only when the email gives neither its VIN nor its year, make and model. A make that follows from the model name counts as stated.
-- confidence maps a field path to a number from 0 to 1 for how sure you are of the value. Paths: "policy_id", "requester_email", "effective_date", and "changes.<index>.<field>" (index counts from 0 in the order you list the changes). Give a low number for blurry, ambiguous or inferred values.
+- An address change moves where the vehicles are garaged. A mailing_address change only moves where mail is sent (street, city, state, zip); use it when the sender says the vehicles and household stay where they are.
+- add_driver has an optional suffix (Jr., Sr., II, III, IV, V) copied exactly as written on the email or license; leave it empty if there is none.
+- name_correction fixes a driver's name already on the policy: driver_first and driver_last are the name now on the policy, new_first, new_last and new_suffix are the corrected name. Leave new_suffix empty if there is none.
+- approval_code is an underwriter approval code quoted in the email, in the form UW- followed by 5 digits. Leave it empty if the email has none.
+- For a replace_vehicle, set bill_of_sale_attachment to the file name of the attachment that is the bill of sale for the new vehicle, if one is attached; otherwise leave it empty. If there is no such attachment, do not list it in missing.
+- confidence maps a field path to a number from 0 to 1 for how sure you are of the value. Paths: "policy_id", "requester_email", "effective_date", and "approval_code", and "changes.<index>.<field>" (index counts from 0 in the order you list the changes). Give a low number for blurry, ambiguous or inferred values.
 - Put anything a human should know in notes: a lienholder or loan on a vehicle, a driver under 21, a conflicting request, a sender who is not the policy holder, a P.O. box, a move to another state."""
 
 
@@ -81,7 +93,9 @@ def tool_schema():
             "first": str_, "last": str_, "dob": str_,
             "license_no": str_, "license_state": str_,
             "relation": {"type": "string", "enum": [*RELATIONS, ""]},
-            "reason": str_,
+            "reason": str_, "suffix": str_,
+            "driver_first": str_, "driver_last": str_,
+            "new_first": str_, "new_last": str_, "new_suffix": str_,
             "old_vin": str_, "old_year": {"type": "integer"}, "old_make": str_, "old_model": str_,
             "new_vin": str_,
             "year": {"type": "integer"}, "make": str_, "model": str_,
@@ -102,6 +116,8 @@ def tool_schema():
                 "confidence": {"type": "object", "additionalProperties": {"type": "number"}},
                 "missing": {"type": "array", "items": str_},
                 "notes": str_,
+                "approval_code": str_,
+                "bill_of_sale_attachment": str_,
             },
             "required": ["policy_id", "requester_email", "effective_date", "changes", "confidence", "missing"],
         },
@@ -122,6 +138,13 @@ def read_case(case_dir):
         elif suffix in (".txt", ".md"):
             content.append({"type": "text", "text": f"Attachment {path.name}:\n\n{path.read_text()}"})
     return content
+
+
+def attachment_paths(case_dir):
+    folder = Path(case_dir).resolve() / "attachments"
+    paths = sorted(folder.glob("*")) if folder.is_dir() else []
+    root = Path(__file__).resolve().parent.parent
+    return [str(p.relative_to(root)) if p.is_relative_to(root) else str(p) for p in paths]
 
 
 def estimate_tokens(content):
@@ -166,7 +189,16 @@ def empty_request(case_id, missing, notes=""):
     )
 
 
-def build_request(case_id, data, sent_date):
+def find_bill_of_sale(attachments, named=""):
+    for path in attachments:
+        name = Path(path).name.lower()
+        if "bill_of_sale" in name or "bill of sale" in name:
+            return path
+    named = (named or "").strip()
+    return next((p for p in attachments if named and Path(p).name == named), "")
+
+
+def build_request(case_id, data, sent_date, attachments=()):
     policy_id = normalise_policy_id(data.get("policy_id"))
     effective = (data.get("effective_date") or "").strip()
     raw_changes = [c for c in data.get("changes") or [] if c.get("type") in FIELDS]
@@ -210,6 +242,11 @@ def build_request(case_id, data, sent_date):
                 value = (value or "").strip() if isinstance(value, str) or value is None else str(value)
             if name in ("state", "license_state", "old_vin", "new_vin"):
                 value = value.upper()
+            suffix_bad = False
+            if name in SUFFIX_FIELDS and value:
+                canon = SUFFIXES.get(re.sub(r"[.\s]", "", value).lower())
+                suffix_bad = canon is None
+                value = canon or value
             if name == "relation" and value not in RELATIONS:
                 value = "" if not value else "other"
             fields[name] = value
@@ -229,6 +266,8 @@ def build_request(case_id, data, sent_date):
                         name == "old_year" and not 1980 <= value <= latest_year
                     )
                     conf(path, value, bad)
+            elif name in SUFFIX_FIELDS and value:
+                conf(path, value, suffix_bad)
             elif path in given:
                 confidence[path] = float(given[path])
         if kind == "replace_vehicle" and not (
@@ -237,6 +276,25 @@ def build_request(case_id, data, sent_date):
             conf(f"changes.{i}.old_vin", "")
         changes.append(TypeAdapter(Change).validate_python({"type": kind, **fields}))
 
+    code = (data.get("approval_code") or "").strip().upper()
+    notes = data.get("notes") or ""
+    if code and not APPROVAL_CODE.fullmatch(code):
+        notes = f"{notes}\n" if notes else notes
+        notes += f"Unrecognised approval code in email: {code}"
+        code = ""
+        confidence["approval_code"] = 0.0
+    else:
+        confidence["approval_code"] = float(given.get("approval_code", 0.5 if code else 1.0))
+
+    documents = {}
+    if any(c.type == "replace_vehicle" for c in changes):
+        bill = find_bill_of_sale(attachments, data.get("bill_of_sale_attachment"))
+        missing = [m for m in missing if m != "documents.bill_of_sale"]
+        if bill:
+            documents["bill_of_sale"] = bill
+        else:
+            missing.append("documents.bill_of_sale")
+
     for path in caps:
         confidence[path] = min(confidence[path], LOW_CONFIDENCE)
     for path in missing:
@@ -244,7 +302,8 @@ def build_request(case_id, data, sent_date):
 
     return ChangeRequest(
         case_id=case_id, policy_id=policy_id, requester_email=email, effective_date=effective,
-        changes=changes, confidence=confidence, missing=missing, notes=data.get("notes") or "",
+        changes=changes, confidence=confidence, missing=missing, notes=notes,
+        approval_code=code, documents=documents,
     )
 
 
@@ -274,7 +333,7 @@ def extract(case_dir, client=None, spend=None, dry_run=None, model=None):
     )
     spend.add(model, response.usage)
     data = next((b.input for b in response.content if b.type == "tool_use"), {})
-    return build_request(case_id, data, email_date(content))
+    return build_request(case_id, data, email_date(content), attachment_paths(case_dir))
 
 
 def needs_review(request, bar=None):
