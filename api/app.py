@@ -269,8 +269,12 @@ def runs():
     return list_runs()
 
 
+def is_real_case(case_id):
+    return re.fullmatch(r"C-\d{4}", case_id) is not None
+
+
 def live_cases():
-    ids = sorted(p.name for p in CASES_DIR.iterdir() if p.is_dir()) if CASES_DIR.is_dir() else []
+    ids = sorted(p.name for p in CASES_DIR.iterdir() if p.is_dir() and is_real_case(p.name)) if CASES_DIR.is_dir() else []
     return [case_summary(i, None, load_request(i, None)) for i in ids]
 
 

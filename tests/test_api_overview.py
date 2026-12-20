@@ -106,3 +106,22 @@ def test_inbox_fields(client):
     assert rows["C-0002"]["min_confidence"] == 0.62
     assert rows["C-0002"]["low_confidence"] is True
     assert rows["C-0001"]["customer"] is None and rows["C-0001"]["low_confidence"] is False
+
+
+def test_eval_only_cases_stay_out_of_live_and_overview(client, tmp_path, monkeypatch):
+    cases = tmp_path / "cases"
+    shutil.copytree(FIXTURES.parents[2] / "data" / "cases", cases)
+    shutil.copytree(cases / "C-0001", cases / "sop_x")
+    monkeypatch.setattr(api_app, "CASES_DIR", cases)
+    path = api_app.RESULTS_DIR / "run1.json"
+    data = json.loads(path.read_text())
+    data["runs"].append({**data["runs"][0], "case_id": "sop_x", "cost_usd": 9.0})
+    path.write_text(json.dumps(data))
+    os.utime(path, (NOW.timestamp() - 5 * 3600,) * 2)
+    add_review("sop_x", "approve", "2026-12-19T13:00:00+00:00")
+    assert "sop_x" not in {c["case_id"] for c in client.get("/api/cases").json()}
+    assert "sop_x" in {c["case_id"] for c in client.get("/api/cases?mode=eval&run=run1").json()}
+    body = client.get("/api/overview").json()
+    assert body["cost"]["usd"] == 0.007
+    assert body["handled"]["closed"] == 1
+    assert all(a["case_id"] != "sop_x" for a in body["activity"])

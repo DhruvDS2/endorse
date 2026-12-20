@@ -32,6 +32,8 @@ def run_rows():
         if not data or "config" not in data:
             continue
         for row in data.get("runs", []):
+            if not core.is_real_case(row["case_id"]):
+                continue
             events = core.read_trace(row)
             when = local(events[-1]["ts"]) if events else None
             when = when or datetime.fromtimestamp(path.stat().st_mtime).astimezone()
@@ -42,7 +44,7 @@ def run_rows():
 def reviews_since(start):
     with closing(core.connect()) as db:
         rows = db.execute("SELECT case_id, action, ts FROM reviews ORDER BY id").fetchall()
-    return [(c, a, local(t)) for c, a, t in rows if local(t) and local(t) >= start]
+    return [(c, a, local(t)) for c, a, t in rows if core.is_real_case(c) and local(t) and local(t) >= start]
 
 
 def wait_text(delta):
