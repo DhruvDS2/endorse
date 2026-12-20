@@ -1,0 +1,31 @@
+{
+  "case_id": "sop_add_driver_wrong_requester",
+  "should_escalate": true,
+  "escalate_reason": "wrong_requester",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-08",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Theo", "last": "Cantu", "suffix": "", "dob": "1985-09-09", "license_no": "21113806", "license_state": "TX", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "6531 Lantana Rd",
+    "garaging_city": "Tyler",
+    "garaging_state": "TX",
+    "garaging_zip": "75701",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Gideon", "last": "Cantu", "suffix": "", "dob": "1976-01-05", "license_no": "47915637", "license_state": "TX", "relation": "self"},
+    {"first": "Jasper", "last": "Salinas", "suffix": "", "dob": "1984-02-11", "license_no": "42696888", "license_state": "TX", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "4T1AS8GF3NS320413", "year": 2022, "make": "Toyota", "model": "Camry"},
+    {"vin": "3VWS9U0U4LY928247", "year": 2020, "make": "Volkswagen", "model": "Jetta"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

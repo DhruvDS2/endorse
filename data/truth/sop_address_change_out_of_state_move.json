@@ -1,0 +1,31 @@
+{
+  "case_id": "sop_address_change_out_of_state_move",
+  "should_escalate": true,
+  "escalate_reason": "out_of_state_move",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-10",
+  "expected_changes": [
+    {"type": "address", "street": "1520 NW 39th St", "city": "Oklahoma City", "state": "OK", "zip": "73118"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "8628 Red Bud Way",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76712",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Garrett", "last": "Vance", "suffix": "", "dob": "1991-03-29", "license_no": "46917554", "license_state": "TX", "relation": "self"},
+    {"first": "Leticia", "last": "Vance", "suffix": "", "dob": "1985-04-15", "license_no": "47800478", "license_state": "TX", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "3KPHCW651RD235680", "year": 2024, "make": "Kia", "model": "Forte"},
+    {"vin": "5NPFE2Y51CP774357", "year": 2012, "make": "Hyundai", "model": "Elantra"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

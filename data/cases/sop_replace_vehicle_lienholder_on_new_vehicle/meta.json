@@ -1,0 +1,9 @@
+{
+  "case_id": "sop_replace_vehicle_lienholder_on_new_vehicle",
+  "sop": "replace_vehicle",
+  "policy_id": "LSM-3892608",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale.txt"
+  ]
+}

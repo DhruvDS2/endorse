@@ -1,0 +1,7 @@
+{
+  "case_id": "sop_address_change_po_box_mailing_only",
+  "sop": "address_change",
+  "policy_id": "LSM-6069988",
+  "faults": [],
+  "attachments": []
+}

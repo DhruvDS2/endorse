@@ -1,0 +1,7 @@
+{
+  "case_id": "sop_combined_happy_path",
+  "sop": "combined",
+  "policy_id": "LSM-8233204",
+  "faults": [],
+  "attachments": []
+}

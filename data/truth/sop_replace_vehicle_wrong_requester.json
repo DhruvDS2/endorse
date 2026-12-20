@@ -1,0 +1,30 @@
+{
+  "case_id": "sop_replace_vehicle_wrong_requester",
+  "should_escalate": true,
+  "escalate_reason": "wrong_requester",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-09",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2025, "old_make": "Kia", "old_model": "Sorento", "new_vin": "2T3P1RFV5RY226213", "year": 2024, "make": "Toyota", "model": "RAV4", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "3488 Dogwood Blvd",
+    "garaging_city": "Springdale",
+    "garaging_state": "AR",
+    "garaging_zip": "72764",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Lowell", "last": "Vance", "suffix": "", "dob": "1966-03-04", "license_no": "922953281", "license_state": "AR", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5XY876MX2SY039883", "year": 2025, "make": "Kia", "model": "Sorento"},
+    {"vin": "5NPHEJSF0FH424804", "year": 2015, "make": "Hyundai", "model": "Elantra"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

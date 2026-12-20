@@ -1,0 +1,10 @@
+BILL OF SALE
+
+Date of sale: 2026-12-08
+Seller: Lakeside Auto Sales, Lafayette, LA
+Buyer: Rosalind Romero
+
+Vehicle: 2024 Subaru Forester
+VIN: JF2SKAGC7RW353646
+Sale price: $31,800.00
+Payment: paid in full, no lien

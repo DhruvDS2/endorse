@@ -1,0 +1,30 @@
+{
+  "case_id": "sop_remove_driver_backdated_with_approval",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-12-05",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Spencer", "last": "Jessup", "reason": "moved out"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1119 Agarita Dr",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76710",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Brooke", "last": "Jessup", "suffix": "", "dob": "1979-05-17", "license_no": "17908497", "license_state": "TX", "relation": "self"},
+    {"first": "Aaron", "last": "Jessup", "suffix": "", "dob": "2010-10-16", "license_no": "33936772", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5NPE6THM8MZ228697", "year": 2021, "make": "Hyundai", "model": "Elantra"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

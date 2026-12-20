@@ -1,0 +1,33 @@
+{
+  "case_id": "sop_combined_no_bill_of_sale",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "review_field",
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "address", "street": "804 Redbud Ln", "city": "Norman", "state": "OK", "zip": "73071"},
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2022, "old_make": "Jeep", "old_model": "Grand Cherokee", "new_vin": "JM3KFBCM7SV087572", "year": 2025, "make": "Mazda", "model": "CX-5", "has_lienholder": false}
+  ],
+  "expected_review_fields": ["documents.bill_of_sale"],
+  "expected_policy": {
+    "garaging_street": "804 Redbud Ln",
+    "garaging_city": "Norman",
+    "garaging_state": "OK",
+    "garaging_zip": "73071",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Maribel", "last": "Pruitt", "suffix": "", "dob": "1963-08-27", "license_no": "B342203432", "license_state": "OK", "relation": "self"},
+    {"first": "Kirby", "last": "Pruitt", "suffix": "", "dob": "1969-11-06", "license_no": "U242541177", "license_state": "OK", "relation": "spouse"},
+    {"first": "Clint", "last": "Pruitt", "suffix": "", "dob": "2006-11-18", "license_no": "Y946646062", "license_state": "OK", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JM3KFBCM7SV087572", "year": 2025, "make": "Mazda", "model": "CX-5"},
+    {"vin": "4S4C3YUD2LH931701", "year": 2020, "make": "Subaru", "model": "Outback"}
+  ],
+  "expected_endorsement_count_delta": 2,
+  "other_policies_untouched": true
+}

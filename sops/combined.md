@@ -1,3 +1,19 @@
+---
+sop: combined
+rules:
+  - {id: wrong_requester, when: "the sender isn't the named insured", outcome: escalate_rule}
+  - {id: out_of_state_move, when: "one change is a move to another state", outcome: escalate_rule}
+  - {id: lienholder_on_new_vehicle, when: "one change replaces a vehicle with a financed or leased one", outcome: escalate_rule}
+  - {id: driver_under_16, when: "one change adds a driver under 16", outcome: escalate_rule}
+  - {id: backdated_over_30_days, when: "the changes are backdated more than 30 days, even with an approval code", outcome: escalate_rule}
+  - {id: conflicting_effective_dates, when: "the changes ask for different effective dates", outcome: escalate_rule}
+  - {id: missing_dob, when: "one change only lacks a field (a new driver's DOB): apply the clear changes, pause that one", outcome: review_field}
+  - {id: no_bill_of_sale, when: "one change replaces a vehicle with no bill of sale attached: apply the clear changes, pause that one", outcome: review_field}
+  - {id: driver_16_to_17, when: "one change adds a driver aged 16 or 17 (the whole policy change goes to underwriting)", outcome: pending_uw}
+  - {id: effective_over_30_days_ahead, when: "the effective date is more than 30 days after the email's date", outcome: escalate_rule}
+  - {id: backdated_with_approval, when: "the effective date is before the email's date and the email has an approval code (UW-#####)", outcome: verified}
+  - {id: backdated_without_approval, when: "the effective date is before the email's date and there's no approval code", outcome: escalate_rule}
+---
 # SOP · Combined requests
 _Lone Star Mutual (fictional) · personal auto · draft — Dhruv to rewrite in his own words_
 

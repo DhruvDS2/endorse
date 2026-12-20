@@ -1,0 +1,9 @@
+{
+  "case_id": "sop_replace_vehicle_vin_check_digit_fails",
+  "sop": "replace_vehicle",
+  "policy_id": "LSM-7115071",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale.txt"
+  ]
+}

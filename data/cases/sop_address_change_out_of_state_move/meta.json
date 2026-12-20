@@ -1,0 +1,7 @@
+{
+  "case_id": "sop_address_change_out_of_state_move",
+  "sop": "address_change",
+  "policy_id": "LSM-1808955",
+  "faults": [],
+  "attachments": []
+}

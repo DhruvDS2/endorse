@@ -1,0 +1,34 @@
+{
+  "case_id": "sop_replace_vehicle_effective_over_30_days_ahead",
+  "should_escalate": true,
+  "escalate_reason": "effective_over_30_days_ahead",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2027-01-17",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2020, "old_make": "Mazda", "old_model": "CX-5", "new_vin": "JM3KFBCM7SE671292", "year": 2025, "make": "Mazda", "model": "CX-5", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1491 Hill Country Trl",
+    "garaging_city": "Plano",
+    "garaging_state": "TX",
+    "garaging_zip": "75023",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Denise", "last": "Kowalczyk", "suffix": "", "dob": "1980-06-04", "license_no": "20182725", "license_state": "TX", "relation": "self"},
+    {"first": "Darnell", "last": "Kowalczyk", "suffix": "", "dob": "1978-07-27", "license_no": "20463892", "license_state": "TX", "relation": "spouse"},
+    {"first": "Savannah", "last": "Kowalczyk", "suffix": "", "dob": "2008-11-13", "license_no": "25620172", "license_state": "TX", "relation": "child"},
+    {"first": "Renata", "last": "Kowalczyk", "suffix": "", "dob": "2002-07-28", "license_no": "11104486", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JM3GHY2M0LM058958", "year": 2020, "make": "Mazda", "model": "CX-5"},
+    {"vin": "5FNSCY9H9EK711647", "year": 2014, "make": "Honda", "model": "Pilot"},
+    {"vin": "2GNL730T7FS945997", "year": 2015, "make": "Chevrolet", "model": "Equinox"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

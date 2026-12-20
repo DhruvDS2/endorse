@@ -1,0 +1,30 @@
+{
+  "case_id": "sop_address_change_backdated_with_approval",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-11-29",
+  "expected_changes": [
+    {"type": "address", "street": "1520 NW 39th St", "city": "Oklahoma City", "state": "OK", "zip": "73118"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1520 NW 39th St",
+    "garaging_city": "Oklahoma City",
+    "garaging_state": "OK",
+    "garaging_zip": "73118",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Valerie", "last": "Holloway", "suffix": "", "dob": "1958-02-16", "license_no": "P207251471", "license_state": "OK", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "2T3UU0MLXNX552502", "year": 2022, "make": "Toyota", "model": "RAV4"},
+    {"vin": "1FM5WJZ70LD055452", "year": 2020, "make": "Ford", "model": "Escape"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

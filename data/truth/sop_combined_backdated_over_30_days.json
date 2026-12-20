@@ -1,0 +1,32 @@
+{
+  "case_id": "sop_combined_backdated_over_30_days",
+  "should_escalate": true,
+  "escalate_reason": "backdated_over_30_days",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-10-30",
+  "expected_changes": [
+    {"type": "address", "street": "415 Dogwood Ln", "city": "Fayetteville", "state": "AR", "zip": "72701"},
+    {"type": "add_driver", "first": "Caleb", "last": "Underhill", "suffix": "", "dob": "1997-05-20", "license_no": "938824156", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "3169 Persimmon Ave",
+    "garaging_city": "Conway",
+    "garaging_state": "AR",
+    "garaging_zip": "72034",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Isaac", "last": "Underhill", "suffix": "", "dob": "1983-05-06", "license_no": "923671365", "license_state": "AR", "relation": "self"},
+    {"first": "Grant", "last": "Lovato", "suffix": "", "dob": "2001-02-14", "license_no": "918179154", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JF2W1JE23FM062762", "year": 2015, "make": "Subaru", "model": "Forester"},
+    {"vin": "1N6W4X7Y1ML558444", "year": 2021, "make": "Nissan", "model": "Frontier"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

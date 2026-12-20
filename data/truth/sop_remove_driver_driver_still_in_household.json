@@ -1,0 +1,30 @@
+{
+  "case_id": "sop_remove_driver_driver_still_in_household",
+  "should_escalate": true,
+  "escalate_reason": "driver_still_in_household",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-21",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Beau", "last": "Yates", "reason": "stopped driving, still lives here"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "4340 Canadian River Blvd",
+    "garaging_city": "Norman",
+    "garaging_state": "OK",
+    "garaging_zip": "73072",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Raquel", "last": "Yates", "suffix": "", "dob": "1995-06-11", "license_no": "V615822807", "license_state": "OK", "relation": "self"},
+    {"first": "Beau", "last": "Yates", "suffix": "", "dob": "1999-07-11", "license_no": "K456268834", "license_state": "OK", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1GC640V32JF885544", "year": 2018, "make": "Chevrolet", "model": "Silverado 1500"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

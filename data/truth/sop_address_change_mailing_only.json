@@ -1,0 +1,29 @@
+{
+  "case_id": "sop_address_change_mailing_only",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-12-13",
+  "expected_changes": [
+    {"type": "mailing_address", "street": "2208 Arroyo Seco Rd NE", "city": "Albuquerque", "state": "NM", "zip": "87112"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "9155 Juniper Hill Ct",
+    "garaging_city": "Santa Fe",
+    "garaging_state": "NM",
+    "garaging_zip": "87507",
+    "mailing_street": "2208 Arroyo Seco Rd NE",
+    "mailing_city": "Albuquerque",
+    "mailing_state": "NM",
+    "mailing_zip": "87112"
+  },
+  "expected_drivers": [
+    {"first": "Darnell", "last": "Navarro", "suffix": "", "dob": "1982-10-24", "license_no": "082073045", "license_state": "NM", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1N6AGXESXKY818193", "year": 2019, "make": "Nissan", "model": "Frontier"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

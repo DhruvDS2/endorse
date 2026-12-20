@@ -1,0 +1,32 @@
+{
+  "case_id": "sop_add_driver_unreadable_license_no",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "review_field",
+  "expected_effective_date": "2026-12-09",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Owen", "last": "Flanagan", "suffix": "", "dob": "1988-05-28", "license_no": "003607899", "license_state": "NM", "relation": "other"}
+  ],
+  "expected_review_fields": ["changes.0.license_no"],
+  "expected_policy": {
+    "garaging_street": "3429 Camino Alto Rd",
+    "garaging_city": "Rio Rancho",
+    "garaging_state": "NM",
+    "garaging_zip": "87124",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Nolan", "last": "Flanagan", "suffix": "", "dob": "1964-08-25", "license_no": "055260974", "license_state": "NM", "relation": "self"},
+    {"first": "Priscilla", "last": "Wainwright", "suffix": "", "dob": "1963-04-09", "license_no": "034848446", "license_state": "NM", "relation": "spouse"},
+    {"first": "Rafael", "last": "Flanagan", "suffix": "", "dob": "2006-01-13", "license_no": "015894675", "license_state": "NM", "relation": "child"},
+    {"first": "Owen", "last": "Flanagan", "suffix": "", "dob": "1988-05-28", "license_no": "003607899", "license_state": "NM", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1GN5LJ9C8LX583288", "year": 2020, "make": "Chevrolet", "model": "Tahoe"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

@@ -1,0 +1,30 @@
+{
+  "case_id": "sop_replace_vehicle_vin_not_17_chars",
+  "should_escalate": true,
+  "escalate_reason": "vin_not_17_chars",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-12-13",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2019, "old_make": "Toyota", "old_model": "Camry", "new_vin": "1FMCU9G67RE79444", "year": 2024, "make": "Ford", "model": "Escape", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "4417 Pecan Hollow Dr",
+    "garaging_city": "Round Rock",
+    "garaging_state": "TX",
+    "garaging_zip": "78664",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Dana", "last": "Whitcombe", "suffix": "", "dob": "1984-03-12", "license_no": "31847726", "license_state": "TX", "relation": "self"},
+    {"first": "Elliot", "last": "Whitcombe", "suffix": "", "dob": "1982-11-05", "license_no": "27610493", "license_state": "TX", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "4T1B11HKXKU7F0042", "year": 2019, "make": "Toyota", "model": "Camry"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

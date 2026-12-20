@@ -1,0 +1,32 @@
+{
+  "case_id": "sop_add_driver_youthful_driver_under_21",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-12-12",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Maya", "last": "Delgado", "suffix": "", "dob": "2007-06-27", "license_no": "004337023", "license_state": "LA", "relation": "child"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "3696 Levee Way",
+    "garaging_city": "New Orleans",
+    "garaging_state": "LA",
+    "garaging_zip": "70122",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Felicia", "last": "Delgado", "suffix": "", "dob": "1972-10-26", "license_no": "008810506", "license_state": "LA", "relation": "self"},
+    {"first": "Brent", "last": "Delgado", "suffix": "", "dob": "1974-07-30", "license_no": "008235303", "license_state": "LA", "relation": "spouse"},
+    {"first": "Celeste", "last": "Delgado", "suffix": "", "dob": "2003-06-20", "license_no": "001338627", "license_state": "LA", "relation": "child"},
+    {"first": "Maya", "last": "Delgado", "suffix": "", "dob": "2007-06-27", "license_no": "004337023", "license_state": "LA", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1GNRXSRZXRU686819", "year": 2024, "make": "Chevrolet", "model": "Tahoe"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}
