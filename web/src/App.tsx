@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { CaseRow, Mode, RunRow, useFetch } from "./api";
 import { Origin, ShellContext } from "./shell";
-import { returning, rowButton } from "./grow";
+import { releaseScroll, returning, rowButton } from "./grow";
 import Inbox from "./pages/Inbox";
 import CaseView from "./pages/CaseView";
 import Overview from "./pages/Overview";
@@ -154,7 +154,7 @@ export default function App() {
   }, [pathname, held]);
 
   useLayoutEffect(() => {
-    if (!origin) history.scrollRestoration = "auto";
+    if (!origin) releaseScroll();
   }, [origin]);
 
   const setSource = (m: Mode, r: string) => setParams(m === "eval" ? (r ? { mode: m, run: r } : { mode: m }) : {});

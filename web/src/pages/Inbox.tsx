@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useShell } from "../shell";
-import { reduced } from "../grow";
+import { holdScroll, reduced } from "../grow";
 import { ErrorState, Skeleton, StatusPill, formatTime } from "../components/bits";
 
 const CHIPS = [
@@ -17,8 +17,7 @@ export default function Inbox({ under }: { under: boolean }) {
   const navigate = useNavigate();
   const open = (id: string) => {
     if (!reduced()) {
-      // The case view puts the inbox back at this scroll itself when it closes.
-      history.scrollRestoration = "manual";
+      holdScroll();
       setOrigin({ id, scroll: scrollY, suffix });
     }
     navigate(`/cases/${id}${suffix}`);

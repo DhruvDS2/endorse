@@ -1,5 +1,5 @@
 * { box-sizing: border-box; }
-html { scrollbar-gutter: stable; }
+html:has(.case-sheet, tr[data-case]) { scrollbar-gutter: stable; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; }
 a { color: var(--text); text-decoration: none; }
 a:hover { color: #3f6212; }
@@ -21,9 +21,8 @@ button { cursor: pointer; }
 .stage { position: relative; display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
 .under { position: absolute; top: 0; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
 [data-grow] .under { position: static; height: auto; overflow: visible; visibility: visible; }
-.case-sheet { padding: 20px; min-width: 0; }
+.case-sheet { min-width: 0; border-radius: var(--radius); }
 .case-body { display: flex; flex-direction: column; gap: var(--gap); }
-.case-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .stack { display: flex; flex-direction: column; gap: var(--gap); }
 .stack.tight { gap: 4px; }
 .card, .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
@@ -180,7 +179,7 @@ select.chip-box, .chip-box select { border: 0; background: transparent; }
   .nav a { white-space: nowrap; }
   .nav.foot { display: none; }
   .fields { grid-template-columns: 80px minmax(0, 1fr) 44px; }
-  .panel, .case-sheet { padding: 16px; }
+  .panel { padding: 16px; }
   .step { gap: 10px; }
   .time { width: 56px; }
 }

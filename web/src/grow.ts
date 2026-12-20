@@ -8,6 +8,19 @@ type Box = { top: number; left: number; width: number; height: number };
 const root = document.documentElement;
 
 export const returning = { id: "" };
+let restoration: ScrollRestoration | null = null;
+
+// While a case is open from the inbox, the app puts the inbox scroll back itself, so the browser must not.
+export function holdScroll() {
+  restoration ??= history.scrollRestoration;
+  history.scrollRestoration = "manual";
+}
+
+export function releaseScroll() {
+  if (restoration) history.scrollRestoration = restoration;
+  restoration = null;
+}
+
 export const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const rowButton = (id: string) => document.querySelector<HTMLElement>(`tr[data-case="${CSS.escape(id)}"] button`);
 
@@ -37,11 +50,13 @@ function unpin(sheet: HTMLElement, body: HTMLElement) {
 }
 
 // Move the sheet from one box to another. The body is held still at `anchor` while the sheet's edges move.
+// The sheet is a white card only while it moves: it tints in over the first 100ms and out over the last 100ms.
 function morph(sheet: HTMLElement, body: HTMLElement, from: Box, to: Box, anchor: Box, open: boolean) {
-  const easing = getComputedStyle(root).getPropertyValue("--ease-out").trim();
-  const cs = getComputedStyle(sheet);
-  const solid = { backgroundColor: cs.backgroundColor, borderColor: cs.borderTopColor };
-  const clear = { backgroundColor: "transparent", borderColor: "transparent" };
+  const css = getComputedStyle(root);
+  const easing = css.getPropertyValue("--ease-out").trim();
+  const solid = { backgroundColor: css.getPropertyValue("--card").trim(), boxShadow: `inset 0 0 0 1px ${css.getPropertyValue("--border").trim()}` };
+  const clear = { backgroundColor: "transparent", boxShadow: "inset 0 0 0 1px transparent" };
+  const tint = (duration: number) => sheet.animate([clear, { ...solid, offset: 100 / duration }, { ...solid, offset: 1 - 100 / duration }, clear], { duration, fill: "backwards" });
   const box = (b: Box, radius: number) => ({ top: `${b.top}px`, left: `${b.left}px`, width: `${b.width}px`, height: `${b.height}px`, borderRadius: `${radius}px` });
   const shift = (b: Box) => ({ top: `${anchor.top - b.top}px`, left: `${anchor.left - b.left}px` });
   const time = (duration: number, delay = 0) => ({ duration, delay, easing, fill: "both" as const });
@@ -49,14 +64,14 @@ function morph(sheet: HTMLElement, body: HTMLElement, from: Box, to: Box, anchor
     ? [
         sheet.animate([box(from, 12), box(to, 16)], time(260)),
         body.animate([shift(from), shift(to)], time(260)),
-        sheet.animate([clear, solid], time(100)),
+        tint(300),
         body.animate({ opacity: [0, 1] }, time(160, 110)),
         body.animate({ transform: ["translateY(6px)", "none"] }, time(240, 110)),
       ]
     : [
         sheet.animate([box(from, 16), box(to, 12)], time(260)),
         body.animate([shift(from), shift(to)], time(260)),
-        sheet.animate([solid, clear], time(100, 160)),
+        tint(260),
         body.animate({ opacity: [1, 0] }, time(110)),
         body.animate({ transform: ["none", "translateY(6px)"] }, time(160)),
       ];
@@ -93,7 +108,7 @@ export function useGrow(id: string) {
     const to = { top, left: area.left, width: area.width, height: innerHeight - top };
     anims.current = morph(s, b, row, to, to, true);
     anims.current[0].onfinish = () => {
-      anims.current.slice(0, 3).forEach((a) => a.cancel());
+      anims.current.slice(0, 2).forEach((a) => a.cancel());
       anims.current = [];
       unpin(s, b);
       s.style.minHeight = `${to.height}px`;
@@ -121,7 +136,7 @@ export function useGrow(id: string) {
     const r = s.getBoundingClientRect();
     const top = Math.max(r.top, 0);
     const from = { top, left: r.left, width: r.width, height: Math.min(r.bottom, innerHeight) - top };
-    b.getAnimations().forEach((a) => a.cancel());
+    [s, b].forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
     pin(s, b);
     scrollTo(0, origin.scroll);
     const row = rowBox(id);

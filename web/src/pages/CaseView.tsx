@@ -232,21 +232,28 @@ export default function CaseView() {
     send("approve");
   };
 
-  const frame = (children: React.ReactNode) => (
-    <section ref={sheet} className={`card case-sheet${grown ? "" : " grow"}`} aria-live="polite">
-      <div ref={body} className="case-body">
-        <div className="case-bar">
-          <button ref={back} className="btn small" onClick={close}><span aria-hidden="true">←</span> Back</button>
-          <span className="crumb">Inbox / Case <span className="mono">{id}</span></span>
-        </div>
+  const frame = (head: React.ReactNode, actions: React.ReactNode, children: React.ReactNode) => (
+    <section ref={sheet} className="case-sheet" aria-live="polite">
+      <div ref={body} className={`case-body${grown ? "" : " enter"}`}>
+        <header className="case-head">
+          <div className="stack tight">
+            <div className="crumb">
+              <button ref={back} className="row-link" aria-label="Back to Inbox" onClick={close}>Inbox</button> / Case <span className="mono">{id}</span>
+            </div>
+            {head}
+          </div>
+          {actions}
+        </header>
         {children}
       </div>
     </section>
   );
 
-  if (detail.loading && !d) return frame(<Skeleton />);
+  if (detail.loading && !d) return frame(null, null, <Skeleton />);
   if (detail.error || !d) {
     return frame(
+      null,
+      null,
       <div className="card panel" role="alert">
         <h2>Could not load case {id}</h2>
         <p className="muted">{detail.error || "Unknown error"}</p>
@@ -275,20 +282,18 @@ export default function CaseView() {
 
   return frame(
     <>
-      <header className="case-head">
-        <div className="stack tight">
-          <h1>{d.title}</h1>
-          <div className="muted">
-            Policy <span className="mono">{d.policy_id || "–"}</span>
-            {received && <> · received {received}</>}
-            {mode === "eval" && <> · eval run {d.run?.id ?? run}</>}
-          </div>
-        </div>
-        <div className="actions">
-          <button className="btn" onClick={() => send("reject")} disabled={busy || d.review?.state === "rejected"}>Reject</button>
-          <a className="btn" href={`${PANEL_URL}/policy/${d.policy_id}`} target="_blank" rel="noreferrer">Open in PolicyDesk</a>
-        </div>
-      </header>
+      <h1>{d.title}</h1>
+      <div className="muted">
+        Policy <span className="mono">{d.policy_id || "–"}</span>
+        {received && <> · received {received}</>}
+        {mode === "eval" && <> · eval run {d.run?.id ?? run}</>}
+      </div>
+    </>,
+    <div className="actions">
+      <button className="btn" onClick={() => send("reject")} disabled={busy || d.review?.state === "rejected"}>Reject</button>
+      <a className="btn" href={`${PANEL_URL}/policy/${d.policy_id}`} target="_blank" rel="noreferrer">Open in PolicyDesk</a>
+    </div>,
+    <>
       {problem && <p className="state error" role="alert">{problem}</p>}
 
       <div className="stats">
