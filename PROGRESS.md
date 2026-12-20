@@ -12,3 +12,4 @@
 | 2026-12-19 | W1 scorer fix | done | #7 | free-text remove reason not scored in intake. Suite on next: 260 passed in ~8s; C-0001 accuracy 1/1, duplicates 0. Live intake run parked (paid) |
 | 2026-12-19 | L5 prep | done | #8 | C7 agent entrypoint contract; intake CLI loads .env |
 | 2026-12-19 | intake live run (dev) | reported | – | 20 dev cases, claude-sonnet-5-5: field accuracy 147/156, confident errors 0, review recall 2/2, $0.22 total. 12/20 cases flagged for review vs 2 expected (5 correct-but-low-confidence, 6 old vehicle given by year/make/model, which C4 can't express) |
+| 2026-12-19 | L5 eval runner + scorer | done | #9 | --agent/--model/--faults/--split/--workers/--compare, fresh DB + panel per run, child-process timeouts, every EVALS.md metric, results/*.json + .md. Scripted C-0001 × 5 faults: none pass, false_fail accurate but not completed, slow/popup/timeout fail (no recovery; scripted has a 10s click timeout). Suite 284 passed |
