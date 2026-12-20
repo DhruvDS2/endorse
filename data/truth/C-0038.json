@@ -12,11 +12,15 @@
     "garaging_street": "110 Sugar Mill Dr",
     "garaging_city": "Youngsville",
     "garaging_state": "LA",
-    "garaging_zip": "70592"
+    "garaging_zip": "70592",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Mateo", "last": "Arceneaux", "dob": "1980-03-19", "license_no": "004530625", "license_state": "LA", "relation": "self"},
-    {"first": "Renata", "last": "Upshaw", "dob": "1975-11-15", "license_no": "009318945", "license_state": "LA", "relation": "spouse"}
+    {"first": "Mateo", "last": "Arceneaux", "suffix": "", "dob": "1980-03-19", "license_no": "004530625", "license_state": "LA", "relation": "self"},
+    {"first": "Renata", "last": "Upshaw", "suffix": "", "dob": "1975-11-15", "license_no": "009318945", "license_state": "LA", "relation": "spouse"}
   ],
   "expected_vehicles": [
     {"vin": "1N6E5R0HXFF134566", "year": 2015, "make": "Nissan", "model": "Frontier"},

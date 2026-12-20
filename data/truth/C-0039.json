@@ -12,12 +12,16 @@
     "garaging_street": "178 Redbud St",
     "garaging_city": "Oklahoma City",
     "garaging_state": "OK",
-    "garaging_zip": "73120"
+    "garaging_zip": "73120",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Priscilla", "last": "Iverson", "dob": "1962-11-22", "license_no": "L713591391", "license_state": "OK", "relation": "self"},
-    {"first": "Rafael", "last": "Iverson", "dob": "1962-01-02", "license_no": "J958836104", "license_state": "OK", "relation": "spouse"},
-    {"first": "Denise", "last": "Iverson", "dob": "2002-09-05", "license_no": "P496960645", "license_state": "OK", "relation": "child"}
+    {"first": "Priscilla", "last": "Iverson", "suffix": "", "dob": "1962-11-22", "license_no": "L713591391", "license_state": "OK", "relation": "self"},
+    {"first": "Rafael", "last": "Iverson", "suffix": "", "dob": "1962-01-02", "license_no": "J958836104", "license_state": "OK", "relation": "spouse"},
+    {"first": "Denise", "last": "Iverson", "suffix": "", "dob": "2002-09-05", "license_no": "P496960645", "license_state": "OK", "relation": "child"}
   ],
   "expected_vehicles": [
     {"vin": "1G1W5S895EB964785", "year": 2014, "make": "Chevrolet", "model": "Malibu"},

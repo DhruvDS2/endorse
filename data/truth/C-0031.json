@@ -13,11 +13,15 @@
     "garaging_street": "1934 Ridgeway Ct",
     "garaging_city": "Fayetteville",
     "garaging_state": "AR",
-    "garaging_zip": "72703"
+    "garaging_zip": "72703",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Bethany", "last": "Villarreal", "dob": "1981-11-13", "license_no": "966200759", "license_state": "AR", "relation": "self"},
-    {"first": "Priscilla", "last": "Delgado", "dob": "2001-11-15", "license_no": "968214208", "license_state": "AR", "relation": "other"}
+    {"first": "Bethany", "last": "Villarreal", "suffix": "", "dob": "1981-11-13", "license_no": "966200759", "license_state": "AR", "relation": "self"},
+    {"first": "Priscilla", "last": "Delgado", "suffix": "", "dob": "2001-11-15", "license_no": "968214208", "license_state": "AR", "relation": "other"}
   ],
   "expected_vehicles": [
     {"vin": "5YJPW6K50PP679220", "year": 2023, "make": "Tesla", "model": "Model 3"},

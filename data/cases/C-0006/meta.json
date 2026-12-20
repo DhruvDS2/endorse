@@ -3,5 +3,7 @@
   "sop": "replace_vehicle",
   "policy_id": "LSM-6167798",
   "faults": [],
-  "attachments": []
+  "attachments": [
+    "bill_of_sale_honda.png"
+  ]
 }

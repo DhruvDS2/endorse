@@ -1,0 +1,32 @@
+{
+  "case_id": "C-0051",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "expected_effective_date": "2026-12-17",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Beau", "last": "Landry", "suffix": "III", "dob": "2002-09-30", "license_no": "004718263", "license_state": "LA", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "3155 Azalea Cir",
+    "garaging_city": "Metairie",
+    "garaging_state": "LA",
+    "garaging_zip": "70005",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Grant", "last": "Rasmussen", "suffix": "", "dob": "1968-05-07", "license_no": "003026900", "license_state": "LA", "relation": "self"},
+    {"first": "Gideon", "last": "Ellsworth", "suffix": "", "dob": "2001-02-16", "license_no": "000282429", "license_state": "LA", "relation": "other"},
+    {"first": "Beau", "last": "Landry", "suffix": "III", "dob": "2002-09-30", "license_no": "004718263", "license_state": "LA", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5J6X1V938LN373682", "year": 2020, "make": "Honda", "model": "CR-V"},
+    {"vin": "5FNJJUK1XRM568774", "year": 2024, "make": "Honda", "model": "Pilot"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

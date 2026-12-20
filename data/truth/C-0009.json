@@ -12,10 +12,14 @@
     "garaging_street": "2964 Wheatfield Cir",
     "garaging_city": "Oklahoma City",
     "garaging_state": "OK",
-    "garaging_zip": "73118"
+    "garaging_zip": "73118",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Valerie", "last": "Holloway", "dob": "1958-02-16", "license_no": "P207251471", "license_state": "OK", "relation": "self"}
+    {"first": "Valerie", "last": "Holloway", "suffix": "", "dob": "1958-02-16", "license_no": "P207251471", "license_state": "OK", "relation": "self"}
   ],
   "expected_vehicles": [
     {"vin": "2T3UU0MLXNX552502", "year": 2022, "make": "Toyota", "model": "RAV4"},

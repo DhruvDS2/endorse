@@ -12,10 +12,14 @@
     "garaging_street": "1128 Ridgecrest Pl",
     "garaging_city": "Rogers",
     "garaging_state": "AR",
-    "garaging_zip": "72756"
+    "garaging_zip": "72756",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Brianna", "last": "Stroud", "dob": "1962-12-01", "license_no": "985166180", "license_state": "AR", "relation": "self"}
+    {"first": "Brianna", "last": "Stroud", "suffix": "", "dob": "1962-12-01", "license_no": "985166180", "license_state": "AR", "relation": "self"}
   ],
   "expected_vehicles": [
     {"vin": "1C470NYSXNV943363", "year": 2022, "make": "Jeep", "model": "Grand Cherokee"},

@@ -12,11 +12,15 @@
     "garaging_street": "18 Pebble Creek Cv",
     "garaging_city": "Little Rock",
     "garaging_state": "AR",
-    "garaging_zip": "72223"
+    "garaging_zip": "72223",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Isaac", "last": "Underhill", "dob": "1983-05-06", "license_no": "923671365", "license_state": "AR", "relation": "self"},
-    {"first": "Grant", "last": "Lovato", "dob": "2001-02-14", "license_no": "918179154", "license_state": "AR", "relation": "other"}
+    {"first": "Isaac", "last": "Underhill", "suffix": "", "dob": "1983-05-06", "license_no": "923671365", "license_state": "AR", "relation": "self"},
+    {"first": "Grant", "last": "Lovato", "suffix": "", "dob": "2001-02-14", "license_no": "918179154", "license_state": "AR", "relation": "other"}
   ],
   "expected_vehicles": [
     {"vin": "JF2W1JE23FM062762", "year": 2015, "make": "Subaru", "model": "Forester"},

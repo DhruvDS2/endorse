@@ -12,12 +12,16 @@
     "garaging_street": "5296 Red Bud Cir",
     "garaging_city": "Austin",
     "garaging_state": "TX",
-    "garaging_zip": "78745"
+    "garaging_zip": "78745",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Natalie", "last": "Whitfield", "dob": "1980-11-26", "license_no": "37952579", "license_state": "TX", "relation": "self"},
-    {"first": "Preston", "last": "Whitfield", "dob": "1980-04-28", "license_no": "49488657", "license_state": "TX", "relation": "spouse"},
-    {"first": "Travis", "last": "Whitfield", "dob": "2004-05-11", "license_no": "19672241", "license_state": "TX", "relation": "child"}
+    {"first": "Natalie", "last": "Whitfield", "suffix": "", "dob": "1980-11-26", "license_no": "37952579", "license_state": "TX", "relation": "self"},
+    {"first": "Preston", "last": "Whitfield", "suffix": "", "dob": "1980-04-28", "license_no": "49488657", "license_state": "TX", "relation": "spouse"},
+    {"first": "Travis", "last": "Whitfield", "suffix": "", "dob": "2004-05-11", "license_no": "19672241", "license_state": "TX", "relation": "child"}
   ],
   "expected_vehicles": [
     {"vin": "2HG2W4DC1KK918149", "year": 2019, "make": "Honda", "model": "Civic"}

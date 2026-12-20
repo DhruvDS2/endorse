@@ -1,0 +1,32 @@
+{
+  "case_id": "C-0046",
+  "should_escalate": true,
+  "escalate_reason": "backdated_without_approval",
+  "expected_outcome": "escalate_rule",
+  "expected_effective_date": "2026-11-28",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Kendra", "last": "Kowalczyk", "reason": "moved out, has her own policy"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "9429 Chamisa Pl",
+    "garaging_city": "Albuquerque",
+    "garaging_state": "NM",
+    "garaging_zip": "87112",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Heather", "last": "Kowalczyk", "suffix": "", "dob": "1965-10-01", "license_no": "078950547", "license_state": "NM", "relation": "self"},
+    {"first": "Clint", "last": "Jaramillo", "suffix": "", "dob": "1970-09-10", "license_no": "037683152", "license_state": "NM", "relation": "spouse"},
+    {"first": "Kendra", "last": "Kowalczyk", "suffix": "", "dob": "2005-07-25", "license_no": "010490535", "license_state": "NM", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5XY2U7W23FP942044", "year": 2015, "make": "Kia", "model": "Sorento"},
+    {"vin": "3KPRKGHE6MC274712", "year": 2021, "make": "Kia", "model": "Forte"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

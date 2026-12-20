@@ -10,7 +10,11 @@
     "garaging_street": "",
     "garaging_city": "",
     "garaging_state": "",
-    "garaging_zip": ""
+    "garaging_zip": "",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [],
   "expected_vehicles": [],

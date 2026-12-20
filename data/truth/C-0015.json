@@ -13,11 +13,15 @@
     "garaging_street": "8628 Red Bud Way",
     "garaging_city": "Waco",
     "garaging_state": "TX",
-    "garaging_zip": "76712"
+    "garaging_zip": "76712",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [
-    {"first": "Garrett", "last": "Vance", "dob": "1991-03-29", "license_no": "46917554", "license_state": "TX", "relation": "self"},
-    {"first": "Leticia", "last": "Vance", "dob": "1985-04-15", "license_no": "47800478", "license_state": "TX", "relation": "spouse"}
+    {"first": "Garrett", "last": "Vance", "suffix": "", "dob": "1991-03-29", "license_no": "46917554", "license_state": "TX", "relation": "self"},
+    {"first": "Leticia", "last": "Vance", "suffix": "", "dob": "1985-04-15", "license_no": "47800478", "license_state": "TX", "relation": "spouse"}
   ],
   "expected_vehicles": [
     {"vin": "3KPHCW651RD235680", "year": 2024, "make": "Kia", "model": "Forte"},
