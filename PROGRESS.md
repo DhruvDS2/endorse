@@ -31,3 +31,51 @@
 | 2026-12-19 | Wave 3 done | ready | – | make test 869 passed; `make eval ARGS="--set original --k 1"` runs all 40 end to end (scripted: 1/40, others "no scripted request"); check-attribution empty |
 | 2026-12-20 | agent first runs | reported | – | Dhruv's agent/ (models, loop, verify, recover, planner, baseline). models.py switched to tool_choice auto + one nudge (Dhruv-approved one-time edit). C-0001 + C-0007 × 6 faults, k=1: 12/12 pass, 0 duplicates, 0 wrong-policy writes; $0.05–0.15 and 32–67s per run |
 | 2026-12-20 | intake fixes | done | #29, #30 | add/remove driver names no longer land in name-correction fields; notes are facts only; a stated relationship mapped to "other" isn't rated uncertain. Dev intake (32 cases, before #30): 278/281 fields, 0 confident errors, review recall 3/3 |
+| 2026-12-20 | agent v1 | done | #31 | Dhruv's models, planner, loop, verify, recover, baseline committed. Reviewer integrity check: nothing in agent/ reads truth or the panel DB; the password never reaches traces |
+| 2026-12-20 | agent v1 rerun, one worker | reported | – | 8 GB Mac ran out of memory at 4 workers, so `--workers 1`. Sonnet 5.5, C-0001 + C-0007: no faults 2/2, six faults 12/12, 0 duplicates, 0 wrong-policy writes, $1.13 total, 25–54s per run (slowest under timeout and false_success) |
+| 2026-12-20 | eval spend cap | done | #32 | `--max-spend` (default SPEND_CAP_USD) caps the whole run, not just each process: no new runs once intake + run cost reaches it, recorded in results; exit 1 |
+| 2026-12-20 | UI row grow | done | #33 | Inbox row grows into the case view (260ms), Back / Esc reverse into the row, focus follows; landed page matches the mock to 0px; deep links fade; reduced motion off |
+| 2026-12-20 | UI case tabs | done | #34 | Email · Request · Agent run · Policy tabs, lime pill 280ms, arrow / Home / End keys, panel rise 240ms, no exit animation; every mock section kept; no sideways scroll at 375px |
+| 2026-12-20 | agent v1+ + docs | done | this PR | Dhruv's v1+ split: Endorse (loop.py) grades the Writer; Reader, Writer, Judge, trace added (V1_PLUS.md). Imports, C7 signature, tool_choice auto and baseline imports checked; make test 870 passed. No live run yet. All docs updated; editor-mangled docs restored |
+
+## Ideas to expand
+
+Everything raised while building, roughly in the order it would pay off. Nothing here is started.
+
+### Prove what's built
+- **First live v1+ run:** C-0001 + C-0007 × 6 faults, k=1, `--workers 1` (about $1.13, as for v1). Then the 32 dev cases at fault `none` to size cost before anything bigger.
+- **Full eval per EVALS.md:** baseline + Endorse on Sonnet 5.5, 63 cases × 6 faults × k=3, plus Haiku and Opus on the original 40. About $150–200 and hours; `--max-spend` now stops it at the cap. Then `/eval-report` fills the README results table (still "–").
+- **Baseline vs Endorse headline:** the comparison that matters is duplicates and wrong writes under false_fail / false_success. Run the baseline on the same 2 cases × 6 faults first (cheap) to see the gap.
+- **v1+ metrics:** Writer first-try accuracy, Endorse catches, Judge catches, Judge false alarms (EVALS.md).
+
+### Agent (Dhruv's files)
+- `agent/planner.py:172`: `max_tokens=600` is the likely cause of a one-off "model gave no decision". Raise it.
+- The planner passes `state` but not `today` to `rules.retrieve()`, so date-bound manual sections can't be ranked by date.
+- The decide event's `reason` can come back empty. Require one sentence.
+- Rewrite the 5 SOPs in your own words. `sops/add_driver.md` step 2 still says "escalate" where field review is the decided behaviour (DECISIONS.md).
+- LLM explanation after a mismatch: plain words for the reviewer on what went wrong. It explains, never approves; the diff stays code.
+
+### Intake
+- **Two readers for images:** cross-check the license number / VIN / bill of sale with a second reader. Tesseract is free and local (needs `brew install tesseract` + `pytesseract`); a second vision call costs about $0.01 per case with no install. Agree → confident; disagree → human review. Targets both needless reviews and confident misreads on blurry photos.
+- **Needless reviews:** dev intake sends 13/32 cases to review against 3 expected (16 needless field flags). Most are correct values the model rates 0.6–0.8 (relation, old vehicle VIN / make). The two-reader check and per-field calibration would cut these.
+
+### Retrieval
+- recall@3 is 6/6 but easy: queries include the state name and a hard-coded value band, and BM25 alone also gets 6/6. Add paraphrased queries without the state, distractor sections and near-duplicate rules, then report BM25 vs hybrid separately.
+
+### Wave 4 (V1_PLUS.md)
+- **A. PolicyDesk Terminal:** canvas-drawn 80×24 green screen, F-key flow, same DB and rules (mock first).
+- **B. Vision eyes:** screenshot → computer-use tool → click / type / key; Reader and Writer can use either eyes.
+- **C. Vision read-back:** read the screen into fields twice, trust only if both agree; the Judge keeps its code diff.
+- **D. Evals:** `--mode text|vision --system web|terminal`; accuracy, duplicates, $/case and time per mode, plus the v1+ catch rates.
+
+### Dashboard
+- L7 pre-ship: the 5 preship-* agents per TASKS.md (design, states, mobile, real user, launch).
+- Policies and Settings pages (v2, no mock yet).
+- The README demo GIF is still "todo".
+- `scrollbar-gutter` on the inbox and case view is unproven with classic (non-overlay) scrollbars; check on a mouse-and-scrollbar setup.
+
+### Repo and tooling
+- Add deny rules for `agent/reader.py`, `writer.py`, `judge.py` and `trace.py` to `.claude/settings.json`, like the other six protected files.
+- `make check-attribution` always exits 0; make it fail when it prints anything so it can't be misread as clean.
+- `--max-spend`'s default needs `.env` loaded, which happens only via `python -m evals.run`; a caller of `main()` falls back to $5.
+- Merge `next` → `main` once Dhruv approves.

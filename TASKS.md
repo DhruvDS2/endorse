@@ -1,5 +1,7 @@
 # Tasks
 
+Wave 4 (v1+): lanes A–D in V1_PLUS.md, after text-mode evals pass.
+
 Built with the `systems-build` skill. **Orchestrator:** Opus 5.5 (main Claude Code session). **Workers:** subagents in `.claude/agents/`.
 Every lane follows RULES.md (worktree → PR into `next` → reviewer APPROVE → merge → clean up).
 
@@ -54,6 +56,14 @@ Step 0 (orchestrator, on `next`): contracts C1/C4/C8, `expected_outcome` in trut
 5. `agent/recover.py`: one fault at a time — popup → timeout → false_fail → slow → stale.
 6. `agent/planner.py`: SOP + request → steps + expected end state.
 7. Swap `scripted_agent` for your loop in the eval runner. Run evals, fix, report.
+
+Status (Dec 20): 2–7 done. v1 (#31) passed C-0001 + C-0007 × 6 faults, 14/14. v1+ split the loop into Endorse / Reader / Writer / Judge (`V1_PLUS.md`); its first live run is next. 1 (SOP rewrite) is still open.
+
+## UI polish (Dec 20, done)
+| Lane | PR | What |
+|---|---|---|
+| Row grow | #33 | Inbox row grows into the case view (260ms), Back / Esc reverse into the row, focus follows |
+| Case tabs | #34 | Email · Request · Agent run · Policy tabs, lime pill slides under the active tab, arrow / Home / End keys |
 
 ## L7 · Pre-ship prompt
 ```

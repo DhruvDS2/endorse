@@ -12,7 +12,8 @@ from playwright.sync_api import sync_playwright
 from contracts.agent import Outcome
 
 from agent import recover
-from agent.loop import MAX_STEPS, TOOLS, Trace, act, observe, tool
+from agent.trace import Trace
+from agent.writer import MAX_STEPS, TOOLS, act, observe, tool
 from agent.models import Claude
 
 BASE_TOOLS = [t for t in TOOLS if t["name"] not in ("bind", "escalate")] + [

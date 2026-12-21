@@ -1,12 +1,16 @@
 # agent/ — Dhruv's hand-written core (protected)
 
-No subagent edits these files.
+No subagent edits these files. Roles and the v1+ plan: `V1_PLUS.md`.
 
 | File | Job |
 |---|---|
-| `models.py` | `complete(messages, tools)` → tool calls. Anthropic adapter; interface stays model-agnostic. |
-| `loop.py` | observe (accessibility tree) → model picks one tool → Playwright acts → trace event |
-| `baseline.py` | frozen copy of loop v0 (no pre-check, no read-back, no recovery) |
-| `verify.py` | snapshot · pre-check · fresh-session read-back · diff vs expected |
-| `recover.py` | popup → timeout → false_fail → slow → stale, one at a time |
-| `planner.py` | SOP + ChangeRequest → ordered steps + expected end state |
+| `loop.py` | Endorse, the boss: runs the case, grades the Writer, recovers |
+| `reader.py` | Reader: old fields, rules decision, plan (old -> new) |
+| `writer.py` | Writer: makes the change in PolicyDesk |
+| `judge.py` | Judge: independent audit of Endorse's answer |
+| `planner.py` | rules, SOP decision, goals |
+| `verify.py` | read policy, predict, diff |
+| `recover.py` | fault handling |
+| `models.py` | Claude adapter |
+| `trace.py` | trace logging |
+| `baseline.py` | naive v0 to compare against |

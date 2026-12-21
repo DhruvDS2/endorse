@@ -42,6 +42,14 @@
 - Endorse on Haiku 5.5 and Opus 5.5: the 40 original cases, fault `none`, k=1.
 - Scripted agent: pipeline sanity check only.
 
+## Spend and memory
+- `evals/run.py --max-spend` (default `SPEND_CAP_USD`, else $5) caps the **whole run**: intake cost plus each finished run's cost. At the cap it starts no new runs (runs in flight finish), records `stopped_at_spend_cap` in the results config and exits 1. `SPEND_CAP_USD` also still caps each agent process and each intake call.
+- Paid agents print the planned run count first. Size it before a big run: cases × faults × k × models.
+- On the 8 GB Mac use `--workers 1`; four browsers plus the servers ran out of memory.
+
+## v1+ metrics (Wave 4, `V1_PLUS.md`)
+Writer first-try accuracy · Endorse catches (Writer mistakes fixed or escalated) · Judge catches (Endorse answers the Judge failed) · Judge false alarms (Judge FAIL on a case truth marks correct). The Judge is part of the agent and never reads truth; these are scored by `evals/score.py` like everything else.
+
 ## Determinism
 - The panel's "today" comes from env `PANEL_TODAY` (ISO date). The runner sets it to the case email's date, so date rules (30-day window, backdating) don't drift with the calendar.
 - Seeded faults; fresh DB per run.

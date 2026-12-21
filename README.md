@@ -13,17 +13,22 @@ customer email + attachments
 intake  (LLM extract → ChangeRequest + confidence per field)
    │            └── below 0.85 / missing ──► review queue
    ▼
-SOP planner  (SOP text + request → ordered steps + expected end state)
+Reader  (opens the policy, records old fields, code gates + SOP / servicing-manual decision → plan: old → new)
+   │            └── rule blocks the case ──► escalate, change nothing
+   ▼
+Writer  (Playwright + model tools on PolicyDesk 2004, stages the change, calls bind)
+   │         ◄── Fault lab: slow, popup, timeout, false_fail, false_success, stale
+   ▼
+Endorse (boss: code presses Bind & Issue, fresh-session read-back, diff vs plan → done / close draft / retry once / escalate)
    │
    ▼
-agent loop  (Playwright + model tools) on PolicyDesk 2004  ◄── Fault lab: slow, popup, timeout, false-fail save, stale
-   │  per write: snapshot → pre-check → act → fresh-session read-back → diff
-   ▼
-verifier ── mismatch ──► recover once / escalate
+Judge   (own login, own read-back, code checks; FAIL → human, UNSURE → flag)
    │
    ▼
 closed case + trace
 ```
+
+Roles and the next steps (terminal UI, vision): `V1_PLUS.md`.
 
 ## Results
 
@@ -36,6 +41,8 @@ closed case + trace
 
 _Filled in by `make eval`. Every run is reported, including bad ones._
 
+Early check, not the full eval (Dec 20, Endorse v1 · Sonnet 5.5, dev cases C-0001 + C-0007 × 6 faults, k=1, one worker): 14/14 pass, 0 duplicate writes, 0 wrong-policy writes, $1.13 total, 25–54s per run. The v1+ agent (Reader / Writer / Judge) hasn't had a live run yet.
+
 ## Run
 
 ```
@@ -44,7 +51,8 @@ make setup              # python deps, playwright browsers, git hooks
 make panel              # PolicyDesk 2004 (legacy panel) on :8001
 make api                # Endorse backend on :8002
 make web                # dashboard on :5173
-make eval               # full eval → results/
+make eval               # full eval → results/ (stops at --max-spend, default SPEND_CAP_USD)
+make eval ARGS="--agent endorse --cases C-0001,C-0007 --k 1 --workers 1"   # small paid check
 make test
 ```
 
@@ -53,12 +61,15 @@ make test
 | Path | What |
 |---|---|
 | `panel/` | PolicyDesk 2004, the fake legacy admin panel + rating + Fault lab |
-| `agent/` | the agent loop, verifier, recovery, planner, model client (hand-written) |
+| `agent/` | Endorse, Reader, Writer, Judge, planner, verifier, recovery, model client, baseline (hand-written) |
 | `intake/` | email + attachments → ChangeRequest |
-| `evals/` | runner + scorer |
+| `rules/` | servicing-manual retrieval: BM25 + local embeddings in SQLite |
+| `evals/` | runner, scorer, graders, SOP → test generator |
+| `api/` | Endorse backend for the dashboard |
 | `contracts/` | frozen shapes every module codes against |
-| `data/` | seed policies, cases, hidden ground truth |
+| `data/` | seed policies, cases, servicing manual, hidden ground truth |
 | `sops/` | the 5 procedures the agent follows |
-| `web/` | dashboard (Vite + TS) |
+| `web/` | dashboard (Vite + React + TS) |
+| `references/` | approved mocks |
 
-Docs: ARCHITECTURE.md · TASKS.md · EVALS.md · DESIGN.md · RULES.md · TARGET.md
+Docs: ARCHITECTURE.md · V1_PLUS.md · TASKS.md · EVALS.md · DESIGN.md · RULES.md · PROGRESS.md · DECISIONS.md · RESEARCH.md · TARGET.md
