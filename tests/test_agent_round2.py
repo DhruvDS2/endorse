@@ -11,7 +11,6 @@ from agent.reader import Plan, Reader
 from test_agent_fixes import PANEL, FakeLLM, FakeTrace, c0023
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/08-recheck-against-the-original-policy.patch")
 def test_08_a_pause_after_a_bound_job_rechecks_the_original_policy(monkeypatch):
     req, before = c0023()
     monkeypatch.setattr(recover, "open_session", lambda browser, panel: (None, None))
