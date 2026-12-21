@@ -364,7 +364,7 @@ def test_03_an_ambiguous_or_contradicted_record_settles_nothing():
     planner.fill_from_policy(two, snapshot(email, ["Natalie Castellanos", "Natalie Whitfield"]))
     guess = request("C-9002", email, [remove("Neil", "Smith")], low={"changes.0.last": 0.6})
     planner.fill_from_policy(guess, snapshot(email, DUNAWAYS))
-    malibu = request("C-9003", email, [replace("Chevrolet", "Malibu")], missing=["changes.0.old_vin"])
+    malibu = request("C-9003", email, [replace("Chevrolet", "Malibu")], missing=["changes.0.old_vin"], documents=BILL)
     planner.fill_from_policy(malibu, snapshot(email, VARNERS, MALIBUS))
     assert (two.changes[0].last, guess.changes[0].last, malibu.changes[0].old_vin) == ("", "Smith", "")
     assert [planner.review_paths(r) for r in (two, guess, malibu)] == [
