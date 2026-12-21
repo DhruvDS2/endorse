@@ -455,8 +455,8 @@ def audit(monkeypatch, req, before, status, bound=(), after=None, **kwargs):
 
 
 @pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
-@pytest.mark.parametrize("rules", [["no_decision"], [], ["the writer gave up after 40 steps"]])
-def test_05_an_escalation_citing_no_known_rule_is_unsure(monkeypatch, rules):
+@pytest.mark.parametrize("rules", [["no_decision"], [], ["the writer gave up after 40 steps"], ["has_own_policy"]])
+def test_05_an_escalation_citing_no_escalation_rule_is_unsure(monkeypatch, rules):
     req, before = c0035()
     assert audit(monkeypatch, req, before, "escalated", rules=rules).result == "UNSURE"
 
