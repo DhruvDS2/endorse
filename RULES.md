@@ -7,7 +7,7 @@
 - Before any push: `make check-attribution` must print nothing.
 
 ## Protected files — never edit
-`agent/models.py` · `agent/planner.py` · `agent/loop.py` · `agent/verify.py` · `agent/recover.py` · `agent/baseline.py`
+`agent/models.py` · `agent/planner.py` · `agent/loop.py` · `agent/reader.py` · `agent/writer.py` · `agent/judge.py` · `agent/trace.py` · `agent/verify.py` · `agent/recover.py` · `agent/baseline.py`
 Dhruv writes these by hand. Stubs or interfaces only if he asks.
 
 ## Do-not-fix zones
@@ -23,7 +23,7 @@ Dhruv writes these by hand. Stubs or interfaces only if he asks.
 | Need | Command |
 |---|---|
 | run tests | `make test` |
-| run one eval | `make eval CASES=<ids>` |
+| run one eval | `make eval CASES=<ids>` or `make eval ARGS="--agent endorse --cases C-0001 --k 1 --workers 1"` (8 GB Mac: `--workers 1`; paid runs stop at `--max-spend`, default `SPEND_CAP_USD`) |
 | start panel / api / web | `make panel` / `make api` / `make web` |
 | attribution check | `make check-attribution` |
 

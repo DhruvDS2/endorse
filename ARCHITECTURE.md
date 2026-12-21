@@ -1,5 +1,7 @@
 # Architecture
 
+Agent roles (Endorse, Reader, Writer, Judge) and v1+ scope: see V1_PLUS.md.
+
 **Stack:** Python 3.12 (uv) · FastAPI · SQLite · Jinja · Playwright · Anthropic SDK · `web/` is Vite + React + TypeScript (Bun)
 
 ## Components
@@ -8,15 +10,20 @@
 |---|---|---|---|
 | 1 | PolicyDesk 2004: legacy admin panel + rating | `panel/` | lane L1 |
 | 2 | Fault lab: fault injector | `panel/faults.py` | lane L2 |
-| 3 | Seed data, 40 cases, hidden truth | `data/` | lane L3 |
-| 4 | Intake: email + docs → ChangeRequest | `intake/` | lane L4 |
-| 5 | Model client (Anthropic now, model-agnostic interface) | `agent/models.py` | **Dhruv** |
-| 6 | SOP planner | `agent/planner.py` | **Dhruv** |
-| 7 | Agent loop | `agent/loop.py` | **Dhruv** |
-| 8 | Verifier + recovery | `agent/verify.py`, `agent/recover.py` | **Dhruv** |
-| 9 | Endorse API (cases, traces, review actions, evals) | `api/` | lane L6 |
-| 10 | Dashboard | `web/` | lane L6 |
-| 11 | Eval runner + scorer | `evals/` | lane L5 |
+| 3 | Seed data, 63 C-cases + generated `sop_*` / `reg_*` cases, hidden truth | `data/` | lanes L3, C, E, F |
+| 4 | Intake: email + docs → ChangeRequest | `intake/` | lanes L4, G |
+| 5 | Servicing manual + rule retrieval (BM25 + bge-small, SQLite) | `data/manual/`, `rules/` | lane H |
+| 6 | Model client (Anthropic now, model-agnostic interface) | `agent/models.py` | **Dhruv** |
+| 7 | Rules gates + SOP/manual decision | `agent/planner.py` | **Dhruv** |
+| 8 | Endorse, the boss: runs the case, grades every Writer attempt, recovers | `agent/loop.py` | **Dhruv** |
+| 9 | Reader: old fields, rules decision, plan old → new | `agent/reader.py` | **Dhruv** |
+| 10 | Writer: stages the change, quotes, calls `bind` | `agent/writer.py` | **Dhruv** |
+| 11 | Judge: independent audit with its own login | `agent/judge.py` | **Dhruv** |
+| 12 | Read / predict / diff, fault recovery, trace logging | `agent/verify.py`, `agent/recover.py`, `agent/trace.py` | **Dhruv** |
+| 13 | Naive v0 baseline | `agent/baseline.py` | **Dhruv** |
+| 14 | Endorse API (cases, traces, review actions, evals) | `api/` | lane L6 |
+| 15 | Dashboard | `web/` | lane L6 |
+| 16 | Eval runner + scorer + graders | `evals/` | lanes L5, D |
 
 ## Contracts (frozen, in `contracts/`)
 Lanes code against these. A change goes through the orchestrator, once, for everyone.
@@ -36,13 +43,14 @@ Lanes code against these. A change goes through the orchestrator, once, for ever
 - **C6 · Case folder** — `data/cases/{case_id}/email.txt`, `attachments/*`, `meta.json`. Truth lives in `data/truth/{case_id}.json` (shape: `templates/case/truth.json`; `expected_changes` is a list of C4 `Change` objects; `expected_outcome` is verified | review_field | escalate_rule | pending_uw | no_change) and is read **only** by `evals/score.py`.
 - **C8 · Write intent** — `contracts/write_intent.py`. The model proposes a `WriteIntent` (change, expected fields, fields to ignore); code builds `idem_key = case_id:step:change.type`, commits, reads back in a fresh session and returns a `WriteResult` (verified | mismatch | unconfirmed + diff). Used by `agent/verify.py`.
 
-## Data flow
+## Data flow (v1+)
 1. Intake → ChangeRequest. Any required field < 0.85 or in `missing` → review queue.
-2. Planner: SOP + ChangeRequest → ordered steps + expected end state.
-3. Loop, per step: observe (accessibility tree) → model picks one tool (`click`, `type`, `select`, `read_record`, `done`, `escalate`) → Playwright acts → trace event.
-4. Verifier, per write: pre-check (already applied? skip) → act → open a **fresh session** and read the record back through the UI → diff against expected.
-5. Recovery: timeout or popup → re-login, re-read, resume from the last verified step. Never redo a write without re-reading first.
-6. Done or escalate → trace closed.
+2. Reader: opens the policy, prechecks it's the right one, records the old fields, runs the planner (code gates first, then the model's SOP + manual decision citing the sections `rules.retrieve()` found) and hands Endorse a plan: old fields → expected new fields. It never edits.
+3. Writer, per job: observe (the page as text + numbered controls) → model picks one tool → Playwright acts → trace event, until it calls `bind`. Code then checks the Quote and presses Bind & Issue; the model never can.
+4. Endorse grades every Writer attempt: a **fresh session** reads the policy back and diffs it against the plan (verified / mismatch / unconfirmed).
+5. Recovery from the read-back, not from what the page says: popup → dismiss; timeout → re-login and redo the job; false_fail → the write landed, close the leftover draft, never bind twice; false_success → nothing landed, retry once; otherwise escalate.
+6. Judge: its own login and its own reading check Endorse's final claim in code (every change present, nothing else changed, no duplicates, endorsements real). The model is asked only when a field differs in a way code can't settle. FAIL sends the case to a human; UNSURE flags it.
+7. Done, escalated or needs human → trace closed.
 
 ## Hard rules
 - The verifier and the scorer are plain code. Models propose actions; code checks outcomes.
