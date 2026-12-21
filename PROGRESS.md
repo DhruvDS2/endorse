@@ -72,6 +72,7 @@ Everything raised while building, roughly in the order it would pay off. Nothing
 - L7 pre-ship: the 5 preship-* agents per TASKS.md (design, states, mobile, real user, launch).
 - Policies and Settings pages (v2, no mock yet).
 - The README demo GIF is still "todo".
+- The tab spec asked for agent-run steps to stagger 40ms. On a tab switch the ledger rows rise together with the panel (`app.css:168`); only the timeline modal staggers. Add a per-row delay if the stagger is wanted.
 - `scrollbar-gutter` on the inbox and case view is unproven with classic (non-overlay) scrollbars; check on a mouse-and-scrollbar setup.
 
 ### Repo and tooling

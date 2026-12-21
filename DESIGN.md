@@ -27,7 +27,7 @@ Local copies of every v1 page board are in `references/mock/` (`Overview`, `Inbo
 - Tokens: `--ease` / `--ease-out` cubic-bezier(.2,.7,.2,1) · `--ease-pill` cubic-bezier(.3,.7,.2,1).
 - Nav pill and tab pill: translate + width, 280ms `--ease-pill`. Active tab text `#111` on lime `#C8F06A`.
 - Inbox row → case view: the row's rect grows to the content area in 260ms `--ease-out`, radius 12 → 16px; content fades in (160ms) and rises 6px (240ms) from 110ms. Back / Esc play it in reverse into the same row; focus goes to Back, then back to the row. A white sheet exists only while moving; once landed the page is the mock, pixel for pixel. Deep links and off-screen rows skip the grow and use the normal page entry (`.enter`).
-- Tab switch: new panel fades in (160ms) and rises 6px (240ms), old panel leaves instantly; box height eases 240ms; ledger rows stagger 40ms. Hover tints fade in 150ms, leave instantly, no lift or shadow.
+- Tab switch: new panel fades in (160ms) and rises 6px (240ms), old panel leaves instantly; box height eases 240ms; ledger rows rise with the panel (no stagger). Timeline modal steps stagger 40ms each. Hover tints fade in 150ms, leave instantly, no lift or shadow.
 - Every single animation ≤ 300ms. No wipes, spinners or animation libraries. `prefers-reduced-motion` turns all of it off.
 
 ## PolicyDesk 2004 (`panel/`) — ugly on purpose, DO NOT FIX
