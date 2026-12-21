@@ -10,10 +10,10 @@ from pydantic import TypeAdapter
 from contracts.change_request import Change, ChangeRequest
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
-PRICES = {  # USD per million tokens (input, output)
-    "claude-opus-5-5": (4.0, 20.0),
-    "claude-sonnet-5-5": (2.0, 10.0),
-    "claude-haiku-5-5": (0.10, 0.50),
+PRICES = {  # USD per million tokens (input, output, cache read, 5-minute cache write)
+    "claude-opus-5-5": (4.0, 20.0, 0.20, 5.00),
+    "claude-sonnet-5-5": (2.0, 10.0, 0.10, 2.50),
+    "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125),
 }
 MAX_TOKENS = 4096
 IMAGE_TOKENS = 1600
@@ -76,12 +76,16 @@ class Spend:
             )
 
     def add(self, model, usage):
-        self.total += cost(model, usage.input_tokens, usage.output_tokens)
+        self.total += cost(model, usage.input_tokens, usage.output_tokens,
+                           getattr(usage, "cache_read_input_tokens", 0) or 0,
+                           getattr(usage, "cache_creation_input_tokens", 0) or 0)
 
 
-def cost(model, input_tokens, output_tokens):
-    price_in, price_out = PRICES.get(model, PRICES[DEFAULT_MODEL])
-    return (input_tokens * price_in + output_tokens * price_out) / 1_000_000
+def cost(model, input_tokens, output_tokens, cache_read=0, cache_write=0):
+    """input_tokens doesn't include cached tokens: cache reads and writes are billed at their own prices."""
+    price_in, price_out, price_read, price_write = PRICES.get(model, PRICES[DEFAULT_MODEL])
+    total = input_tokens * price_in + output_tokens * price_out + cache_read * price_read + cache_write * price_write
+    return total / 1_000_000
 
 
 def tool_schema():

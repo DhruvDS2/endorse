@@ -1,0 +1,48 @@
+diff --git a/agent/reader.py b/agent/reader.py
+index 222cd4a..637a9e3 100644
+--- a/agent/reader.py
++++ b/agent/reader.py
+@@ -27,7 +27,11 @@ class Reader:
+     def read(self):
+         request = self.request
+         if not request.policy_id:
+-            return Plan("escalate", "no policy number to work on")
++            found = self.find_by_sender()
++            self.trace.log("observe", "reader: no policy number, searched the sender's email", ", ".join(found) or "none")
++            if len(found) != 1:
++                return Plan("escalate", "no policy number to work on")
++            request.policy_id = found[0]
+         problem = self.open_policy()
+         if problem:
+             return Plan("escalate", problem)
+@@ -65,6 +69,18 @@ class Reader:
+         self.trace.log("verify", "reader: precheck right policy", problem or policy_id, ok=not problem)
+         return problem
+ 
++    def find_by_sender(self):
++        """Policy numbers PolicyDesk's search lists for the sender's email. The wrong_requester gate still checks
++        the insured email matches exactly once the policy is open."""
++        email = self.request.requester_email
++        if not email:
++            return []
++        page = self.page
++        page.get_by_label("Search", exact=True).fill(email)
++        page.get_by_role("button", name="Search", exact=True).click()
++        page.wait_for_load_state()
++        return [row[0] for row in verify.table_with(page, ["Policy #", "Insured"])]
++
+ 
+ def summarize(state):
+     p = state["policy"]
+diff --git a/tests/test_agent_fixes.py b/tests/test_agent_fixes.py
+index 3d2d5e5..2d8c1ef 100644
+--- a/tests/test_agent_fixes.py
++++ b/tests/test_agent_fixes.py
+@@ -420,7 +420,6 @@ def c0008(sender="brooke_ochoa@netmail.example"):
+     return req
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/04-find-policy-by-sender.patch")
+ def test_04_no_policy_number_but_the_sender_is_the_insured(live_panel, no_manual):
+     req = c0008()
+     plan = read_live(live_panel, req)

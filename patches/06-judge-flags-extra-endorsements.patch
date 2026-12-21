@@ -1,0 +1,49 @@
+diff --git a/agent/judge.py b/agent/judge.py
+index ecd9e6c..2cc843d 100644
+--- a/agent/judge.py
++++ b/agent/judge.py
+@@ -68,6 +68,10 @@ class Judge:
+         pending = all(e["status"] == "PENDING UW" for e in new)
+         problems = mismatch(request, before, after, pending)
+         if not problems:
++            allowed = endorsements_allowed(request, before)
++            if len(new) > allowed:
++                return self.verdict("UNSURE", f"{len(new)} new endorsements for one request, expected {allowed}",
++                                    {"endorsements": [e["id"] for e in new]})
+             return self.verdict("PASS", "every requested change is on the policy, nothing else changed, no duplicates")
+         return self.settle(problems, "the policy doesn't match the request")
+ 
+@@ -137,3 +141,13 @@ def found_once(c, state):
+     if c.type == "replace_vehicle":
+         return len(verify.find_vehicle(state["vehicles"], c)) == 1
+     return True
++
++
++def endorsements_allowed(request, before):
++    """One endorsement per request, or two when some of the changes (not all) needed an answer the policy record
++    can't give: Endorse binds the clear ones first (planner.split_jobs). Worked out from the request and the old
++    fields, not from what Endorse says it asked."""
++    probe = request.model_copy(deep=True)
++    planner.fill_from_policy(probe, before)
++    skip = [i for i, c in enumerate(request.changes) if already_true(c, before)]
++    return sum(1 for indexes, _ in planner.split_jobs(probe, planner.review_paths(probe), skip) if indexes)
+diff --git a/tests/test_agent_fixes.py b/tests/test_agent_fixes.py
+index 8e4d6b4..816016a 100644
+--- a/tests/test_agent_fixes.py
++++ b/tests/test_agent_fixes.py
+@@ -529,7 +529,6 @@ HECTOR = {"name": "Hector Lucero", "dob": "1998-08-03", "license_no": "074529183
+           "relation": "other"}
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/06-judge-flags-extra-endorsements.patch (and 03, 05)")
+ def test_06_two_endorsements_after_a_needless_pause_are_flagged(monkeypatch):
+     req, before = c0022("Castellanos")
+     after = bound(before, [before["drivers"][0], HECTOR], "END-1204", "END-1205")
+@@ -537,7 +536,6 @@ def test_06_two_endorsements_after_a_needless_pause_are_flagged(monkeypatch):
+     assert verdict.result == "UNSURE" and "2 new endorsements" in verdict.reason
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/06-judge-flags-extra-endorsements.patch (and 03, 05)")
+ def test_06_two_endorsements_for_a_clear_request_are_flagged(monkeypatch):
+     email = "dana.whitcombe@mailbox.example"
+     req = request("C-9004", email, [address()], effective="2026-12-12")

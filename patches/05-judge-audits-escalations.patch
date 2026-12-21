@@ -1,0 +1,351 @@
+diff --git a/agent/judge.py b/agent/judge.py
+index 9ee80b1..ecd9e6c 100644
+--- a/agent/judge.py
++++ b/agent/judge.py
+@@ -1,8 +1,8 @@
+ """Judge: audits Endorse's final answer, independently.
+ 
+ It sees only the request (with any human answers), the old fields, and Endorse's claim (done / escalated, which
+-endorsements). It never sees Endorse's, the Reader's or the Writer's reasoning, and it never reuses their readings
+-of the new state: it logs in with its own session and reads the policy itself.
++endorsements, the rule ids an escalation cites). It never sees Endorse's, the Reader's or the Writer's reasoning, and
++it never reuses their readings of the new state: it logs in with its own session and reads the policy itself.
+ 
+ Exact checks are code (every requested change present, nothing else changed, no duplicates, endorsements real).
+ Claude is only asked when a field differs in a way code can't settle (is "Larkspur Lane" the same as "Larkspur Ln"?).
+@@ -10,7 +10,7 @@ Verdict: PASS, FAIL (Endorse is wrong: the case goes to a human) or UNSURE (Endo
+ """
+ from dataclasses import dataclass, field
+ 
+-from agent import verify
++from agent import planner, verify
+ 
+ 
+ @dataclass
+@@ -36,17 +36,26 @@ class Judge:
+     def __init__(self, browser, panel, llm, trace):
+         self.browser, self.panel, self.llm, self.trace = browser, panel, llm, trace
+ 
+-    def audit(self, request, before, status, bound_ids):
++    def audit(self, request, before, status, bound_ids, rules=()):
++        """`rules` are the rule ids Endorse cited for an escalation: ids only, never its reasons."""
+         after = verify.read_back(self.browser, self.panel, request.policy_id, self.trace)
+         if after is None:
+             return self.verdict("UNSURE", "judge couldn't read the policy back")
+         new = [e for e in after["endorsements"] if e["id"] not in {b["id"] for b in before["endorsements"]}]
+ 
+         if status != "done" or not bound_ids:
+-            if verify.unchanged(before, after):
+-                return self.verdict("PASS", f"Endorse said {status} with no write, and the policy is unchanged")
+-            return self.verdict("FAIL", f"Endorse said {status} with no write, but the policy changed",
+-                                {"new_endorsements": new})
++            if not verify.unchanged(before, after):
++                return self.verdict("FAIL", f"Endorse said {status} with no write, but the policy changed",
++                                    {"new_endorsements": new})
++            if status == "escalated":
++                doubt = escalation_doubt(request, after, rules)
++                if doubt:
++                    return self.verdict("UNSURE", doubt, {"rules": list(rules)})
++                return self.verdict("PASS", f"Endorse escalated ({', '.join(rules)}) and the policy is unchanged")
++            problems = mismatch(request, before, after, pending=False)
++            if not problems:
++                return self.verdict("PASS", "Endorse said done with no write, and everything asked was already true")
++            return self.settle(problems, "Endorse said done with no write, but the request isn't on the policy")
+ 
+         claimed = set(bound_ids)
+         if {e["id"] for e in new} != claimed:
+@@ -57,18 +66,17 @@ class Judge:
+             return self.verdict("FAIL", "an endorsement has the wrong effective date", {"endorsements": bad})
+ 
+         pending = all(e["status"] == "PENDING UW" for e in new)
+-        todo = [c for c in request.changes if not already_true(c, before)]
+-        predicted = verify.predict(before, todo)
+-        intents = verify.write_intents(request.case_id, 0, request.policy_id, todo, predicted)
+-        result = verify.diff(before, after, intents, request.effective_date, pending)
+-        problems = {k: v for k, v in result.diff.items() if k != "endorsements"}
++        problems = mismatch(request, before, after, pending)
+         if not problems:
+             return self.verdict("PASS", "every requested change is on the policy, nothing else changed, no duplicates")
++        return self.settle(problems, "the policy doesn't match the request")
+ 
++    def settle(self, problems, reason):
++        """Differences that are only formatting ("Lane" vs "Ln") make it UNSURE; anything else is a FAIL."""
+         fuzzy = {k: v for k, v in problems.items() if k in verify.POLICY_KEYS}
+         if fuzzy and len(fuzzy) == len(problems) and self.all_same(fuzzy):
+             return self.verdict("UNSURE", "values are written differently but mean the same thing", problems)
+-        return self.verdict("FAIL", "the policy doesn't match the request", problems)
++        return self.verdict("FAIL", reason, problems)
+ 
+     def all_same(self, fuzzy):
+         lines = "\n".join(f"{k}: wanted {v['want']!r}, policy shows {v['got']!r}" for k, v in fuzzy.items())
+@@ -92,3 +100,40 @@ def already_true(c, before):
+     if c.type != "add_driver":
+         return False
+     return any(d["dob"] == c.dob for d in verify.find_driver(before["drivers"], c.first, c.last))
++
++
++def mismatch(request, before, after, pending):
++    """How the policy differs from the old fields plus every requested change not already true (endorsement counts
++    are checked separately)."""
++    todo = [c for c in request.changes if not already_true(c, before)]
++    predicted = verify.predict(before, todo)
++    intents = verify.write_intents(request.case_id, 0, request.policy_id, todo, predicted)
++    result = verify.diff(before, after, intents, request.effective_date, pending)
++    return {k: v for k, v in result.diff.items() if k != "endorsements"}
++
++
++def escalation_doubt(request, after, rules):
++    """Why the Judge doubts an escalation ('' if it doesn't). It knows only the rule ids Endorse cited, and re-checks
++    the code-gate ones it can settle from the request and its own read-back."""
++    known = [r for r in rules if r in planner.escalation_rules()]
++    if not known:
++        return f"the escalation cites no escalation rule ({', '.join(rules) or 'none'})"
++    sender, insured = verify.norm(request.requester_email), verify.norm(after["policy"]["insured_email"])
++    if "wrong_requester" in known and sender == insured:
++        return "wrong_requester, but the judge reads the sender as the named insured"
++    if "target_not_found" in known and all(found_once(c, after) for c in request.changes):
++        return "target_not_found, but every driver and vehicle the request names is on the policy exactly once"
++    ages = [planner.age_on(c.dob, request.effective_date) for c in request.changes if c.type == "add_driver"]
++    if "driver_under_16" in known and not any(age is not None and age < 16 for age in ages):
++        return "driver_under_16, but no driver being added is under 16 on the effective date"
++    return ""
++
++
++def found_once(c, state):
++    """The driver or vehicle a change targets is on the policy exactly once (true for changes with no target)."""
++    if c.type in ("remove_driver", "name_correction"):
++        first, last = (c.first, c.last) if c.type == "remove_driver" else (c.driver_first, c.driver_last)
++        return len(verify.find_driver(state["drivers"], first, last)) == 1
++    if c.type == "replace_vehicle":
++        return len(verify.find_vehicle(state["vehicles"], c)) == 1
++    return True
+diff --git a/agent/loop.py b/agent/loop.py
+index 58846a2..e4d115c 100644
+--- a/agent/loop.py
++++ b/agent/loop.py
+@@ -34,7 +34,7 @@ class Endorse:
+         self.trace.log("act", "log in", "PolicyDesk session open")
+         plan = Reader(self.page, self.panel, self.request, self.llm, self.trace).read()
+         if plan.action == "escalate":
+-            return self.finish("escalated", plan.reason, plan.before)
++            return self.finish("escalated", plan.reason, plan.before, plan.rules)
+         if plan.action == "no_change":
+             return self.finish("done", f"no change: {plan.reason}", plan.before)
+ 
+@@ -44,13 +44,14 @@ class Endorse:
+             if ask_first:
+                 gates = self.ask(plan.review_paths, before)
+                 if gates.escalate:
+-                    return self.finish("escalated", f"{gates.rule}: {gates.escalate}", plan.before)
++                    return self.finish("escalated", f"{gates.rule}: {gates.escalate}", plan.before, [gates.rule])
+                 indexes = [i for i in indexes if i not in gates.skip]
+             if not indexes:
+                 continue
+             result = self.endorse(job, writer, [self.request.changes[i] for i in indexes], before, gates.notes)
+-            if isinstance(result, str):
+-                return self.finish("escalated", result, plan.before)
++            if isinstance(result, tuple):
++                reason, rules = result
++                return self.finish("escalated", reason, plan.before, rules)
+             before = result
+         summary = ", ".join(f"{e} {s}" for e, s in self.bound) or "nothing to bind"
+         return self.finish("done", summary, plan.before)
+@@ -65,7 +66,7 @@ class Endorse:
+         return planner.gates(self.request, before)
+ 
+     def endorse(self, job, writer, changes, before, notes):
+-        """One endorsement: the Writer tries, Endorse grades. Returns the new state, or a reason to escalate."""
++        """One endorsement: the Writer tries, Endorse grades. Returns the new state, or (reason, rule ids) to escalate."""
+         request = self.request
+         predicted = verify.predict(before, changes)
+         intents = verify.write_intents(request.case_id, job, request.policy_id, changes, predicted)
+@@ -83,7 +84,7 @@ class Endorse:
+                     return after
+             attempt_result = writer.write(goal, changes)
+             if attempt_result[0] == "stopped":
+-                return attempt_result[1]
++                return attempt_result[1:]
+             _, pending, page_said = attempt_result
+             after = verify.read_back(self.browser, self.panel, request.policy_id, self.trace)
+             grade = verify.diff(before, after, intents, request.effective_date, pending)
+@@ -91,7 +92,7 @@ class Endorse:
+                            ok=grade.status == "verified")
+             step = recover.after_bind(grade, page_said)
+             if step == "escalate":
+-                return f"write landed but doesn't match: {json.dumps(grade.diff)[:500]}"
++                return f"write landed but doesn't match: {json.dumps(grade.diff)[:500]}", []
+             if step == "retry":
+                 self.trace.log("recover", "nothing landed: writer tries again",
+                                "false_success" if page_said == "bound" else page_said)
+@@ -104,15 +105,16 @@ class Endorse:
+             self.bound += [(e["id"], e["status"]) for e in new]
+             self.committed |= keys
+             return after
+-        return "write still hasn't landed after a retry"
++        return "write still hasn't landed after a retry", []
+ 
+-    def finish(self, status, reason, before):
+-        """Endorse's answer goes to the Judge before it's returned. A FAIL sends the case to a human."""
++    def finish(self, status, reason, before, rules=()):
++        """Endorse's answer goes to the Judge before it's returned. A FAIL sends the case to a human.
++        For an escalation the Judge gets the rule ids Endorse cited, never the reasoning behind them."""
+         kind = "escalate" if status == "escalated" else "done"
+         self.trace.log(kind, f"endorse: {status}", reason)
+         if before:
+             verdict = Judge(self.browser, self.panel, self.llm, self.trace).audit(
+-                self.request, before, status, [e for e, _ in self.bound])
++                self.request, before, status, [e for e, _ in self.bound], list(rules))
+             if verdict.result == "FAIL":
+                 status, reason = "escalated", f"judge FAIL: {verdict.reason} (endorse said: {reason})"
+             elif verdict.result == "UNSURE":
+diff --git a/agent/planner.py b/agent/planner.py
+index 3cec467..45eb45f 100644
+--- a/agent/planner.py
++++ b/agent/planner.py
+@@ -11,6 +11,8 @@ from dataclasses import dataclass, field
+ from datetime import date
+ from pathlib import Path
+ 
++import yaml
++
+ from intake.extract import needs_review
+ 
+ from agent.verify import find_driver, find_vehicle, full_name, norm
+@@ -159,6 +161,18 @@ def load_sops():
+     return "\n\n".join(p.read_text() for p in sorted(SOPS_DIR.glob("*.md")))
+ 
+ 
++GATE_RULES = ("wrong_requester", "driver_under_16", "target_not_found")    # the escalations gates() can return
++
++
++def escalation_rules():
++    """Rule ids an escalation can cite: every SOP rule whose outcome is escalate_rule, plus the code gates."""
++    ids = set(GATE_RULES)
++    for path in SOPS_DIR.glob("*.md"):
++        front = yaml.safe_load(path.read_text().split("---\n")[1])
++        ids |= {rule["id"] for rule in front["rules"] if rule["outcome"] == "escalate_rule"}
++    return ids
++
++
+ def manual_sections(request, before):
+     try:
+         from rules.retrieve import retrieve
+diff --git a/agent/reader.py b/agent/reader.py
+index 637a9e3..da64287 100644
+--- a/agent/reader.py
++++ b/agent/reader.py
+@@ -16,6 +16,7 @@ class Plan:
+     before: dict = field(default_factory=dict)      # old fields, as PolicyDesk showed them
+     gates: planner.Gates = field(default_factory=planner.Gates)
+     review_paths: list = field(default_factory=list)  # fields a human must fill first
++    rules: list = field(default_factory=list)         # rule ids behind the decision (all the Judge is told)
+ 
+ 
+ class Reader:
+@@ -47,7 +48,7 @@ class Reader:
+         reason = decision.reason
+         if decision.action == "escalate" and decision.sop_rules:
+             reason = f"{', '.join(decision.sop_rules)}: {reason}"
+-        plan = Plan(decision.action, reason, before, gates, paths)
++        plan = Plan(decision.action, reason, before, gates, paths, decision.sop_rules)
+         if plan.action == "proceed":
+             todo = [c for i, c in enumerate(request.changes) if i not in gates.skip]
+             after = verify.predict(before, todo)
+diff --git a/agent/writer.py b/agent/writer.py
+index 68b8d52..9d690e4 100644
+--- a/agent/writer.py
++++ b/agent/writer.py
+@@ -139,7 +139,7 @@ class Writer:
+         self.page, self.panel, self.request, self.llm, self.trace = page, panel, request, llm, trace
+ 
+     def write(self, goal, changes):
+-        """Returns ("bound", pending, page_said) after pressing Bind & Issue, or ("stopped", reason)."""
++        """Returns ("bound", pending, page_said) after pressing Bind & Issue, or ("stopped", reason, rule ids)."""
+         page, request = self.page, self.request
+         log = []            # last few actions, so the model knows what it already did
+         note = ""
+@@ -154,7 +154,7 @@ class Writer:
+                 rule = "effective_over_30_days_ahead" if "ERR 0x31" in text else "backdated_without_approval"
+                 self.cancel_open_draft()
+                 return "stopped", (f"{rule}: PolicyDesk refused the effective date {request.effective_date} "
+-                                   f"({'0x31' if 'ERR 0x31' in text else '0x32'})")
++                                   f"({'0x31' if 'ERR 0x31' in text else '0x32'})"), [rule]
+             seen, elements = observe(page)
+             done = "\n".join(log[-8:]) or "(nothing yet)"
+             content = f"GOAL\n{goal}\n\nDONE SO FAR\n{done}\n\n{note}\n\nPAGE\n{seen}"
+@@ -165,7 +165,7 @@ class Writer:
+ 
+             if call.name == "escalate":
+                 self.cancel_open_draft()
+-                return "stopped", call.args.get("reason", "writer escalated")
++                return "stopped", call.args.get("reason", "writer escalated"), []
+             if call.name == "bind":
+                 bind = self.bind(changes)
+                 if isinstance(bind, str):
+@@ -181,7 +181,7 @@ class Writer:
+             self.trace.log("act", summary, result, ok=ok)
+             log.append(f"{summary} -> {result}")
+         self.cancel_open_draft()
+-        return "stopped", f"writer gave up after {MAX_STEPS} steps"
++        return "stopped", f"writer gave up after {MAX_STEPS} steps", []
+ 
+     def bind(self, changes):
+         """Code commits: check the Quote, press Bind & Issue (and Resolve if asked), report what the page said.
+diff --git a/tests/test_agent_fixes.py b/tests/test_agent_fixes.py
+index 2d8c1ef..8e4d6b4 100644
+--- a/tests/test_agent_fixes.py
++++ b/tests/test_agent_fixes.py
+@@ -441,21 +441,18 @@ def audit(monkeypatch, req, before, status, bound=(), after=None, **kwargs):
+     return Judge(None, PANEL, FakeLLM(), FakeTrace()).audit(req, before, status, list(bound), **kwargs)
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
+ @pytest.mark.parametrize("rules", [["no_decision"], [], ["the writer gave up after 40 steps"], ["has_own_policy"]])
+ def test_05_an_escalation_citing_no_escalation_rule_is_unsure(monkeypatch, rules):
+     req, before = c0035()
+     assert audit(monkeypatch, req, before, "escalated", rules=rules).result == "UNSURE"
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
+ @pytest.mark.parametrize("rule", ["out_of_state_move", "backdated_without_approval", "driver_still_in_household"])
+ def test_05_an_escalation_citing_a_sop_rule_passes(monkeypatch, rule):
+     req, before = c0035()
+     assert audit(monkeypatch, req, before, "escalated", rules=[rule]).result == "PASS"
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
+ @pytest.mark.parametrize("sender, result", [("terrence.dunaway@inbox.example", "UNSURE"),
+                                             ("someone.else@inbox.example", "PASS")])
+ def test_05_wrong_requester_is_checked_on_the_judges_own_read(monkeypatch, sender, result):
+@@ -464,7 +461,6 @@ def test_05_wrong_requester_is_checked_on_the_judges_own_read(monkeypatch, sende
+     assert audit(monkeypatch, req, before, "escalated", rules=["wrong_requester"]).result == result
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch (and 01)")
+ @pytest.mark.parametrize("model, result", [("Altima", "UNSURE"), ("Maxima", "PASS")])
+ def test_05_target_not_found_is_checked_with_the_same_matching(monkeypatch, model, result):
+     req, before = c0006()
+@@ -472,7 +468,6 @@ def test_05_target_not_found_is_checked_with_the_same_matching(monkeypatch, mode
+     assert audit(monkeypatch, req, before, "escalated", rules=["target_not_found"]).result == result
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
+ @pytest.mark.parametrize("change", [add("Rochelle", "Dyer", "1969-10-30", "942615708"), remove("Neil", "Dunaway"),
+                                     address()])
+ def test_05_a_no_change_claim_fails_when_the_request_is_not_on_the_policy(monkeypatch, change):
+@@ -489,7 +484,6 @@ def test_05_a_no_change_claim_passes_when_the_request_is_already_true(monkeypatc
+     assert audit(monkeypatch, req, before, "done").result == "PASS"
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
+ def test_05_writer_stop_carries_the_rule_id():
+     req, _ = c0036()
+     page = StubPage("ERR 0x32: Backdated change requires an approval code")
+@@ -497,7 +491,6 @@ def test_05_writer_stop_carries_the_rule_id():
+     assert stopped[0] == "stopped" and stopped[2] == ["backdated_without_approval"]
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
+ @pytest.mark.parametrize("rules, verdict", [(["out_of_state_move"], "PASS"), (["no_decision"], "UNSURE")])
+ def test_05_endorse_hands_the_judge_rule_ids_only(monkeypatch, rules, verdict):
+     req, before = c0035()

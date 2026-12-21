@@ -1,0 +1,115 @@
+diff --git a/agent/planner.py b/agent/planner.py
+index 46949f0..3cec467 100644
+--- a/agent/planner.py
++++ b/agent/planner.py
+@@ -83,6 +83,53 @@ def review_paths(request):
+     return paths
+ 
+ 
++def fill_from_policy(request, before):
++    """Settle unsure fields the policy record can answer, before anyone is asked. Returns the paths it settled.
++
++    The policy number and the sender's email confirm each other when the policy's insured email is the sender's.
++    A driver or vehicle being removed, renamed or replaced is looked up with what intake read: when exactly one
++    matches, its blank unsure fields are filled from the record and the others are settled if the record agrees.
++    New values (an address, a new driver, a new VIN) are never filled in."""
++    unsure = set(needs_review(request))
++    settled = []
++    sender = request.requester_email
++    if request.policy_id and sender and norm(sender) == norm(before["policy"]["insured_email"]):
++        settled += [p for p in ("policy_id", "requester_email") if p in unsure]
++    for i, c in enumerate(request.changes):
++        for name, value in target_fields(c, before).items():
++            path = f"changes.{i}.{name}"
++            if path not in unsure:
++                continue
++            if getattr(c, name) in ("", None):
++                setattr(c, name, value)
++            if norm(getattr(c, name)) == norm(value):
++                settled.append(path)
++    for path in settled:
++        request.confidence[path] = 1.0
++        if path in request.missing:
++            request.missing.remove(path)
++    return settled
++
++
++def target_fields(c, before):
++    """The record's fields for the one driver or vehicle a change targets; {} unless exactly one matches."""
++    if c.type in ("remove_driver", "name_correction"):
++        first, last = ("first", "last") if c.type == "remove_driver" else ("driver_first", "driver_last")
++        given = getattr(c, first)
++        found = find_driver(before["drivers"], given, getattr(c, last)) if given else []
++        if len(found) != 1:
++            return {}
++        words, n = found[0]["name"].split(), len(given.split())
++        return {first: " ".join(words[:n]), last: " ".join(words[n:])}
++    if c.type == "replace_vehicle":
++        found = find_vehicle(before["vehicles"], c)
++        if len(found) != 1:
++            return {}
++        v = found[0]
++        return {"old_vin": v["vin"], "old_year": int(v["year"]), "old_make": v["make"], "old_model": v["model"]}
++    return {}
++
++
+ def split_jobs(request, paths, skip):
+     """[(change indexes, ask_first)]. A top-level path (policy_id, effective_date, a document) blocks everything."""
+     todo = [i for i in range(len(request.changes)) if i not in skip]
+diff --git a/agent/reader.py b/agent/reader.py
+index 3ee0e1c..222cd4a 100644
+--- a/agent/reader.py
++++ b/agent/reader.py
+@@ -33,6 +33,9 @@ class Reader:
+             return Plan("escalate", problem)
+         before = verify.read_policy(self.page, self.panel.base_url, request.policy_id, self.trace)
+         self.trace.log("observe", "reader: old fields", summarize(before))
++        settled = planner.fill_from_policy(request, before)
++        if settled:
++            self.trace.log("observe", "reader: settled from the policy record", ", ".join(settled))
+ 
+         gates = planner.gates(request, before)
+         paths = planner.review_paths(request)
+diff --git a/tests/test_agent_fixes.py b/tests/test_agent_fixes.py
+index 309dda3..3d2d5e5 100644
+--- a/tests/test_agent_fixes.py
++++ b/tests/test_agent_fixes.py
+@@ -319,7 +319,6 @@ def test_02_judge_formatting_check_has_room_to_think():
+ # ---------- 03 · settle unsure fields from the policy record before asking ----------
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/03-fill-from-policy-before-asking.patch")
+ @pytest.mark.parametrize("case, path, value", [
+     (c0003, "changes.0.last", "Whitfield"),
+     (c0035, "changes.0.last", "Dunaway"),
+@@ -337,7 +336,6 @@ def test_03_the_record_answers_what_intake_was_unsure_of(case, path, value):
+     assert planner.review_paths(req) == []
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/03-fill-from-policy-before-asking.patch")
+ @pytest.mark.parametrize("case, paths", [
+     (c0005, ["changes.0.license_no"]),
+     (c0014, ["changes.1.license_no"]),
+@@ -350,7 +348,6 @@ def test_03_real_review_fields_still_pause(case, paths):
+     assert planner.review_paths(req) == paths
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/03-fill-from-policy-before-asking.patch")
+ def test_03_an_ambiguous_or_contradicted_record_settles_nothing():
+     email = "colby.whitfield@homemail.example"
+     two = request("C-9001", email, [remove("Natalie", "")], missing=["changes.0.last"])
+@@ -364,14 +361,12 @@ def test_03_an_ambiguous_or_contradicted_record_settles_nothing():
+         ["changes.0.last"], ["changes.0.last"], ["changes.0.old_vin"]]
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/03-fill-from-policy-before-asking.patch")
+ def test_03_c0022_binds_as_one_endorsement():
+     req, before = c0022()
+     planner.fill_from_policy(req, before)
+     assert planner.split_jobs(req, planner.review_paths(req), []) == [([0, 1], False)]
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/03-fill-from-policy-before-asking.patch")
+ def test_03_reader_settles_from_the_record_before_asking(monkeypatch, no_manual):
+     req, before = c0003()
+     monkeypatch.setattr(Reader, "open_policy", lambda self: "")

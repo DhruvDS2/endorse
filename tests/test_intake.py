@@ -179,6 +179,24 @@ def test_spend_tracks_cost():
     assert spend.total == pytest.approx((1000 * 2 + 300 * 10) / 1e6)
 
 
+@pytest.mark.parametrize("model, read, write", [("claude-sonnet-5-5", 0.10, 2.50), ("claude-opus-5-5", 0.20, 5.00),
+                                                ("claude-haiku-5-5", 0.01, 0.125)])
+def test_spend_prices_cache_reads_and_writes(model, read, write):
+    spend = Spend(5)
+    spend.add(model, SimpleNamespace(input_tokens=100, output_tokens=0, cache_read_input_tokens=10_000,
+                                     cache_creation_input_tokens=2_000))
+    plain = Spend(5)
+    plain.add(model, SimpleNamespace(input_tokens=100, output_tokens=0))
+    assert spend.total - plain.total == pytest.approx((10_000 * read + 2_000 * write) / 1e6)
+
+
+def test_spend_treats_missing_or_null_cache_fields_as_zero():
+    spend = Spend(5)
+    spend.add("claude-sonnet-5-5", SimpleNamespace(input_tokens=1000, output_tokens=300,
+                                                   cache_read_input_tokens=None, cache_creation_input_tokens=None))
+    assert spend.total == pytest.approx((1000 * 2 + 300 * 10) / 1e6)
+
+
 def test_dry_run_makes_no_calls(monkeypatch):
     client = FakeClient(ADDRESS)
     request = extract(C1, client=client, dry_run=True)
