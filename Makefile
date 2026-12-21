@@ -1,4 +1,4 @@
-.PHONY: setup panel api web eval sop-tests rules-index test check-attribution
+.PHONY: setup panel api web eval judge-lab sop-tests rules-index test check-attribution
 
 setup:
 	uv sync
@@ -17,6 +17,9 @@ web:
 
 eval:
 	uv run python -m evals.run $(if $(CASES),--cases $(CASES),) $(ARGS)
+
+judge-lab:
+	uv run python -m evals.judge_lab $(ARGS)
 
 sop-tests:
 	uv run python -m evals.gen_from_sop

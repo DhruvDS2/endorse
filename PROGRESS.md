@@ -37,6 +37,7 @@
 | 2026-12-20 | UI row grow | done | #33 | Inbox row grows into the case view (260ms), Back / Esc reverse into the row, focus follows; landed page matches the mock to 0px; deep links fade; reduced motion off |
 | 2026-12-20 | UI case tabs | done | #34 | Email · Request · Agent run · Policy tabs, lime pill 280ms, arrow / Home / End keys, panel rise 240ms, no exit animation; every mock section kept; no sideways scroll at 375px |
 | 2026-12-20 | agent v1+ + docs | done | this PR | Dhruv's v1+ split: Endorse (loop.py) grades the Writer; Reader, Writer, Judge, trace added (V1_PLUS.md). Imports, C7 signature, tool_choice auto and baseline imports checked; make test 870 passed. No live run yet. All docs updated; editor-mangled docs restored |
+| 2026-12-21 | W5-J Judge lab | ready | this PR | `make judge-lab`: 41 planted outcomes on 13 cases, fake LLM, no spend. Current Judge flags 19/27 defects (all FAIL); misses split/double-bound endorsements, escalations with no rule or a false target_not_found, and a false "no change". False alarms 4/14: 3 formatting controls the fake settles, 1 real (correct C-0006 replace FAILed: no old year) |
 
 ## Ideas to expand
 
