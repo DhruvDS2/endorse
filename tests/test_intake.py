@@ -72,6 +72,18 @@ def test_relative_date_and_default_date():
     assert "Date header" in client.calls[0]["system"]
 
 
+def test_the_emails_own_date_is_never_a_guess():
+    data = {**ADDRESS, "effective_date": "2026-12-14", "confidence": {**ADDRESS["confidence"], "effective_date": 0.8}}
+    request = extract(C1, client=FakeClient(data), spend=Spend(5))
+    assert request.confidence["effective_date"] == 1.0
+    assert "effective_date" not in review(request)
+
+    other = {**data, "effective_date": "2026-12-20"}
+    request = extract(C1, client=FakeClient(other), spend=Spend(5))
+    assert request.confidence["effective_date"] == 0.8
+    assert "effective_date" in review(request)
+
+
 def test_missing_dob_in_missing_and_review():
     driver = {
         "policy_id": "LSM-2048813", "requester_email": "a@b.example", "effective_date": "2026-12-21",

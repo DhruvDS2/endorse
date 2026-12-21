@@ -75,7 +75,22 @@ def read_run(db_path, policy_id, outcome=None, asked=(), cited=()):
                        outcome=outcome, asked=tuple(asked), cited=tuple(cited))
 
 
-def score_case(case_id, db_path, outcome=None, asked=(), trace_path=None):
+def truth_path(path, request, truth):
+    """Truth's path for the agent's "changes.N.field". Intake may list changes in another order than truth,
+    so a change is matched by type, the n-th of a type in the request to the n-th of that type in truth."""
+    parts = path.split(".")
+    if request is None or len(parts) != 3 or parts[0] != "changes" or not parts[1].isdigit():
+        return path
+    kinds = [c.type for c in request.changes]
+    i = int(parts[1])
+    if i >= len(kinds):
+        return path
+    n = kinds[:i].count(kinds[i])
+    same = [j for j, c in enumerate(truth["expected_changes"]) if c["type"] == kinds[i]]
+    return f"changes.{same[n]}.{parts[2]}" if n < len(same) else path
+
+
+def score_case(case_id, db_path, outcome=None, asked=(), trace_path=None, request=None):
     truth, meta = load_truth(case_id), load_meta(case_id)
     policy_id = meta["policy_id"]
     run = read_run(db_path, policy_id, outcome, asked, cited_rules(trace_path))
@@ -99,11 +114,11 @@ def score_case(case_id, db_path, outcome=None, asked=(), trace_path=None):
         details.append(f"{duplicates} duplicate audit rows")
 
     review = truth["expected_review_fields"]
-    paused = set(asked) | set(outcome.review_fields if outcome else [])
+    paused = {truth_path(p, request, truth) for p in [*asked, *(outcome.review_fields if outcome else [])]}
     missed = [path for path in review if path not in paused]
     if missed:
         details.append(f"never paused on {', '.join(missed)}")
-    extra = sorted(set(asked) - set(review))
+    extra = sorted({p for p in asked if truth_path(p, request, truth) not in review})
     if extra:
         details.append(f"asked about {', '.join(extra)} (not a review field)")
 
@@ -164,15 +179,16 @@ def trace_totals(trace_path):
     return totals
 
 
-def human_answer(case_id, paths):
+def human_answer(case_id, paths, request=None):
     """What the reviewer types for each C4 path ("changes.1.dob"), from truth. A missing document
-    ("documents.bill_of_sale") is answered True, meaning the reviewer got it. Unknown paths get ""."""
+    ("documents.bill_of_sale") is answered True, meaning the reviewer got it. Unknown paths get "".
+    With the request, a change path is read from the same change in truth, whatever order intake listed it in."""
     truth = load_truth(case_id)
     changes = truth["expected_changes"]
     top = {"policy_id": load_meta(case_id)["policy_id"], "effective_date": truth["expected_effective_date"]}
     answers = {}
     for path in paths:
-        parts = path.split(".")
+        parts = truth_path(path, request, truth).split(".")
         if parts[0] == "documents":
             answers[path] = True
         elif len(parts) == 3 and parts[0] == "changes" and parts[1].isdigit() and int(parts[1]) < len(changes):

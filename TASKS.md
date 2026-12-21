@@ -72,6 +72,7 @@ Endorse scored 29/40 on the original set (`results/20261221-180715-719448.json`)
 |---|---|---|---|---|
 | **W5-P** Endorse patches | Opus | `patches/`, `tests/test_agent_fixes.py`, `intake/extract.py` cost | – | failing tests (xfail) plus patches Dhruv applies to `agent/`: 01 vehicle without a year, 02 rules check out of tokens, 03 fill from the policy before asking, 04 policy by sender, 05 Judge audits escalations and no-change claims, 06 Judge flags extra endorsements, 07 prompt caching. They apply in order and `make test` passes with all of them; intake cost prices cache reads and writes |
 | **W5-J** Judge lab | Opus (lane-opus) | `evals/judge_lab.py` | – | plants bad writes and wrong claims on real cases and measures the Judge's catch rate and false alarms, with no paid calls |
+| **W5-R2** Fix-loop round 2 | orchestrator | `patches/08`, `tests/test_agent_round2.py`, `evals/score.py`, `evals/run.py`, `intake/extract.py` | W5-P applied | patch 08 re-checks the request against the policy as it was before any write after a pause; review paths matched by change, not position; the email's own date is a sure effective date |
 
 ## L7 · Pre-ship prompt
 ```

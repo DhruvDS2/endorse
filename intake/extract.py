@@ -233,6 +233,8 @@ def build_request(case_id, data, sent_date, attachments=()):
     email = (data.get("requester_email") or "").strip()
     conf("requester_email", email, "@" not in email)
     conf("effective_date", effective, not valid_iso(effective))
+    if effective and effective == sent_date:
+        confidence["effective_date"] = 1.0  # the request date is always an acceptable default (manual §4.2)
 
     changes = []
     for i, raw in enumerate(raw_changes):
