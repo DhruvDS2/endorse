@@ -1,6 +1,7 @@
 import json
 import sqlite3
 from contextlib import closing
+from types import SimpleNamespace
 
 import pytest
 
@@ -251,6 +252,25 @@ def test_cost_tokens_and_steps_come_from_the_trace(db_path, tmp_path):
 
 def test_human_answer_says_a_missing_document_arrived():
     assert human_answer("C-0006", ["documents.bill_of_sale"]) == {"documents.bill_of_sale": True}
+
+
+INTAKE_ORDER_C0023 = SimpleNamespace(changes=[SimpleNamespace(type="replace_vehicle"), SimpleNamespace(type="add_driver")])
+
+
+def test_human_answer_finds_the_change_whatever_order_intake_listed_it_in():
+    # truth lists C-0023's add_driver first; intake listed it second
+    assert human_answer("C-0023", ["changes.1.dob"], INTAKE_ORDER_C0023) == {"changes.1.dob": "2006-05-17"}
+    assert human_answer("C-0023", ["changes.1.dob"]) == {"changes.1.dob": ""}
+
+
+def test_review_paths_are_matched_by_change_not_position(db_path):
+    asked = ["changes.1.dob"]
+    result = score_case("C-0023", db_path, Outcome(status="done"), asked, request=INTAKE_ORDER_C0023)
+    assert result["review_found"]
+    assert not [d for d in result["details"] if "never paused" in d or "not a review field" in d]
+    wrong = score_case("C-0023", db_path, Outcome(status="done"), ["changes.0.dob"], request=INTAKE_ORDER_C0023)
+    assert "never paused on changes.0.dob" in wrong["details"]
+    assert "asked about changes.0.dob (not a review field)" in wrong["details"]
 
 
 def test_human_answer_reads_truth():

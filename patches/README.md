@@ -288,6 +288,39 @@ The case results below are predictions from the code, the traces and the intake 
 
 ---
 
+## 08 · re-check against the original policy (fix-loop round 2)
+
+Round 1 (`results/20261221-202424-47dd63.json`, 01–07 applied) passed 13 of 15. C-0023 failed like this:
+- job 1 bound the Highlander replacement
+- Endorse paused for the new driver's DOB
+- after the answer, `ask()` re-ran `planner.gates` against the policy Endorse had just changed
+- that policy has no 2014 Highlander, so Endorse escalated `target_not_found` with a write already on the policy
+- the Judge FAILed it
+
+The gates are about the request as sent, so after a pause they now see `plan.before`, the policy as it was before
+any write.
+
+- Files: `agent/loop.py` (one line)
+- Needs: 01–07 applied first
+- Test: `tests/test_agent_round2.py::test_08_a_pause_after_a_bound_job_rechecks_the_original_policy`
+- If 01–07 are already applied:
+
+```sh
+git apply patches/08-recheck-against-the-original-policy.patch
+make test
+```
+
+The test is a new file, so applying 08 doesn't touch `tests/test_agent_fixes.py`.
+
+Two other round-1 failures were fixed outside `agent/` on the same branch:
+- **C-0023 (eval harness):** the simulated human and the review grader looked fields up by position in truth's
+  change list. Intake had listed C-0023's changes in the other order, so the reviewer answered `""` for the DOB.
+  `evals/score.py` now matches a path to the same change by type.
+- **C-0008 (intake):** an effective date equal to the email's own date gets confidence 1.0 (manual §4.2: the request
+  date is always an acceptable default).
+
+---
+
 ## Predicted results on the 11 Dec 21 failures
 
 Fixed, if decide proceeds as it did on similar cases: C-0003, C-0006, C-0009, C-0022, C-0023, C-0027, C-0031, C-0034,
@@ -300,8 +333,9 @@ passing cases at risk: C-0018 (see 02). C-0036 keeps escalating, now for the rig
   - In `planner.gates`, a `replace_vehicle` whose `new_vin` is filled in but fails `intake.extract.vin_ok` would
     escalate `vin_not_17_chars` or `vin_check_digit_fails` (both SOP escalate rules), before decide sees it.
   - Of the 40 Dec 21 requests, only C-0018's new VIN fails `vin_ok`, and its truth is that escalation.
-- **C-0008's effective date:** intake should treat the Date-header date of an undated request as sure (SOP
-  `no_effective_date`).
+- **C-0008's effective date:** done in round 2 (intake, see 08 above).
+- **VIN gate:** in round 1, decide itself escalated C-0018 as `vin_check_digit_fails`, so it passed. The gate is
+  still the safer place for this check.
 - **Street-suffix normalisation in the Judge:** settle "Ln"/"Lane", "Dr"/"Drive" and so on in code before
   `all_same` asks the model. It would have to touch only the last word of the street, because "St" can also mean
   Saint. I left it out because it's easy to get subtly wrong.

@@ -164,7 +164,7 @@ def run_agent(module_name, request, panel, model, trace_path, timeout):
                 return None, asked, "crash", f"agent exited with code {proc.exitcode}"
             if kind == "ask":
                 asked.extend(payload)
-                conn.send(score.human_answer(request.case_id, payload))
+                conn.send(score.human_answer(request.case_id, payload, request))
             elif kind == "outcome":
                 finished = True
                 outcome = Outcome(**payload)
@@ -201,7 +201,7 @@ def run_one(run_id, agent, module_name, model, request, fault, k, timeout):
         start = time.monotonic()
         outcome, asked, status, error = run_agent(module_name, request, p, model, trace_path, timeout)
         seconds = time.monotonic() - start
-    result = score.score_case(case_id, db_path, outcome, asked, trace_path)
+    result = score.score_case(case_id, db_path, outcome, asked, trace_path, request)
     if error:
         result["details"].append(f"{status}: {error}")
     return {
