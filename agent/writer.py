@@ -139,7 +139,7 @@ class Writer:
         self.page, self.panel, self.request, self.llm, self.trace = page, panel, request, llm, trace
 
     def write(self, goal, changes):
-        """Returns ("bound", pending, page_said) after pressing Bind & Issue, or ("stopped", reason)."""
+        """Returns ("bound", pending, page_said) after pressing Bind & Issue, or ("stopped", reason, rule ids)."""
         page, request = self.page, self.request
         log = []            # last few actions, so the model knows what it already did
         note = ""
@@ -154,18 +154,20 @@ class Writer:
                 rule = "effective_over_30_days_ahead" if "ERR 0x31" in text else "backdated_without_approval"
                 self.cancel_open_draft()
                 return "stopped", (f"{rule}: PolicyDesk refused the effective date {request.effective_date} "
-                                   f"({'0x31' if 'ERR 0x31' in text else '0x32'})")
+                                   f"({'0x31' if 'ERR 0x31' in text else '0x32'})"), [rule]
             seen, elements = observe(page)
             done = "\n".join(log[-8:]) or "(nothing yet)"
-            content = f"GOAL\n{goal}\n\nDONE SO FAR\n{done}\n\n{note}\n\nPAGE\n{seen}"
+            content = [{"type": "text", "text": f"GOAL\n{goal}", "cache_control": {"type": "ephemeral"}},
+                       {"type": "text", "text": f"DONE SO FAR\n{done}\n\n{note}\n\nPAGE\n{seen}"}]
             call = self.llm.complete(SYSTEM, [{"role": "user", "content": content}], TOOLS)
             summary = f"writer: {call.name} {json.dumps(call.args)}"
-            self.trace.log("decide", summary, call.text, model=self.llm.model, tokens=call.tokens, cost=call.cost_usd)
+            self.trace.log("decide", summary, f"{call.text} {call.usage_note()}".strip(), model=self.llm.model,
+                           tokens=call.tokens, cost=call.cost_usd)
             note = ""
 
             if call.name == "escalate":
                 self.cancel_open_draft()
-                return "stopped", call.args.get("reason", "writer escalated")
+                return "stopped", call.args.get("reason", "writer escalated"), []
             if call.name == "bind":
                 bind = self.bind(changes)
                 if isinstance(bind, str):
@@ -181,7 +183,7 @@ class Writer:
             self.trace.log("act", summary, result, ok=ok)
             log.append(f"{summary} -> {result}")
         self.cancel_open_draft()
-        return "stopped", f"writer gave up after {MAX_STEPS} steps"
+        return "stopped", f"writer gave up after {MAX_STEPS} steps", []
 
     def bind(self, changes):
         """Code commits: check the Quote, press Bind & Issue (and Resolve if asked), report what the page said.

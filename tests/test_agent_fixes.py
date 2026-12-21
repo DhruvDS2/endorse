@@ -236,14 +236,12 @@ def no_manual(monkeypatch):
 # ---------- 01 · find the vehicle when intake couldn't read its year ----------
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/01-vehicle-without-year.patch")
 def test_01_vehicle_without_a_year_matches_on_make_and_model():
     req, before = c0006()
     [found] = verify.find_vehicle(before["vehicles"], req.changes[0])
     assert found["vin"] == ALTIMA[3]
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/01-vehicle-without-year.patch")
 @pytest.mark.parametrize("case", [c0006, c0027, c0036])
 def test_01_gate_lets_a_yearless_replacement_through(case):
     req, before = case()
@@ -263,7 +261,6 @@ def test_01_a_year_still_has_to_match():
     assert verify.find_vehicle(before["vehicles"], req.changes[0]) == []
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/01-vehicle-without-year.patch")
 def test_01_judge_passes_a_correct_yearless_replacement(monkeypatch):
     req, before = c0006()
     after = json.loads(json.dumps(before))
@@ -276,7 +273,6 @@ def test_01_judge_passes_a_correct_yearless_replacement(monkeypatch):
 # ---------- 02 · the rules check runs out of tokens ----------
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/02-rules-check-out-of-tokens.patch")
 def test_02_a_reply_cut_off_at_max_tokens_is_retried_with_more_room():
     client = FakeClient(response("max_tokens", THINKING),
                         response("tool_use", THINKING, tool_use("decision", PROCEED)))
@@ -298,7 +294,6 @@ def test_02_a_reply_with_no_tool_call_still_gets_the_nudge():
     assert client.calls[1]["messages"][-1]["content"] == "Call exactly one of the tools now."
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/02-rules-check-out-of-tokens.patch")
 def test_02_decide_gives_the_model_room_to_think(no_manual):
     req, before = c0035()
     llm = FakeLLM()
@@ -306,7 +301,6 @@ def test_02_decide_gives_the_model_room_to_think(no_manual):
     assert llm.seen[0]["max_tokens"] >= 4096
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/02-rules-check-out-of-tokens.patch")
 def test_02_no_decision_escalates_under_its_own_rule_and_logs_why(no_manual):
     req, before = c0035()
     trace = FakeTrace()
@@ -315,7 +309,6 @@ def test_02_no_decision_escalates_under_its_own_rule_and_logs_why(no_manual):
     assert "max_tokens" in trace.events[-1]["output"]
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/02-rules-check-out-of-tokens.patch")
 def test_02_judge_formatting_check_has_room_to_think():
     llm = FakeLLM(Call("same_value", {"answers": [{"field": "garaging_street", "same": True}]}))
     fuzzy = {"garaging_street": {"want": "1290 Larkspur Lane", "got": "1290 Larkspur Ln"}}
@@ -326,7 +319,6 @@ def test_02_judge_formatting_check_has_room_to_think():
 # ---------- 03 · settle unsure fields from the policy record before asking ----------
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/03-fill-from-policy-before-asking.patch")
 @pytest.mark.parametrize("case, path, value", [
     (c0003, "changes.0.last", "Whitfield"),
     (c0035, "changes.0.last", "Dunaway"),
@@ -344,7 +336,6 @@ def test_03_the_record_answers_what_intake_was_unsure_of(case, path, value):
     assert planner.review_paths(req) == []
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/03-fill-from-policy-before-asking.patch")
 @pytest.mark.parametrize("case, paths", [
     (c0005, ["changes.0.license_no"]),
     (c0014, ["changes.1.license_no"]),
@@ -357,7 +348,6 @@ def test_03_real_review_fields_still_pause(case, paths):
     assert planner.review_paths(req) == paths
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/03-fill-from-policy-before-asking.patch")
 def test_03_an_ambiguous_or_contradicted_record_settles_nothing():
     email = "colby.whitfield@homemail.example"
     two = request("C-9001", email, [remove("Natalie", "")], missing=["changes.0.last"])
@@ -371,14 +361,12 @@ def test_03_an_ambiguous_or_contradicted_record_settles_nothing():
         ["changes.0.last"], ["changes.0.last"], ["changes.0.old_vin"]]
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/03-fill-from-policy-before-asking.patch")
 def test_03_c0022_binds_as_one_endorsement():
     req, before = c0022()
     planner.fill_from_policy(req, before)
     assert planner.split_jobs(req, planner.review_paths(req), []) == [([0, 1], False)]
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/03-fill-from-policy-before-asking.patch")
 def test_03_reader_settles_from_the_record_before_asking(monkeypatch, no_manual):
     req, before = c0003()
     monkeypatch.setattr(Reader, "open_policy", lambda self: "")
@@ -432,7 +420,6 @@ def c0008(sender="brooke_ochoa@netmail.example"):
     return req
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/04-find-policy-by-sender.patch")
 def test_04_no_policy_number_but_the_sender_is_the_insured(live_panel, no_manual):
     req = c0008()
     plan = read_live(live_panel, req)
@@ -454,21 +441,18 @@ def audit(monkeypatch, req, before, status, bound=(), after=None, **kwargs):
     return Judge(None, PANEL, FakeLLM(), FakeTrace()).audit(req, before, status, list(bound), **kwargs)
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
 @pytest.mark.parametrize("rules", [["no_decision"], [], ["the writer gave up after 40 steps"], ["has_own_policy"]])
 def test_05_an_escalation_citing_no_escalation_rule_is_unsure(monkeypatch, rules):
     req, before = c0035()
     assert audit(monkeypatch, req, before, "escalated", rules=rules).result == "UNSURE"
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
 @pytest.mark.parametrize("rule", ["out_of_state_move", "backdated_without_approval", "driver_still_in_household"])
 def test_05_an_escalation_citing_a_sop_rule_passes(monkeypatch, rule):
     req, before = c0035()
     assert audit(monkeypatch, req, before, "escalated", rules=[rule]).result == "PASS"
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
 @pytest.mark.parametrize("sender, result", [("terrence.dunaway@inbox.example", "UNSURE"),
                                             ("someone.else@inbox.example", "PASS")])
 def test_05_wrong_requester_is_checked_on_the_judges_own_read(monkeypatch, sender, result):
@@ -477,7 +461,6 @@ def test_05_wrong_requester_is_checked_on_the_judges_own_read(monkeypatch, sende
     assert audit(monkeypatch, req, before, "escalated", rules=["wrong_requester"]).result == result
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch (and 01)")
 @pytest.mark.parametrize("model, result", [("Altima", "UNSURE"), ("Maxima", "PASS")])
 def test_05_target_not_found_is_checked_with_the_same_matching(monkeypatch, model, result):
     req, before = c0006()
@@ -485,7 +468,6 @@ def test_05_target_not_found_is_checked_with_the_same_matching(monkeypatch, mode
     assert audit(monkeypatch, req, before, "escalated", rules=["target_not_found"]).result == result
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
 @pytest.mark.parametrize("change", [add("Rochelle", "Dyer", "1969-10-30", "942615708"), remove("Neil", "Dunaway"),
                                     address()])
 def test_05_a_no_change_claim_fails_when_the_request_is_not_on_the_policy(monkeypatch, change):
@@ -502,7 +484,6 @@ def test_05_a_no_change_claim_passes_when_the_request_is_already_true(monkeypatc
     assert audit(monkeypatch, req, before, "done").result == "PASS"
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
 def test_05_writer_stop_carries_the_rule_id():
     req, _ = c0036()
     page = StubPage("ERR 0x32: Backdated change requires an approval code")
@@ -510,7 +491,6 @@ def test_05_writer_stop_carries_the_rule_id():
     assert stopped[0] == "stopped" and stopped[2] == ["backdated_without_approval"]
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
 @pytest.mark.parametrize("rules, verdict", [(["out_of_state_move"], "PASS"), (["no_decision"], "UNSURE")])
 def test_05_endorse_hands_the_judge_rule_ids_only(monkeypatch, rules, verdict):
     req, before = c0035()
@@ -549,7 +529,6 @@ HECTOR = {"name": "Hector Lucero", "dob": "1998-08-03", "license_no": "074529183
           "relation": "other"}
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/06-judge-flags-extra-endorsements.patch (and 03, 05)")
 def test_06_two_endorsements_after_a_needless_pause_are_flagged(monkeypatch):
     req, before = c0022("Castellanos")
     after = bound(before, [before["drivers"][0], HECTOR], "END-1204", "END-1205")
@@ -557,7 +536,6 @@ def test_06_two_endorsements_after_a_needless_pause_are_flagged(monkeypatch):
     assert verdict.result == "UNSURE" and "2 new endorsements" in verdict.reason
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/06-judge-flags-extra-endorsements.patch (and 03, 05)")
 def test_06_two_endorsements_for_a_clear_request_are_flagged(monkeypatch):
     email = "dana.whitcombe@mailbox.example"
     req = request("C-9004", email, [address()], effective="2026-12-12")
@@ -581,7 +559,6 @@ def test_06_a_real_pause_may_split_into_two_endorsements(monkeypatch):
 # ---------- 07 · prompt caching ----------
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/07-prompt-caching.patch (and 02, 05)")
 def test_07_writer_caches_the_system_and_the_goal_and_nothing_else():
     req, _ = c0035()
     client = FakeClient(response("tool_use", tool_use("escalate", {"reason": "stop here"}),
@@ -599,7 +576,6 @@ def test_07_writer_caches_the_system_and_the_goal_and_nothing_else():
     assert "cache write 900" in trace.events[0]["output"]
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/07-prompt-caching.patch (and 02, 05)")
 def test_07_call_records_cache_tokens_and_prices_them():
     client = FakeClient(response("tool_use", tool_use("decision", PROCEED), input_tokens=300, output_tokens=200,
                                  cache_read_input_tokens=5000, cache_creation_input_tokens=0))
@@ -608,7 +584,6 @@ def test_07_call_records_cache_tokens_and_prices_them():
     assert call.cost_usd == pytest.approx((300 * 2.0 + 200 * 10.0 + 5000 * 0.10) / 1_000_000)
 
 
-@pytest.mark.xfail(strict=True, reason="needs patches/07-prompt-caching.patch (and 02, 05)")
 def test_07_decide_puts_the_static_sops_before_the_case(no_manual):
     req, before = c0035()
     llm = FakeLLM()

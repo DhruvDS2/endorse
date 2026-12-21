@@ -16,6 +16,7 @@ class Plan:
     before: dict = field(default_factory=dict)      # old fields, as PolicyDesk showed them
     gates: planner.Gates = field(default_factory=planner.Gates)
     review_paths: list = field(default_factory=list)  # fields a human must fill first
+    rules: list = field(default_factory=list)         # rule ids behind the decision (all the Judge is told)
 
 
 class Reader:
@@ -27,12 +28,19 @@ class Reader:
     def read(self):
         request = self.request
         if not request.policy_id:
-            return Plan("escalate", "no policy number to work on")
+            found = self.find_by_sender()
+            self.trace.log("observe", "reader: no policy number, searched the sender's email", ", ".join(found) or "none")
+            if len(found) != 1:
+                return Plan("escalate", "no policy number to work on")
+            request.policy_id = found[0]
         problem = self.open_policy()
         if problem:
             return Plan("escalate", problem)
         before = verify.read_policy(self.page, self.panel.base_url, request.policy_id, self.trace)
         self.trace.log("observe", "reader: old fields", summarize(before))
+        settled = planner.fill_from_policy(request, before)
+        if settled:
+            self.trace.log("observe", "reader: settled from the policy record", ", ".join(settled))
 
         gates = planner.gates(request, before)
         paths = planner.review_paths(request)
@@ -40,7 +48,7 @@ class Reader:
         reason = decision.reason
         if decision.action == "escalate" and decision.sop_rules:
             reason = f"{', '.join(decision.sop_rules)}: {reason}"
-        plan = Plan(decision.action, reason, before, gates, paths)
+        plan = Plan(decision.action, reason, before, gates, paths, decision.sop_rules)
         if plan.action == "proceed":
             todo = [c for i, c in enumerate(request.changes) if i not in gates.skip]
             after = verify.predict(before, todo)
@@ -61,6 +69,18 @@ class Reader:
         problem = verify.precheck(page, policy_id)
         self.trace.log("verify", "reader: precheck right policy", problem or policy_id, ok=not problem)
         return problem
+
+    def find_by_sender(self):
+        """Policy numbers PolicyDesk's search lists for the sender's email. The wrong_requester gate still checks
+        the insured email matches exactly once the policy is open."""
+        email = self.request.requester_email
+        if not email:
+            return []
+        page = self.page
+        page.get_by_label("Search", exact=True).fill(email)
+        page.get_by_role("button", name="Search", exact=True).click()
+        page.wait_for_load_state()
+        return [row[0] for row in verify.table_with(page, ["Policy #", "Insured"])]
 
 
 def summarize(state):

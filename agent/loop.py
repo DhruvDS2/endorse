@@ -34,7 +34,7 @@ class Endorse:
         self.trace.log("act", "log in", "PolicyDesk session open")
         plan = Reader(self.page, self.panel, self.request, self.llm, self.trace).read()
         if plan.action == "escalate":
-            return self.finish("escalated", plan.reason, plan.before)
+            return self.finish("escalated", plan.reason, plan.before, plan.rules)
         if plan.action == "no_change":
             return self.finish("done", f"no change: {plan.reason}", plan.before)
 
@@ -42,15 +42,16 @@ class Endorse:
         before, gates = plan.before, plan.gates
         for job, (indexes, ask_first) in enumerate(planner.split_jobs(self.request, plan.review_paths, gates.skip), 1):
             if ask_first:
-                gates = self.ask(plan.review_paths, before)
+                gates = self.ask(plan.review_paths, plan.before)
                 if gates.escalate:
-                    return self.finish("escalated", f"{gates.rule}: {gates.escalate}", plan.before)
+                    return self.finish("escalated", f"{gates.rule}: {gates.escalate}", plan.before, [gates.rule])
                 indexes = [i for i in indexes if i not in gates.skip]
             if not indexes:
                 continue
             result = self.endorse(job, writer, [self.request.changes[i] for i in indexes], before, gates.notes)
-            if isinstance(result, str):
-                return self.finish("escalated", result, plan.before)
+            if isinstance(result, tuple):
+                reason, rules = result
+                return self.finish("escalated", reason, plan.before, rules)
             before = result
         summary = ", ".join(f"{e} {s}" for e, s in self.bound) or "nothing to bind"
         return self.finish("done", summary, plan.before)
@@ -65,7 +66,7 @@ class Endorse:
         return planner.gates(self.request, before)
 
     def endorse(self, job, writer, changes, before, notes):
-        """One endorsement: the Writer tries, Endorse grades. Returns the new state, or a reason to escalate."""
+        """One endorsement: the Writer tries, Endorse grades. Returns the new state, or (reason, rule ids) to escalate."""
         request = self.request
         predicted = verify.predict(before, changes)
         intents = verify.write_intents(request.case_id, job, request.policy_id, changes, predicted)
@@ -83,7 +84,7 @@ class Endorse:
                     return after
             attempt_result = writer.write(goal, changes)
             if attempt_result[0] == "stopped":
-                return attempt_result[1]
+                return attempt_result[1:]
             _, pending, page_said = attempt_result
             after = verify.read_back(self.browser, self.panel, request.policy_id, self.trace)
             grade = verify.diff(before, after, intents, request.effective_date, pending)
@@ -91,7 +92,7 @@ class Endorse:
                            ok=grade.status == "verified")
             step = recover.after_bind(grade, page_said)
             if step == "escalate":
-                return f"write landed but doesn't match: {json.dumps(grade.diff)[:500]}"
+                return f"write landed but doesn't match: {json.dumps(grade.diff)[:500]}", []
             if step == "retry":
                 self.trace.log("recover", "nothing landed: writer tries again",
                                "false_success" if page_said == "bound" else page_said)
@@ -104,15 +105,16 @@ class Endorse:
             self.bound += [(e["id"], e["status"]) for e in new]
             self.committed |= keys
             return after
-        return "write still hasn't landed after a retry"
+        return "write still hasn't landed after a retry", []
 
-    def finish(self, status, reason, before):
-        """Endorse's answer goes to the Judge before it's returned. A FAIL sends the case to a human."""
+    def finish(self, status, reason, before, rules=()):
+        """Endorse's answer goes to the Judge before it's returned. A FAIL sends the case to a human.
+        For an escalation the Judge gets the rule ids Endorse cited, never the reasoning behind them."""
         kind = "escalate" if status == "escalated" else "done"
         self.trace.log(kind, f"endorse: {status}", reason)
         if before:
             verdict = Judge(self.browser, self.panel, self.llm, self.trace).audit(
-                self.request, before, status, [e for e, _ in self.bound])
+                self.request, before, status, [e for e, _ in self.bound], list(rules))
             if verdict.result == "FAIL":
                 status, reason = "escalated", f"judge FAIL: {verdict.reason} (endorse said: {reason})"
             elif verdict.result == "UNSURE":

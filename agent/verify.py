@@ -105,10 +105,12 @@ def find_driver(drivers, first, last):
 
 
 def find_vehicle(vehicles, change):
+    """By VIN, else by year, make and model. With no year (intake couldn't read it) make and model alone; callers
+    still need exactly one match."""
     if change.old_vin:
         return [v for v in vehicles if norm(v["vin"]) == norm(change.old_vin)]
-    return [v for v in vehicles if (norm(v["year"]), norm(v["make"]), norm(v["model"])) ==
-            (norm(change.old_year), norm(change.old_make), norm(change.old_model))]
+    keys = ("make", "model") if change.old_year is None else ("year", "make", "model")
+    return [v for v in vehicles if all(norm(v[k]) == norm(getattr(change, f"old_{k}")) for k in keys)]
 
 
 def apply(state, c):

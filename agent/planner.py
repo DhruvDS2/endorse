@@ -11,6 +11,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
+import yaml
+
 from intake.extract import needs_review
 
 from agent.verify import find_driver, find_vehicle, full_name, norm
@@ -83,6 +85,53 @@ def review_paths(request):
     return paths
 
 
+def fill_from_policy(request, before):
+    """Settle unsure fields the policy record can answer, before anyone is asked. Returns the paths it settled.
+
+    The policy number and the sender's email confirm each other when the policy's insured email is the sender's.
+    A driver or vehicle being removed, renamed or replaced is looked up with what intake read: when exactly one
+    matches, its blank unsure fields are filled from the record and the others are settled if the record agrees.
+    New values (an address, a new driver, a new VIN) are never filled in."""
+    unsure = set(needs_review(request))
+    settled = []
+    sender = request.requester_email
+    if request.policy_id and sender and norm(sender) == norm(before["policy"]["insured_email"]):
+        settled += [p for p in ("policy_id", "requester_email") if p in unsure]
+    for i, c in enumerate(request.changes):
+        for name, value in target_fields(c, before).items():
+            path = f"changes.{i}.{name}"
+            if path not in unsure:
+                continue
+            if getattr(c, name) in ("", None):
+                setattr(c, name, value)
+            if norm(getattr(c, name)) == norm(value):
+                settled.append(path)
+    for path in settled:
+        request.confidence[path] = 1.0
+        if path in request.missing:
+            request.missing.remove(path)
+    return settled
+
+
+def target_fields(c, before):
+    """The record's fields for the one driver or vehicle a change targets; {} unless exactly one matches."""
+    if c.type in ("remove_driver", "name_correction"):
+        first, last = ("first", "last") if c.type == "remove_driver" else ("driver_first", "driver_last")
+        given = getattr(c, first)
+        found = find_driver(before["drivers"], given, getattr(c, last)) if given else []
+        if len(found) != 1:
+            return {}
+        words, n = found[0]["name"].split(), len(given.split())
+        return {first: " ".join(words[:n]), last: " ".join(words[n:])}
+    if c.type == "replace_vehicle":
+        found = find_vehicle(before["vehicles"], c)
+        if len(found) != 1:
+            return {}
+        v = found[0]
+        return {"old_vin": v["vin"], "old_year": int(v["year"]), "old_make": v["make"], "old_model": v["model"]}
+    return {}
+
+
 def split_jobs(request, paths, skip):
     """[(change indexes, ask_first)]. A top-level path (policy_id, effective_date, a document) blocks everything."""
     todo = [i for i in range(len(request.changes)) if i not in skip]
@@ -110,6 +159,18 @@ def set_path(request, path, value):
 
 def load_sops():
     return "\n\n".join(p.read_text() for p in sorted(SOPS_DIR.glob("*.md")))
+
+
+GATE_RULES = ("wrong_requester", "driver_under_16", "target_not_found")    # the escalations gates() can return
+
+
+def escalation_rules():
+    """Rule ids an escalation can cite: every SOP rule whose outcome is escalate_rule, plus the code gates."""
+    ids = set(GATE_RULES)
+    for path in SOPS_DIR.glob("*.md"):
+        front = yaml.safe_load(path.read_text().split("---\n")[1])
+        ids |= {rule["id"] for rule in front["rules"] if rule["outcome"] == "escalate_rule"}
+    return ids
 
 
 def manual_sections(request, before):
@@ -146,6 +207,7 @@ The servicing manual overrides the SOPs where they disagree. Cite only manual se
 ones your decision actually rests on.
 Don't escalate for: fields listed under "a human will fill these" (they get asked separately), effective date
 windows and approval codes (PolicyDesk checks those), or anything listed under "already checked in code"."""
+DECIDE_MAX_TOKENS = 4096    # adaptive thinking counts against this; 600 ran out on 5 of the 40 eval cases
 
 
 def decide(request, before, g, paths, llm, trace):
@@ -168,14 +230,17 @@ def decide(request, before, g, paths, llm, trace):
               f"A HUMAN WILL FILL THESE: {', '.join(paths) or 'none'}\n"
               f"ALREADY CHECKED IN CODE: requester is the named insured; driver ages; drivers/vehicles to remove or "
               f"replace exist on the policy{'; already listed: changes ' + str(g.skip) if g.skip else ''}\n\n"
-              f"SOPS\n{load_sops()}\n\nSERVICING MANUAL SECTIONS\n{shown}")
-    call = llm.complete(DECIDE_SYSTEM, [{"role": "user", "content": prompt}], [DECIDE_TOOL], max_tokens=600)
-    args = call.args if call.name == "decision" else {"action": "escalate", "reason": "model gave no decision"}
+              f"SERVICING MANUAL SECTIONS\n{shown}")
+    system = f"{DECIDE_SYSTEM}\n\nSOPS\n{load_sops()}"    # static, so it sits in the cached prefix ahead of the case
+    call = llm.complete(system, [{"role": "user", "content": prompt}], [DECIDE_TOOL], max_tokens=DECIDE_MAX_TOKENS)
+    no_decision = {"action": "escalate", "reason": "model gave no decision", "sop_rules": ["no_decision"]}
+    args = call.args if call.name == "decision" else no_decision
     known = {s["section_id"] for s in sections}
     cited = [s for s in args.get("sections", []) if s in known]
     decision = Decision(args.get("action", "escalate"), args.get("reason", ""), args.get("sop_rules", []), cited)
-    trace.log("decide", f"{decision.action}: {', '.join(decision.sop_rules) or 'no SOP rule'}", decision.reason,
-              model=llm.model, tokens=call.tokens, cost=call.cost_usd, rules=cited)
+    trace.log("decide", f"{decision.action}: {', '.join(decision.sop_rules) or 'no SOP rule'}",
+              f"{decision.reason} {call.usage_note()}", model=llm.model, tokens=call.tokens, cost=call.cost_usd,
+              rules=cited)
     return decision
 
 
