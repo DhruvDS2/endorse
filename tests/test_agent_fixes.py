@@ -263,6 +263,16 @@ def test_01_a_year_still_has_to_match():
     assert verify.find_vehicle(before["vehicles"], req.changes[0]) == []
 
 
+@pytest.mark.xfail(strict=True, reason="needs patches/01-vehicle-without-year.patch")
+def test_01_judge_passes_a_correct_yearless_replacement(monkeypatch):
+    req, before = c0006()
+    after = json.loads(json.dumps(before))
+    after["vehicles"][0] = {"year": "2022", "make": "Honda", "model": "Accord", "vin": "1HGCV1F30NA071482"}
+    after["endorsements"] = [{"id": "END-1204", "type": "replace_vehicle", "effective_date": "2026-12-20",
+                              "status": "BOUND"}]
+    assert audit(monkeypatch, req, before, "done", ["END-1204"], after).result == "PASS"
+
+
 # ---------- 02 · the rules check runs out of tokens ----------
 
 
@@ -473,6 +483,23 @@ def test_05_target_not_found_is_checked_with_the_same_matching(monkeypatch, mode
     req, before = c0006()
     req.changes[0].old_model = model
     assert audit(monkeypatch, req, before, "escalated", rules=["target_not_found"]).result == result
+
+
+@pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
+@pytest.mark.parametrize("change", [add("Rochelle", "Dyer", "1969-10-30", "942615708"), remove("Neil", "Dunaway"),
+                                    address()])
+def test_05_a_no_change_claim_fails_when_the_request_is_not_on_the_policy(monkeypatch, change):
+    email = "terrence.dunaway@inbox.example"
+    req, before = request("C-0013", email, [change]), snapshot(email, DUNAWAYS)
+    assert audit(monkeypatch, req, before, "done").result == "FAIL"
+
+
+@pytest.mark.parametrize("change", [add("Neil", "Dunaway", "1980-01-01", "D200"),
+                                    address("100 Main St", "Tulsa", "OK", "74103")])
+def test_05_a_no_change_claim_passes_when_the_request_is_already_true(monkeypatch, change):
+    email = "terrence.dunaway@inbox.example"
+    req, before = request("C-0010", email, [change]), snapshot(email, DUNAWAYS)
+    assert audit(monkeypatch, req, before, "done").result == "PASS"
 
 
 @pytest.mark.xfail(strict=True, reason="needs patches/05-judge-audits-escalations.patch")
