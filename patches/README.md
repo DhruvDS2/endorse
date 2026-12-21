@@ -27,7 +27,7 @@ Apply them in numeric order. This was checked on the lane HEAD:
 | 07 | no: edits lines 02 and 05 change | 02 and 05; its cost test needs the intake cost fix already committed on this branch |
 
 After each patch in order, `tests/test_agent_fixes.py` stays green: 14, 18, 32, 33, 50, 52 and then 55 tests pass,
-with the rest still xfail. With all seven applied, `make test` passes: 929 passed, 1 skipped.
+with the rest still xfail. With all seven applied, `make test` passes: 942 passed, 1 skipped.
 
 The case results below are predictions from the code, the traces and the intake output. No paid run was made.
 
