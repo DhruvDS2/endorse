@@ -1,0 +1,29 @@
+{
+  "case_id": "C-0001",
+  "policy_id": "LSM-2048813",
+  "requester_email": "dana.whitcombe@mailbox.example",
+  "effective_date": "2026-12-20",
+  "changes": [
+    {
+      "type": "address",
+      "street": "1290 Larkspur Ln",
+      "city": "Georgetown",
+      "state": "TX",
+      "zip": "78628"
+    }
+  ],
+  "confidence": {
+    "policy_id": 0.98,
+    "requester_email": 1.0,
+    "effective_date": 0.95,
+    "changes.0.street": 0.97,
+    "changes.0.city": 0.98,
+    "changes.0.state": 0.95,
+    "changes.0.zip": 0.98,
+    "approval_code": 1.0
+  },
+  "missing": [],
+  "notes": "Garaging address change for the household; the Camry is kept at the new address. Customer says the move is within Texas. Effective date Dec 20 (2026-12-20) as requested, the weekend the last of their belongings move over. Customer states nothing else is changing.",
+  "approval_code": "",
+  "documents": {}
+}

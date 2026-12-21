@@ -1,0 +1,35 @@
+{
+  "case_id": "C-0002",
+  "policy_id": "LSM-3778050",
+  "requester_email": "landon.gentry@netmail.example",
+  "effective_date": "2026-12-12",
+  "changes": [
+    {
+      "type": "add_driver",
+      "first": "Josie",
+      "last": "Gentry",
+      "suffix": "",
+      "dob": "1990-04-03",
+      "license_no": "26114857",
+      "license_state": "TX",
+      "relation": "spouse"
+    }
+  ],
+  "confidence": {
+    "policy_id": 0.98,
+    "requester_email": 1.0,
+    "effective_date": 0.9,
+    "changes.0.first": 0.99,
+    "changes.0.last": 0.99,
+    "changes.0.suffix": 0.95,
+    "changes.0.dob": 0.98,
+    "changes.0.license_no": 0.95,
+    "changes.0.license_state": 0.98,
+    "changes.0.relation": 0.98,
+    "approval_code": 1.0
+  },
+  "missing": [],
+  "notes": "Sender says he married on the 5th and is adding his wife Josie Gentry. Her license (attached as license_josie.png) was issued 12/07/2026 in her married name. Effective date: \"this Saturday\" resolved from the email date of Tuesday 2026-12-08 to 2026-12-12. Sender says she will mostly drive the Outback on weekends. No vehicle change was requested.",
+  "approval_code": "",
+  "documents": {}
+}
