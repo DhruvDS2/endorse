@@ -65,6 +65,14 @@ Status (Dec 20): 2–7 done. v1 (#31) passed C-0001 + C-0007 × 6 faults, 14/14.
 | Row grow | #33 | Inbox row grows into the case view (260ms), Back / Esc reverse into the row, focus follows |
 | Case tabs | #34 | Email · Request · Agent run · Policy tabs, lime pill slides under the active tab, arrow / Home / End keys |
 
+## Wave 5 · Fixes from the Dec 21 headline eval
+Endorse scored 29/40 on the original set (`results/20261221-180715-719448.json`). The baseline, on the same intake, passed 8 of Endorse's 11 failures, so intake didn't cause those 8.
+
+| Lane | Model | Owns | Depends on | Done when |
+|---|---|---|---|---|
+| **W5-P** Endorse patches | Opus | `patches/`, `tests/test_agent_fixes.py`, `intake/extract.py` cost | – | failing tests (xfail) plus patches Dhruv applies to `agent/`: 01 vehicle without a year, 02 rules check out of tokens, 03 fill from the policy before asking, 04 policy by sender, 05 Judge audits escalations and no-change claims, 06 Judge flags extra endorsements, 07 prompt caching. They apply in order and `make test` passes with all of them; intake cost prices cache reads and writes |
+| **W5-J** Judge lab | Opus (lane-opus) | `evals/judge_lab.py` | – | plants bad writes and wrong claims on real cases and measures the Judge's catch rate and false alarms, with no paid calls |
+
 ## L7 · Pre-ship prompt
 ```
 Build a pre-ship harness for this repo, then run it.
