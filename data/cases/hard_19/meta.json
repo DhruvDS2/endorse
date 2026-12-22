@@ -1,0 +1,10 @@
+{
+  "case_id": "hard_19",
+  "sop": "address_change",
+  "policy_id": "LSM-4597561",
+  "faults": [
+    "renamed_bind"
+  ],
+  "attachments": [],
+  "category": "panel"
+}

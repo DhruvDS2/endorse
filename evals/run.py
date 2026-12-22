@@ -36,7 +36,7 @@ RESULTS_DIR = ROOT / "results"
 
 AGENTS = {"scripted": "evals.scripted_agent", "baseline": "agent.baseline", "endorse": "agent.loop"}
 CONDITIONS = ("none", "slow", "popup", "timeout", "false_fail", "false_success", "stale")
-SETS = ("all", "original", "regression", "sop")
+SETS = ("all", "original", "regression", "sop", "hard")
 PANEL_START = threading.Lock()
 
 
@@ -48,7 +48,7 @@ def in_set(case_id, name):
     if name == "original":
         number = re.fullmatch(r"C-(\d+)", case_id)
         return bool(number) and 1 <= int(number[1]) <= 40
-    prefix = {"all": "C-", "regression": "reg_", "sop": "sop_"}[name]
+    prefix = {"all": "C-", "regression": "reg_", "sop": "sop_", "hard": "hard_"}[name]
     return case_id.startswith(prefix)
 
 
@@ -194,8 +194,8 @@ def run_one(run_id, agent, module_name, model, request, fault, k, timeout):
     trace_path.parent.mkdir(parents=True, exist_ok=True)
     db.reset(db_path)
     before = score.policy_snapshot(case_id, db_path)
-    # A fault the panel doesn't know yet runs as none.
-    active = [fault] if fault in faults.FAULTS else []
+    # The condition plus the case's own panel twists from meta.json. A fault the panel doesn't know runs as none.
+    active = [f for f in (fault, *score.load_meta(case_id)["faults"]) if f in faults.FAULTS]
     with panel(db_path, case_today(case_id)) as p:
         faults.set_active(active, seed=zlib.crc32(case_id.encode()) + k, db_path=db_path)
         start = time.monotonic()

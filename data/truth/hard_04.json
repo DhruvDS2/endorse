@@ -1,0 +1,32 @@
+{
+  "case_id": "hard_04",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "pending_uw",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-10",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Mason", "last": "Fairbanks", "suffix": "", "dob": "2009-03-19", "license_no": "46019327", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "3370 Indian Paintbrush Blvd",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78748",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Tamara", "last": "Fairbanks", "suffix": "", "dob": "1974-11-08", "license_no": "28704572", "license_state": "TX", "relation": "self"},
+    {"first": "Cody", "last": "Fairbanks", "suffix": "", "dob": "1969-01-14", "license_no": "34843766", "license_state": "TX", "relation": "spouse"},
+    {"first": "Lowell", "last": "Fairbanks", "suffix": "", "dob": "2004-01-10", "license_no": "12162173", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1G1X5WJUXGR589027", "year": 2016, "make": "Chevrolet", "model": "Malibu"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

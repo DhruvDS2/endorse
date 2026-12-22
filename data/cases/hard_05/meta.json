@@ -1,0 +1,10 @@
+{
+  "case_id": "hard_05",
+  "sop": "replace_vehicle",
+  "policy_id": "LSM-7056102",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale_mazda.png"
+  ],
+  "category": "conflict"
+}

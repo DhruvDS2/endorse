@@ -43,6 +43,75 @@ SEED_ENDORSEMENTS = {
                     "created_at": "2026-12-04T19:02:44+00:00", "premium_before": 231850},
 }
 
+# Written by hand and appended last, so every policy above stays byte-for-byte the same: the hard set's
+# household with two drivers named Ava, and one insured who holds two policies.
+HARD_POLICIES = [
+    {
+        "id": "LSM-6630418",
+        "insured_name": "Megan Holt",
+        "insured_email": "megan.holt@inbox.example",
+        "garaging_street": "1418 Sassafras Ln",
+        "garaging_city": "Conway",
+        "garaging_state": "AR",
+        "garaging_zip": "72034",
+        "effective_date": "2026-10-28",
+        "premium_cents": 135400,
+        "status": "active",
+        "drivers": [
+            {"first": "Megan", "last": "Holt", "suffix": "", "dob": "1975-06-21", "license_no": "948105562",
+             "license_state": "AR", "relation": "self"},
+            {"first": "Tyler", "last": "Holt", "suffix": "", "dob": "1973-02-08", "license_no": "936620417",
+             "license_state": "AR", "relation": "spouse"},
+            {"first": "Ava", "last": "Holt", "suffix": "", "dob": "2004-09-30", "license_no": "925183306",
+             "license_state": "AR", "relation": "child"},
+            {"first": "Ava", "last": "Brennan", "suffix": "", "dob": "2002-04-17", "license_no": "961047728",
+             "license_state": "AR", "relation": "other"},
+        ],
+        "vehicles": [
+            {"vin": "2T3VEGSB4KH607844", "year": 2019, "make": "Toyota", "model": "RAV4", "value_cents": 1045000},
+            {"vin": "2HGRAX309GW044042", "year": 2016, "make": "Honda", "model": "Civic", "value_cents": 530000},
+        ],
+    },
+    {
+        "id": "LSM-5402217",
+        "insured_name": "Rhett Calloway",
+        "insured_email": "rhett.calloway@homemail.example",
+        "garaging_street": "6012 Caliche Ct",
+        "garaging_city": "Lubbock",
+        "garaging_state": "TX",
+        "garaging_zip": "79424",
+        "effective_date": "2026-09-14",
+        "premium_cents": 78300,
+        "status": "active",
+        "drivers": [
+            {"first": "Rhett", "last": "Calloway", "suffix": "", "dob": "1988-08-02", "license_no": "36620591",
+             "license_state": "TX", "relation": "self"},
+        ],
+        "vehicles": [
+            {"vin": "1FTGUM5H0MW502161", "year": 2021, "make": "Ford", "model": "F-150", "value_cents": 2115000},
+        ],
+    },
+    {
+        "id": "LSM-5408830",
+        "insured_name": "Rhett Calloway",
+        "insured_email": "rhett.calloway@homemail.example",
+        "garaging_street": "6012 Caliche Ct",
+        "garaging_city": "Lubbock",
+        "garaging_state": "TX",
+        "garaging_zip": "79424",
+        "effective_date": "2026-11-02",
+        "premium_cents": 56100,
+        "status": "active",
+        "drivers": [
+            {"first": "Rhett", "last": "Calloway", "suffix": "", "dob": "1988-08-02", "license_no": "36620591",
+             "license_state": "TX", "relation": "self"},
+        ],
+        "vehicles": [
+            {"vin": "2HG869R19HL650579", "year": 2017, "make": "Honda", "model": "Civic", "value_cents": 620000},
+        ],
+    },
+]
+
 STATE_COUNTS = {"TX": 19, "OK": 10, "LA": 10, "AR": 10, "NM": 10}
 # Drawn after the others so those stay byte-for-byte the same: policies for lane H's buried-rule cases.
 EXTRA_STATES = ["TX", "LA", "LA"]
@@ -357,7 +426,7 @@ def build():
             policy_id = f"LSM-{rng.randint(1000000, 9999999)}"
         ids.add(policy_id)
         policies.append(policy(rng, policy_id, state))
-    policies = [with_term(p) for p in policies]
+    policies = [with_term(p) for p in policies + HARD_POLICIES]
     for p in policies:
         if p["id"] in SEED_ENDORSEMENTS:
             p["endorsements"] = [seed_endorsement(p, SEED_ENDORSEMENTS[p["id"]])]

@@ -74,6 +74,10 @@ def fires(fault, sleeps):
         return bool(faults.save_error(make_request("POST", "/policy/X/save")))
     if fault == "false_success":
         return faults.bind_is_fake(make_request("POST", "/policy/X/bind"))
+    if fault == "renamed_bind":
+        return faults.bind_label(make_request()) != "Bind & Issue"
+    if fault == "paged_drivers":
+        return faults.drivers_per_page(make_request()) > 0
     rows = [("A", "Austin")]
     faults.search_rows("A", rows)
     return faults.search_rows("A", [("A", "Dallas")]) == rows
@@ -220,6 +224,58 @@ def test_fault_lab_round_trip(db_path):
 
     client.post("/faultlab", data={"seed": "0"})
     assert faults.active() == []
+
+
+def logged_in(db_path, monkeypatch):
+    monkeypatch.setenv("PANEL_TODAY", "2026-12-14")
+    monkeypatch.setattr(panel_app, "PANEL_USER", USER)
+    monkeypatch.setattr(panel_app, "PANEL_PASS", PASSWORD)
+    db.reset(db_path)
+    client = TestClient(panel_app.app, follow_redirects=True)
+    client.post("/login", data={"lgn_u": USER, "lgn_p": PASSWORD})
+    return client
+
+
+def test_renamed_bind_relabels_only_the_quote_screens_bind_button(db_path, monkeypatch):
+    client = logged_in(db_path, monkeypatch)
+    client.post(f"/policy/{POLICY_ID}/start", data={"pc_eff": "2026-12-20"})
+    client.post(f"/policy/{POLICY_ID}/stage/address", data={"ga_s1": "1290 Larkspur Ln", "ga_c2": "Georgetown",
+                                                              "ga_st3": "TX", "ga_z4": "78628"})
+    assert 'value="Bind &amp; Issue"' in client.get(f"/policy/{POLICY_ID}/quote").text
+
+    faults.set_active(["renamed_bind"], db_path=db_path)
+    quote = client.get(f"/policy/{POLICY_ID}/quote").text
+    assert 'value="Issue Endorsement"' in quote and "Bind &amp; Issue" not in quote
+    assert 'action="/policy/LSM-2048813/bind"' in quote
+    bound = client.post(f"/policy/{POLICY_ID}/bind").text
+    assert "Policy Change (Bound)" in bound
+
+
+DRIVERS = ["Natalie Whitfield", "Preston Whitfield", "Celeste Whitfield", "Travis Whitfield"]
+
+
+def test_paged_drivers_shows_three_a_page_and_page_two_still_removes(db_path, monkeypatch):
+    client = logged_in(db_path, monkeypatch)
+    policy_id = "LSM-1993956"
+    first = client.get(f"/policy/{policy_id}?tab=drivers").text
+    assert all(f"<td>{name}</td>" in first for name in DRIVERS) and "Next &gt;&gt;" not in first
+
+    faults.set_active(["paged_drivers"], db_path=db_path)
+    first = client.get(f"/policy/{policy_id}?tab=drivers").text
+    assert [f"<td>{name}</td>" in first for name in DRIVERS] == [True, True, True, False]
+    assert "Records 1-3 of 4" in first and "Next &gt;&gt;" in first and "&lt;&lt; Prev" not in first
+    client.post(f"/policy/{policy_id}/start", data={"pc_eff": "2026-12-16", "tab": "drivers"})
+    second = client.get(f"/policy/{policy_id}?tab=drivers&page=2").text
+    assert [f"<td>{name}</td>" in second for name in DRIVERS] == [False, False, False, True]
+    assert "Records 4-4 of 4" in second and "&lt;&lt; Prev" in second and "Next &gt;&gt;" not in second
+    assert client.get(f"/policy/{policy_id}?tab=drivers&page=9").text.count('value="Remove"') == 1
+
+    travis = second.split("Travis Whitfield")[1].split('name="target_id" value="')[1].split('"')[0]
+    client.post(f"/policy/{policy_id}/stage/remove_driver", data={"target_id": travis})
+    assert "Policy Change (Bound)" in client.post(f"/policy/{policy_id}/bind").text
+    with closing(sqlite3.connect(db_path)) as conn:
+        left = [" ".join(r) for r in conn.execute("SELECT first, last FROM drivers WHERE policy_id = ?", (policy_id,))]
+    assert left == DRIVERS[:3]
 
 
 # The rest drive a real panel process through Chromium by visible labels, the way an agent would.
