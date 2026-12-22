@@ -197,3 +197,21 @@ def test_timeline_eval_has_intake_then_trace(client):
 def test_list_and_detail_status_agree(client):
     for row in client.get("/api/cases").json():
         assert client.get(f"/api/cases/{row['case_id']}").json()["status"] == row["status"]
+
+
+def test_every_change_type_has_a_title():
+    """A run with a mailing-address change (the hard set) crashed the case list with a KeyError."""
+    from typing import get_args
+
+    from contracts.change_request import Change, ChangeRequest
+
+    union, _ = get_args(Change)
+    kinds = {get_args(model.model_fields["type"].annotation)[0] for model in get_args(union)}
+    assert kinds == set(api_app.TITLES)
+    request = ChangeRequest.model_validate({
+        "case_id": "hard_16", "policy_id": "LSM-3290035", "requester_email": "a@b.example", "effective_date": "2026-12-07",
+        "changes": [{"type": "mailing_address", "street": "PO Box 6621", "city": "Corpus Christi", "state": "TX", "zip": "78466"},
+                    {"type": "name_correction", "driver_first": "Wade", "driver_last": "Fuqua", "new_first": "Wade",
+                     "new_last": "Fuqua", "new_suffix": "Jr."}],
+        "confidence": {}, "missing": []})
+    assert api_app.title_of(request, {}) == "Mailing address change + name correction"

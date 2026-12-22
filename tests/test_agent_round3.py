@@ -20,7 +20,6 @@ def c0019(dob="2011-08-22", effective=""):
     return req, snapshot(EMAIL, JESSUPS, [(2021, "Hyundai", "Elantra", "5NPE6THM8MZ228697")])
 
 
-@pytest.mark.xfail(strict=True, reason="patches/09 not applied yet")
 @pytest.mark.parametrize("dob, effective", [("2011-08-22", ""), ("", "2026-12-02")])
 def test_09_an_age_the_judge_cant_work_out_doesnt_doubt_under_16(monkeypatch, dob, effective):
     req, before = c0019(dob, effective)
