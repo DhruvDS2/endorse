@@ -1,0 +1,30 @@
+{
+  "case_id": "hard_02",
+  "should_escalate": true,
+  "escalate_reason": "ambiguous_policy",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-03",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Daniela", "last": "Calloway", "suffix": "", "dob": "1993-05-19", "license_no": "40917726", "license_state": "TX", "relation": "spouse"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "6012 Caliche Ct",
+    "garaging_city": "Lubbock",
+    "garaging_state": "TX",
+    "garaging_zip": "79424",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Rhett", "last": "Calloway", "suffix": "", "dob": "1988-08-02", "license_no": "36620591", "license_state": "TX", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1FTGUM5H0MW502161", "year": 2021, "make": "Ford", "model": "F-150"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

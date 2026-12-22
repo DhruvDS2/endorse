@@ -1,0 +1,8 @@
+{
+  "case_id": "hard_10",
+  "sop": "remove_driver",
+  "policy_id": "LSM-5878656",
+  "faults": [],
+  "attachments": [],
+  "category": "messy"
+}

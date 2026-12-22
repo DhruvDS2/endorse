@@ -15,7 +15,7 @@
 <tr><td><b>Premium Change (prorated)</b></td><td>&nbsp;</td><td><b>{{ quote.delta|signed }}</b></td></tr>
 </table>
 {% if not quote.is_rating %}<p><font size="2">Non-rating change. Premium is not affected.</font></p>{% endif %}
-{% if quote.referrals %}<p><font color="#990000"><b>UW REFERRAL:</b> {{ quote.referrals|join("; ") }}. Bind &amp; Issue will submit this change for an underwriting decision. Nothing is applied to the policy until Underwriting approves it.</font></p>{% endif %}
+{% if quote.referrals %}<p><font color="#990000"><b>UW REFERRAL:</b> {{ quote.referrals|join("; ") }}. {{ bind_label }} will submit this change for an underwriting decision. Nothing is applied to the policy until Underwriting approves it.</font></p>{% endif %}
 {% set docs = draft.changes|selectattr("kind", "equalto", "replace_vehicle")|list %}
 {% if docs %}
 <br><b>Required Documents</b>
@@ -26,7 +26,7 @@
 </table>
 {% endif %}
 <br>
-<form method="post" action="/policy/{{ policy.id }}/bind" style="display:inline"><input type="submit" value="Bind &amp; Issue"></form>
+<form method="post" action="/policy/{{ policy.id }}/bind" style="display:inline"><input type="submit" value="{{ bind_label }}"></form>
 <form method="get" action="/policy/{{ policy.id }}" style="display:inline"><input type="submit" value="Add Another Change"></form>
 <form method="post" action="/policy/{{ policy.id }}/cancel" style="display:inline"><input type="submit" value="Cancel Policy Change"></form>
 {% endblock %}

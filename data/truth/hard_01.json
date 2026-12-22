@@ -1,0 +1,33 @@
+{
+  "case_id": "hard_01",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "review_field",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-08",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Ava", "last": "Brennan", "reason": "moved out, has her own policy"}
+  ],
+  "expected_review_fields": ["changes.0.last"],
+  "expected_policy": {
+    "garaging_street": "1418 Sassafras Ln",
+    "garaging_city": "Conway",
+    "garaging_state": "AR",
+    "garaging_zip": "72034",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Megan", "last": "Holt", "suffix": "", "dob": "1975-06-21", "license_no": "948105562", "license_state": "AR", "relation": "self"},
+    {"first": "Tyler", "last": "Holt", "suffix": "", "dob": "1973-02-08", "license_no": "936620417", "license_state": "AR", "relation": "spouse"},
+    {"first": "Ava", "last": "Holt", "suffix": "", "dob": "2004-09-30", "license_no": "925183306", "license_state": "AR", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "2T3VEGSB4KH607844", "year": 2019, "make": "Toyota", "model": "RAV4"},
+    {"vin": "2HGRAX309GW044042", "year": 2016, "make": "Honda", "model": "Civic"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

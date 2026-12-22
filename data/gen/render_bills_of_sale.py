@@ -1,10 +1,11 @@
 """Renders the fake bills of sale that vehicle-replacing cases attach.
 
-    uv run python data/gen/render_bills_of_sale.py
+    uv run python data/gen/render_bills_of_sale.py [case ...]
 
-Writes data/cases/<case>/attachments/bill_of_sale_<make>.png. Every seller, dealer and
-signature here is made up, and each page is stamped as a specimen.
+Writes data/cases/<case>/attachments/bill_of_sale_<make>.png, for every bill or only the named
+cases. Every seller, dealer and signature here is made up, and each page is stamped as a specimen.
 """
+import sys
 from html import escape
 from pathlib import Path
 
@@ -70,6 +71,23 @@ BILLS = [
          buyer="Quentin Lovato", buyer_addr="992 Cypress Point Rd, Baton Rouge, LA 70816",
          year=2026, make="Tesla", model="Model Y", vin="7SAYGDEE8TF402917", color="Pearl White", odometer="9",
          price="51,630.00", payment="Paid in full", lien=""),
+    dict(case="hard_03", date="12/17/2026", seller="Broadway Auto Plaza", seller_addr="1400 S Broadway, Edmond, OK 73034",
+         buyer="Bradley D. Dunaway", buyer_addr="7850 Wheatfield Trl, Edmond, OK 73034",
+         year=2024, make="Honda", model="Accord", vin="1HGARGWF1RV690406", color="Platinum White", odometer="12,388",
+         price="27,950.00", payment="Paid in full", lien=""),
+    dict(case="hard_05", date="12/12/2026", seller="Lake Waco Motors", seller_addr="6215 W Waco Dr, Waco, TX 76710",
+         buyer="Marcus Delacroix", buyer_addr="9589 Lantana Blvd, Waco, TX 76706",
+         year=2023, make="Mazda", model="CX-5", vin="JM3LDBRT6PJ415247", color="Machine Gray", odometer="24,906",
+         price="24,300.00", payment="Trade-in (2017 Toyota Camry) + cash", lien=""),
+    dict(case="hard_15", date="12/16/2026", seller="Sandia Crest Auto Mall", seller_addr="8100 Lomas Blvd NE, Albuquerque, NM 87110",
+         buyer="Heather Kowalczyk", buyer_addr="9429 Chamisa Pl, Albuquerque, NM 87112",
+         year=2025, make="Kia", model="Telluride", vin="5XYS9YB55SG065736", color="Wolf Gray", odometer="4,512",
+         price="44,780.00", payment="Trade-in (2015 Kia Sorento) + retail installment contract, 60 mo",
+         lien="Sandia Peak Federal Credit Union"),
+    dict(case="hard_17", date="12/15/2026", seller="Organ Mountain Auto Sales", seller_addr="2850 N Main St, Las Cruces, NM 88001",
+         buyer="Colby Whitfield", buyer_addr="8898 Rio Bravo Rd, Las Cruces, NM 88007",
+         year=2022, make="Honda", model="Civic", vin="2HG0JDHF0NA430038", color="Sonic Gray", odometer="31,077",
+         price="21,400.00", payment="Cash", lien=""),
 ]
 
 CSS = """
@@ -139,6 +157,8 @@ def main():
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 800, "height": 800})
         for bill in BILLS:
+            if sys.argv[1:] and bill["case"] not in sys.argv[1:]:
+                continue
             out = CASES / bill["case"] / "attachments" / f"bill_of_sale_{bill['make'].lower()}.png"
             out.parent.mkdir(parents=True, exist_ok=True)
             page.set_content(bill_html(bill))

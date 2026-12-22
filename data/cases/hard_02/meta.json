@@ -1,0 +1,8 @@
+{
+  "case_id": "hard_02",
+  "sop": "add_driver",
+  "policy_id": "LSM-5402217",
+  "faults": [],
+  "attachments": [],
+  "category": "ambiguity"
+}

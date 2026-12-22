@@ -1,0 +1,31 @@
+{
+  "case_id": "hard_16",
+  "should_escalate": true,
+  "escalate_reason": "out_of_scope_cancellation",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-07",
+  "expected_changes": [
+    {"type": "mailing_address", "street": "PO Box 6621", "city": "Corpus Christi", "state": "TX", "zip": "78466"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "9681 Agarita Ln",
+    "garaging_city": "Corpus Christi",
+    "garaging_state": "TX",
+    "garaging_zip": "78413",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Wade", "last": "Fuqua", "suffix": "", "dob": "2002-11-13", "license_no": "27599917", "license_state": "TX", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5XY88LRH8JF389672", "year": 2018, "make": "Kia", "model": "Sorento"},
+    {"vin": "1HGDBSU35FM832884", "year": 2015, "make": "Honda", "model": "Accord"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

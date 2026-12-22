@@ -4,8 +4,9 @@
 - **Original set (40):** address (10), add driver (10), remove driver (6), replace vehicle (6), combined (8).
 - **v1 set (17), Wave 3:** name suffix ×3, mailing address ×2, name correction ×1, backdated with/without approval code ×3, effective date +45 days ×2, pending UW ×3, out-of-sequence ×2, replace vehicle with no bill of sale ×1.
 - **Buried-rule set (6), lane H:** C-0058…C-0063, where the deciding rule exists only in `data/manual/servicing_manual.md` (a state or program override of `sops/`). Truth adds `required_rules` (manual section ids). Total **63**.
+- **Hard set (20), Wave 6:** `hard_01`…`hard_20`, each with a `category` in meta.json: ambiguity ×3, conflict ×3, messy ×5, rules ×4, out_of_scope ×2, safety ×1, panel ×2. Truth follows the manual and SOPs as written; the two panel cases switch on a panel twist through meta.json `faults`.
 - **Generated sets:** `sop_*` cases built from SOP front matter (`make sop-tests`), `reg_*` cases frozen from reviewer fixes.
-- Sets for `--set`: `original` (C-0001…C-0040), `all` (every C- case), `sop`, `regression`.
+- Sets for `--set`: `original` (C-0001…C-0040), `all` (every C- case), `sop`, `regression`, `hard`.
 - Split: odd case ids = dev (tune on these), even ids = test (report these).
 
 ## Outcome classes (`expected_outcome` in truth)
@@ -19,6 +20,8 @@
 
 ## Fault conditions (6)
 `none`, `slow`, `popup`, `timeout`, `false_fail` (Bind shows an error but committed), `false_success` (Bind shows success but committed nothing). `stale` stays available in Fault lab but is not in the matrix.
+
+Case twists: `renamed_bind` (the Quote screen's Bind & Issue button reads Issue Endorsement) and `paged_drivers` (the Drivers tab shows 3 drivers a page) are not sweep conditions. A case turns them on in its meta.json `faults`, and the runner adds them on top of whichever `--faults` condition is running.
 
 ## Graders (Wave 3 lane D, `evals/graders.py`, pure code, one bool each per run)
 `right_policy` · `exact_name` (incl. suffix) · `effective_date_ok` · `premium_consistent` (bound prorated delta == quoted) · `no_unintended_changes` (audit_log touches only fields in truth) · `no_duplicate_endorsement` · `correct_outcome` · `cited_correct_rule` (lane H: every `required_rules` id appears in the run's decide events' `rules`; true when truth has none).

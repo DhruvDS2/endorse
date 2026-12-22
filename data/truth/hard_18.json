@@ -1,0 +1,33 @@
+{
+  "case_id": "hard_18",
+  "should_escalate": true,
+  "escalate_reason": "backdated_over_30_days",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2026-10-01",
+  "expected_changes": [
+    {"type": "mailing_address", "street": "PO Box 3318", "city": "Broken Arrow", "state": "OK", "zip": "74013"},
+    {"type": "add_driver", "first": "Kyle", "last": "Brandt", "suffix": "", "dob": "1990-08-30", "license_no": "K204918375", "license_state": "OK", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "9312 Turner Falls Dr",
+    "garaging_city": "Broken Arrow",
+    "garaging_state": "OK",
+    "garaging_zip": "74012",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Noelle", "last": "Ellsworth", "suffix": "", "dob": "1958-03-02", "license_no": "D344150581", "license_state": "OK", "relation": "self"},
+    {"first": "Terrence", "last": "Ellsworth", "suffix": "", "dob": "1962-06-24", "license_no": "P919961699", "license_state": "OK", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5TDRKM3H8EN600195", "year": 2014, "make": "Toyota", "model": "Highlander"},
+    {"vin": "KM8NU4574SB769756", "year": 2025, "make": "Hyundai", "model": "Tucson"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}
