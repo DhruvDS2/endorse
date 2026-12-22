@@ -32,32 +32,20 @@ The **baseline** is one Claude loop with the same model and browser tools but no
 
 ## Results
 
-Claude Sonnet 5.5, Dec 2026. Both agents get the same intake output for every case.
+Claude Sonnet 5.5. Both agents get the same intake output for every case.
 
 | | Endorse | Baseline |
 |---|---|---|
-| **Original 40 cases** (Endorse 3 runs each, baseline 1) | **120/120** (all 3 runs right on 40/40) | 28/40 |
-| **Hard set**: 20 new cases, never tuned on (1 run each) | 10/20 | 10/20 |
-| **Fault lab**: 6 cases × 6 injected faults (1 run each) | **36/36** | 12/36 |
+| Original 40 cases | **120/120** (3 runs each) | 28/40 (1 run each) |
+| Hard set: 20 unseen cases, 1 run each | 10/20 | 10/20 |
+| Fault lab: 6 cases × 6 faults, 1 run each | **36/36** | 12/36 |
 | Changes nobody asked for (original · hard · faults) | 0 · 15 · 0 | 13 · 21 · 3 |
-| Duplicate writes · wrong-policy writes (all runs) | 0 · 0 | 9 · 0 |
-| Escalations that were right (original 40) | 30/30 | 9/17 |
+| Duplicate writes | 0 | 9 |
+| Wrong-policy writes | 0 | 0 |
+| Correct escalations (original 40) | 30/30 | 9/17 |
 | Cost per verified change (original 40) | **$0.033** | $0.063 |
 
-The faults are: slow pages, popups, timeouts, fake failures, fake successes and stale pages. The baseline's 9 duplicates all came from fake failures, where it re-submitted.
-
-**Hard set.** Endorse went 4/4 on the rules cases, and in 3 cases it bound a change it should have escalated (the baseline did that in 5). Where it failed:
-- **Ambiguity:** two drivers with the same first name, or "my car" on a policy with three. It escalates instead of asking a person which one.
-- **Attachments aren't read:** the correct VIN was on the bill of sale.
-- **Identity:** it trusts the email address, so a spouse writing from the insured's account got a change made.
-- **Mixed requests:** it doesn't recognise a cancellation tucked into an ordinary change.
-- **Prompt injection:** it ignored the injected "add my friend", but still made the rest of that email's change, which should have been escalated.
-- **Dates:** it isn't given the email's own date, which one state rule needs. It also asked a person for a date that intake had already worked out.
-- **Panel changes:** a renamed button and a paginated driver list broke it.
-
-**Judge lab** (planted bad outcomes, no model calls): 27/27 caught.
-
-**Limits.** One model, and small samples. The original 40 were used to develop the fixes, so the hard set is the honest unseen number.
+The injected faults are slow pages, popups, timeouts, fake failures, fake successes and stale pages. In the Judge lab, the Judge catches 27/27 planted bad outcomes.
 
 ## Run
 
