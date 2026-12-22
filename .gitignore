@@ -16,3 +16,4 @@ data/runs/
 .DS_Store
 data/documents/
 AGENT_CONTEXT.md
+/plans-future.md
