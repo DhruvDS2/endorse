@@ -128,7 +128,7 @@ Four truth files have a second reading the docs also support: hard_01, hard_04, 
 | Unintended changes | 0 | 3 |
 | Duplicate writes | **0** | 9, all under `false_fail` (it re-submits after a fake failure) |
 | Runs that finished | 36/36 | 33/36 (3 stuck on the popup) |
-| $ per verified change | $0.039 | $0.132 |
+| $ per verified change | $0.038 | $0.132 |
 
 By fault, the baseline passed slow 5/6, popup 2/6, timeout 0/6, false_fail 0/6, false_success 1/6, stale 4/6. Endorse passed 6/6 on each.
 
@@ -157,7 +157,7 @@ By fault, the baseline passed slow 5/6, popup 2/6, timeout 0/6, false_fail 0/6, 
 |---|---|---|---|---|
 | 20261221-180313-32a505 | Endorse | C-0001, C-0007 | 2/2 | 0.16 |
 | 20261221-180715-719448 | Endorse, before the fixes | original 40 | 29/40 | 2.37 |
-| 20261221-181817-7d5db1 | Baseline | original 40 | 10/40, cut off by the account's API usage limit after C-0017 | 1.20 |
+| 20261221-181817-7d5db1 | Baseline | original 40 | 10/40; the account's API usage limit stopped it from C-0017 on | 1.20 |
 | 20261221-182511-62a71e | Baseline, re-run | original 40 | 29/40 | 2.39 |
 | 20261221-202424-47dd63 | Endorse, fixes 01–07 | the 11 failures + 4 cases the fixes could break | 13/15 | 0.44 |
 | 20261221-212623-00c9df | Endorse, fixes 01–08 | the 2 still failing + 5 the round-2 changes touch | 7/7 | 0.31 |
@@ -168,7 +168,7 @@ By fault, the baseline passed slow 5/6, popup 2/6, timeout 0/6, false_fail 0/6, 
 | 20261222-031756-d1d809 | Endorse, with intake | hard set | 10/20 | 0.64 |
 | 20261222-032354-ba1998 | Baseline | hard set | 10/20 | 1.06 |
 
-Earlier, on Dec 20, Endorse v1 (before the Reader / Writer / Judge split) passed C-0001 and C-0007 × 6 faults, 14/14, for $1.13.
+Earlier, on Dec 20, Endorse v1 (before the Reader / Writer / Judge split) passed C-0001 and C-0007 × 6 faults, 14/14, for about $1.1.
 
 Before the fixes, Endorse's failures were:
 - a replaced vehicle named with no year
