@@ -319,6 +319,31 @@ Two other round-1 failures were fixed outside `agent/` on the same branch:
 - **C-0008 (intake):** an effective date equal to the email's own date gets confidence 1.0 (manual §4.2: the request
   date is always an acceptable default).
 
+## 09 · the Judge doesn't doubt under-16 on an age it can't work out
+
+The headline run (`results/20261221-213300-ad15bd.json`, 01–08 applied) passed 120 of 120. The Judge said UNSURE on
+3 of them, all C-0019:
+- the new driver is 15 and the email says "asap", so intake has no effective date
+- Endorse escalated `driver_under_16`, which is right
+- the Judge re-checks that rule by measuring each added driver's age on the effective date. With no date,
+  `planner.age_on` returns `None`, and the old check read "no age under 16" as "no driver is under 16"
+
+The Judge now doubts `driver_under_16` only when every driver being added has a known age of 16 or more. A missing
+DOB or a missing effective date leaves the escalation alone. Citing the rule with no driver being added is still
+doubted.
+
+- Files: `agent/judge.py` (one line, plus a comment)
+- Needs: 01–08 applied first (05 added the check)
+- Test: `tests/test_agent_round3.py`. 2 cases are xfail until 09 is applied; the 3 plain guards pass before and
+  after
+- Judge lab: none of its scenarios cites `driver_under_16`, so its numbers don't change
+- Verified with `git apply --check` only. Run `make test` after applying it.
+
+```sh
+git apply patches/09-judge-under-16-without-a-date.patch
+make test
+```
+
 ---
 
 ## Predicted results on the 11 Dec 21 failures

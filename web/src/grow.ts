@@ -59,14 +59,16 @@ function morph(sheet: HTMLElement, body: HTMLElement, from: Box, to: Box, anchor
   const tint = (duration: number) => sheet.animate([clear, { ...solid, offset: 100 / duration }, { ...solid, offset: 1 - 100 / duration }, clear], { duration, fill: "backwards" });
   const box = (b: Box, radius: number) => ({ top: `${b.top}px`, left: `${b.left}px`, width: `${b.width}px`, height: `${b.height}px`, borderRadius: `${radius}px` });
   const shift = (b: Box) => ({ top: `${anchor.top - b.top}px`, left: `${anchor.left - b.left}px` });
-  const time = (duration: number, delay = 0) => ({ duration, delay, easing, fill: "both" as const });
+  const time = (duration: number, delay = 0, fill: FillMode = "both") => ({ duration, delay, easing, fill });
   return open
     ? [
         sheet.animate([box(from, 12), box(to, 16)], time(260)),
         body.animate([shift(from), shift(to)], time(260)),
         tint(300),
-        body.animate({ opacity: [0, 1] }, time(160, 110)),
-        body.animate({ transform: ["translateY(6px)", "none"] }, time(240, 110)),
+        // These end on the body's own styles, so they hold only their start. One still holding "none" after it ends
+        // would keep a transform on the body and trap fixed children (the timeline popup) inside it.
+        body.animate({ opacity: [0, 1] }, time(160, 110, "backwards")),
+        body.animate({ transform: ["translateY(6px)", "none"] }, time(240, 110, "backwards")),
       ]
     : [
         sheet.animate([box(from, 16), box(to, 12)], time(260)),
