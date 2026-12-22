@@ -15,6 +15,8 @@ const CHANGE_NAME: Record<string, string> = {
 };
 const FIELD_LABEL: Record<string, string> = { license_no: "License #", old_vin: "Old VIN", new_vin: "New VIN", dob: "DOB", zip: "ZIP" };
 
+// Only a case still waiting on a person asks for fields. Once a run has finished, low fields are just history.
+const waiting = (detail: CaseDetail) => detail.status === "review";
 const label = (key: string) => FIELD_LABEL[key] ?? key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, " ");
 const money = (cents: number) => `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
 const show = (v: unknown) => (v === "" || v === undefined || v === null ? "–" : typeof v === "boolean" ? (v ? "Yes" : "No") : String(v));
@@ -68,7 +70,7 @@ function ChangeBlock({ index, change, detail, result, fixes, setFix }: {
 }) {
   const conf = detail.request!.confidence;
   const keys = Object.keys(change).filter((k) => k !== "type");
-  const paused = keys.some((k) => detail.low_fields.includes(`changes.${index}.${k}`));
+  const paused = waiting(detail) && keys.some((k) => detail.low_fields.includes(`changes.${index}.${k}`));
   return (
     <div className={`change${paused ? " paused" : ""}`}>
       <div className="change-head">
@@ -85,7 +87,7 @@ function ChangeBlock({ index, change, detail, result, fixes, setFix }: {
               <span className="muted">{label(k)}</span>
               <span className={k.includes("license") || k.includes("vin") ? "mono" : ""}>{show(change[k])}</span>
               <span className={`conf${low ? " low" : ""}`}>{c === undefined ? (low ? "missing" : "") : c.toFixed(2)}</span>
-              {low && (
+              {low && waiting(detail) && (
                 <div className="fix">
                   <label htmlFor={path}>Type the {label(k).toLowerCase()} {c === undefined ? "(not found)" : `(confidence ${c.toFixed(2)})`}</label>
                   <input id={path} className="mono" value={fixes[path] ?? ""} onChange={(e) => setFix(path, e.target.value)} />
@@ -118,7 +120,7 @@ function TopBlock({ request, detail, fixes, setFix }: {
               <span className="muted">{label(k)}</span>
               <span className={k === "requester_email" ? "" : "mono"}>{show(request[k])}</span>
               <span className={`conf${low ? " low" : ""}`}>{c === undefined ? "" : c.toFixed(2)}</span>
-              {low && (
+              {low && waiting(detail) && (
                 <div className="fix">
                   <label htmlFor={k}>Type the {label(k).toLowerCase()}</label>
                   <input id={k} className="mono" value={fixes[k] ?? ""} onChange={(e) => setFix(k, e.target.value)} />
@@ -270,14 +272,15 @@ export default function CaseView() {
   const verified = rows.filter((r) => r.result === "Verified" || r.result === "Recovered").length;
   const pausedRows = rows.filter((r) => r.result === "Needs review").length;
   const writes = rows.filter((r) => r.result !== "Needs review");
-  const needsReview = d.low_fields.length > 0 || d.ledger.paused;
-  const reviewText = d.low_fields.length
-    ? d.low_fields.map((p) => `${label(p.split(".").pop()!)} (${d.confidence[p]?.toFixed(2) ?? "missing"})`).join(", ")
-    : d.run?.reason || "The agent paused this case";
+  const needsReview = waiting(d);
+  const reviewText = d.run?.reason
+    || d.low_fields.map((p) => `${label(p.split(".").pop()!)} (${d.confidence[p]?.toFixed(2) ?? "missing"})`).join(", ")
+    || "The agent paused this case";
   let writeIndex = 0;
   const resultFor = (i: number) => {
-    const paused = Object.keys(d.request!.changes[i]).some((k) => d.low_fields.includes(`changes.${i}.${k}`));
-    return paused ? "" : writes[writeIndex++]?.result ?? "";
+    // A change paused on a low field has no write unless the run went on to finish.
+    const unwritten = d.run?.outcome !== "done" && Object.keys(d.request!.changes[i]).some((k) => d.low_fields.includes(`changes.${i}.${k}`));
+    return unwritten ? "" : writes[writeIndex++]?.result ?? "";
   };
   const received = d.email.date || d.received;
 
