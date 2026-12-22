@@ -43,7 +43,7 @@ Claude Sonnet 5.5. Both agents get the same intake output for every case.
 | Duplicate writes | 0 | 9 |
 | Wrong-policy writes | 0 | 0 |
 | Correct escalations (original 40) | 30/30 | 9/17 |
-| Cost per verified change (original 40) | **$0.033** | $0.063 |
+| Cost per verified change (original 40, agent only, intake excluded) | **$0.033** | $0.063 |
 
 The injected faults are slow pages, popups, timeouts, fake failures, fake successes and stale pages. In the Judge lab, the Judge catches 27/27 planted bad outcomes.
 
