@@ -128,7 +128,8 @@ def escalation_doubt(request, after, rules):
     if "target_not_found" in known and all(found_once(c, after) for c in request.changes):
         return "target_not_found, but every driver and vehicle the request names is on the policy exactly once"
     ages = [planner.age_on(c.dob, request.effective_date) for c in request.changes if c.type == "add_driver"]
-    if "driver_under_16" in known and not any(age is not None and age < 16 for age in ages):
+    # An age it can't work out (no DOB, or no effective date yet) is no evidence against the escalation.
+    if "driver_under_16" in known and all(age is not None and age >= 16 for age in ages):
         return "driver_under_16, but no driver being added is under 16 on the effective date"
     return ""
 
