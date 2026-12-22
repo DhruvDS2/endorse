@@ -17,7 +17,7 @@ Where Endorse stands, and what to do when we come back to it.
 Endorse v1 is done: original 40 at 120/120, the fault lab at 36/36, the hard set at 10/20 (the same as the baseline). The plan scales it four ways, in order:
 1. right on unseen cases
 2. measured wider
-3. running live at volume
+3. running live at volume, behind an API
 4. working on more legacy systems
 
 `agent/` stays hand-written: fixes ship as `patches/NN-*.patch` plus a failing test, and Dhruv applies them. Paid runs keep the ledger rule from Wave 5: print the estimate first, and stop at the cap. At current rates Endorse costs about $0.03 a run, the baseline about $0.043, and intake $0.0135 an email.
@@ -48,6 +48,7 @@ Endorse v1 is done: original 40 at 120/120, the fault lab at 36/36, the hard set
 | **W7-C3** Concurrency | Opus | `worker/` | C1 | N workers, each with its own browser session. A per-policy lock in the worker (a real legacy system won't have one) means two cases never write the same policy at once. Idempotency keys are persisted, not kept in memory, so a crash-restart can't double-write |
 | **W7-C4** Durable state | Opus | `worker/`, Postgres | C3 | job state and a checkpoint after each step live in Postgres. A crashed case resumes mid-run, with the read-back deciding whether its last write landed |
 | **W7-C5** Ops view | Sonnet | `web/`, `api/` | C1 | live Judge FAIL/UNSURE rate, escalation rate, $/change and p50/p95 time per case. A rising Judge FAIL rate raises an alert |
+| **W7-C6** Endorse API | Opus | `api/v1/` (new), `worker/` | C1 | A public API in front of the worker:<br>• `POST /v1/requests`: an email plus attachments, with an `Idempotency-Key` header, returns `202 {case_id}`<br>• `GET /v1/requests/{id}`: the status (queued / running / needs_review / done / escalated), endorsement ids, Judge verdict, cost and a trace link<br>• `POST /v1/requests/{id}/answers`: a person's answers resume a paused case<br>• webhooks on done / escalated / needs_review<br>• API keys with a rate limit and a spend budget per key, plus OpenAPI docs<br>• an MCP server over the same endpoints, so other agents can call Endorse as a tool<br>Done when posting a hard-set email over HTTP gives the same outcome as the eval runner, and re-posting with the same key returns the same case without a second run |
 
 ### Phase D · more legacy systems (the lanes in V1_PLUS.md)
 
