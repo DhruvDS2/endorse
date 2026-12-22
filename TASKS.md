@@ -81,6 +81,56 @@ Endorse scored 29/40 on the original set (`results/20261221-180715-719448.json`)
 |---|---|---|---|---|
 | **W6-H** Hard case set | Opus (lane-opus) | `data/cases/hard_*`, `data/truth/hard_*`, `data/gen/`, `panel/faults.py` + the two hooks it adds in `panel/`, `evals/run.py` set and meta faults | – | 20 `hard_*` cases (ambiguity 3, conflict 3, messy 5, rules 4, out_of_scope 2, safety 1, panel 2) with a `category` in meta.json, truth derived from the manual and SOPs only; `--set hard`; panel faults `renamed_bind` and `paged_drivers`, off by default; the runner turns on a case's own meta faults on top of `--faults`; 3 seed policies appended, the first 63 byte-identical; PR left open for the blind truth check |
 
+## Wave 7 · Scale (planned Dec 22, not started)
+Endorse v1 is done: original 40 at 120/120, the fault lab at 36/36, the hard set at 10/20 (the same as the baseline). The plan scales it four ways, in order:
+1. right on unseen cases
+2. measured wider
+3. running live at volume
+4. working on more legacy systems
+
+`agent/` stays hand-written: fixes ship as `patches/NN-*.patch` plus a failing test, and Dhruv applies them. Paid runs keep the ledger rule from Wave 5: print the estimate first, and stop at the cap. At current rates Endorse costs about $0.03 a run, the baseline about $0.045, and intake $0.0135 an email.
+
+**Phase A · right on unseen cases**
+
+| Lane | Model | Owns | Depends on | Done when |
+|---|---|---|---|---|
+| **W7-A1** Hard-set fixes | Opus | `patches/10+`, `tests/test_agent_round4.py`, `intake/` | – | A patch plus a failing test for each of the 6 gaps from the hard set:<br>(1) an ambiguous driver or car asks a person "which one" instead of escalating `target_not_found` (hard_01, 03)<br>(2) a document that passes its check digit beats a typed value that doesn't (hard_05)<br>(3) the signer is checked, not just the From address (hard_11)<br>(4) a cancellation or other out-of-scope request escalates the whole email (hard_16, 18)<br>(5) the email's own date reaches the agent: a C4 contract change, so Dhruv approves it first (hard_07, 08)<br>(6) controls are found by role, not exact label, and every page of a list is read (hard_19, 20) |
+| **W7-A2** Hard set 2 | Opus (lane-opus) | `data/cases/hard2_*`, `data/truth/hard2_*` | – | 20 more unseen cases across the same 7 categories, built **before** A1 is applied. Blind truth check by a second agent; disagreements go to Dhruv. Never tuned on: this is the new held-out number |
+| **W7-A3** Re-measure | orchestrator | `results/` | A1 applied, A2 | hard and hard2 at k=3 for Endorse, k=1 for the baseline (about $6). Target: hard ≥ 16/20 with the original 40 still at 120/120. Report hard2 as-is, even if it's lower |
+
+**Phase B · measure wider**
+
+| Lane | Model | Owns | Depends on | Done when |
+|---|---|---|---|---|
+| **W7-B1** Full case sets | orchestrator | `results/` | A1 applied | C-0041…C-0063 (v1 and buried-rule cases) and the 56 `sop_*` cases on the patched agent, k=1 (about $3) |
+| **W7-B2** Model sweep | orchestrator | `results/` | B1 | Haiku 5.5 and Opus 5.5 on the original 40 and the hard set: accuracy vs $/change per model. Try mixed roles too: a cheaper model for intake and the Writer, Sonnet for the Reader's rules decision |
+| **W7-B3** Regression gate | Sonnet | `api/routes_regression.py`, `data/cases/reg_*`, CI | – | every reviewer fix saved as a `reg_*` case. A PR that touches `agent/` or `patches/` runs `--set regression` and fails on any regression vs the last results |
+| **W7-B4** Cost controls | Sonnet | `intake/`, `evals/run.py` | – | intake goes through the Batch API, since it isn't interactive. Results record the cache-hit rate and $/change per role, and a per-case budget aborts runaway runs |
+
+**Phase C · run it live**
+
+| Lane | Model | Owns | Depends on | Done when |
+|---|---|---|---|---|
+| **W7-C1** Live runner | Opus | `worker/` (new), `api/`, `web/` | – | a "New email" box (and later an inbox) sends a case through intake and Endorse against the live panel on :8001. `ask_human` blocks on the reviews table and resumes when a reviewer answers in the Review queue. The trace streams into the case view |
+| **W7-C2** Email ingest | Sonnet | `worker/` | C1 | an IMAP or webhook mailbox becomes cases, deduped by Message-ID, with attachments stored next to the case |
+| **W7-C3** Concurrency | Opus | `worker/` | C1 | N workers, each with its own browser session. A per-policy lock in the worker (a real legacy system won't have one) means two cases never write the same policy at once. Idempotency keys are persisted, not kept in memory, so a crash-restart can't double-write |
+| **W7-C4** Durable state | Opus | `worker/`, Postgres | C3 | job state and a checkpoint after each step live in Postgres. A crashed case resumes mid-run, with the read-back deciding whether its last write landed |
+| **W7-C5** Ops view | Sonnet | `web/`, `api/` | C1 | live Judge FAIL/UNSURE rate, escalation rate, $/change and p50/p95 time per case. A rising Judge FAIL rate raises an alert |
+
+**Phase D · more legacy systems** (the lanes in V1_PLUS.md)
+
+| Lane | Model | Owns | Depends on | Done when |
+|---|---|---|---|---|
+| **W7-D1** PolicyDesk Terminal | Opus | `panel_terminal/` | – | an 80×24 green-screen version on the same DB and rules, with an F-key flow and the same fault lab |
+| **W7-D2** Vision eyes | Opus | `patches/` | D1 | the Reader and Writer can act from screenshots (computer use), on web and on the terminal |
+| **W7-D3** Vision read-back | Opus | `patches/` | D2 | the screen is read into fields twice, and the result is trusted only if both readings agree. The Judge keeps its code diff. Evals run in text vs vision × web vs terminal |
+
+**Housekeeping**
+
+| Lane | Model | Owns | Depends on | Done when |
+|---|---|---|---|---|
+| **W7-H1** Rule follow-ups | Haiku | `.claude/settings.json`, `Makefile` | – | Edit/Write deny rules for `agent/reader.py`, `writer.py`, `judge.py`, `trace.py`. `make check-attribution` exits non-zero when it prints anything |
+
 ## L7 · Pre-ship prompt
 ```
 Build a pre-ship harness for this repo, then run it.
