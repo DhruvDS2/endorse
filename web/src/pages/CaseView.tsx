@@ -12,6 +12,8 @@ const CHANGE_NAME: Record<string, string> = {
   add_driver: "Add driver",
   remove_driver: "Remove driver",
   replace_vehicle: "Replace vehicle",
+  mailing_address: "Mailing address change",
+  name_correction: "Name correction",
 };
 const FIELD_LABEL: Record<string, string> = { license_no: "License #", old_vin: "Old VIN", new_vin: "New VIN", dob: "DOB", zip: "ZIP" };
 
