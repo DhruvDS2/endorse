@@ -31,6 +31,8 @@ TITLES = {
     "add_driver": "Add driver",
     "remove_driver": "Remove driver",
     "replace_vehicle": "Replace vehicle",
+    "mailing_address": "Mailing address change",
+    "name_correction": "Name correction",
 }
 TOP_FIELDS = ("policy_id", "requester_email", "effective_date")
 
@@ -153,7 +155,7 @@ def low_fields(request):
 
 def title_of(request, meta):
     if request:
-        first, *rest = [TITLES[c.type] for c in request.changes]
+        first, *rest = [TITLES.get(c.type, c.type.replace("_", " ").capitalize()) for c in request.changes]
         return " + ".join([first, *(t.lower() for t in rest)])
     sop = (meta or {}).get("sop", "")
     return sop.replace("_", " ").capitalize() if sop else "Policy change"
