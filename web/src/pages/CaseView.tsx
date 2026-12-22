@@ -278,8 +278,9 @@ export default function CaseView() {
     || "The agent paused this case";
   let writeIndex = 0;
   const resultFor = (i: number) => {
-    const paused = waiting(d) && Object.keys(d.request!.changes[i]).some((k) => d.low_fields.includes(`changes.${i}.${k}`));
-    return paused ? "" : writes[writeIndex++]?.result ?? "";
+    // A change paused on a low field has no write unless the run went on to finish.
+    const unwritten = d.run?.outcome !== "done" && Object.keys(d.request!.changes[i]).some((k) => d.low_fields.includes(`changes.${i}.${k}`));
+    return unwritten ? "" : writes[writeIndex++]?.result ?? "";
   };
   const received = d.email.date || d.received;
 
