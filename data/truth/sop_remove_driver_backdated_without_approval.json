@@ -1,0 +1,34 @@
+{
+  "case_id": "sop_remove_driver_backdated_without_approval",
+  "should_escalate": true,
+  "escalate_reason": "backdated_without_approval",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-05",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Dante", "last": "Varner", "reason": "moved out"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "7852 Bluebonnet Ct",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78745",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Georgia", "last": "Varner", "suffix": "", "dob": "1962-04-11", "license_no": "23839336", "license_state": "TX", "relation": "self"},
+    {"first": "Preston", "last": "Varner", "suffix": "", "dob": "1960-10-29", "license_no": "K187373915", "license_state": "OK", "relation": "spouse"},
+    {"first": "Dante", "last": "Varner", "suffix": "", "dob": "2002-07-04", "license_no": "43690818", "license_state": "TX", "relation": "child"},
+    {"first": "Brooke", "last": "Varner", "suffix": "", "dob": "2002-01-08", "license_no": "24393110", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1G1PGKBMXHY066308", "year": 2017, "make": "Chevrolet", "model": "Malibu"},
+    {"vin": "1G1PL8TZ0RV609600", "year": 2024, "make": "Chevrolet", "model": "Malibu"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "sop_add_driver_happy_path",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-18",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Lucia", "last": "Dunaway", "suffix": "", "dob": "2000-03-23", "license_no": "K214337749", "license_state": "OK", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "7850 Wheatfield Trl",
+    "garaging_city": "Edmond",
+    "garaging_state": "OK",
+    "garaging_zip": "73034",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Bradley", "last": "Dunaway", "suffix": "", "dob": "1959-03-20", "license_no": "F896384720", "license_state": "OK", "relation": "self"},
+    {"first": "Adriana", "last": "Dunaway", "suffix": "", "dob": "1957-05-05", "license_no": "A121077244", "license_state": "OK", "relation": "spouse"},
+    {"first": "Natalie", "last": "Dunaway", "suffix": "", "dob": "2009-12-27", "license_no": "M457816664", "license_state": "OK", "relation": "child"},
+    {"first": "Lucia", "last": "Dunaway", "suffix": "", "dob": "2000-03-23", "license_no": "K214337749", "license_state": "OK", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "4T1HR8CY3FJ216934", "year": 2015, "make": "Toyota", "model": "Camry"},
+    {"vin": "2T1D5XUX2FA506443", "year": 2015, "make": "Toyota", "model": "Corolla"},
+    {"vin": "2T1VT3F87PL597529", "year": 2023, "make": "Toyota", "model": "Corolla"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

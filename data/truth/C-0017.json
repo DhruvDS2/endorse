@@ -1,0 +1,32 @@
+{
+  "case_id": "C-0017",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2027-01-02",
+  "expected_changes": [
+    {"type": "address", "street": "18 Pebble Creek Cv", "city": "Little Rock", "state": "AR", "zip": "72223"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "18 Pebble Creek Cv",
+    "garaging_city": "Little Rock",
+    "garaging_state": "AR",
+    "garaging_zip": "72223",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Isaac", "last": "Underhill", "suffix": "", "dob": "1983-05-06", "license_no": "923671365", "license_state": "AR", "relation": "self"},
+    {"first": "Grant", "last": "Lovato", "suffix": "", "dob": "2001-02-14", "license_no": "918179154", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JF2W1JE23FM062762", "year": 2015, "make": "Subaru", "model": "Forester"},
+    {"vin": "1N6W4X7Y1ML558444", "year": 2021, "make": "Nissan", "model": "Frontier"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

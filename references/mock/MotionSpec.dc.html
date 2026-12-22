@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Endorse – motion spec</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #EFEFEC;text-align:left;vertical-align:top}
+.t thead th{font-size:12px;font-weight:500;color:#5F5F5A;background:#FAFAF8}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="background: #F3F3F1; font-family: Inter, system-ui, sans-serif; color: #111111; padding: 40px; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-size: 28px; font-weight: 600">Motion spec</h1>
+    <p style="margin: 0; font-size: 15px; color: #5F5F5A; max-width: 760px">A work tool, so motion is fast and quiet: the shell never moves, content arrives, nothing waits on an exit animation. Everything turns off under Reduce Motion.</p>
+  </div>
+
+  <div style="background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; overflow: hidden">
+    <table class="t">
+      <thead><tr>
+        <th scope="col" style="width: 20%">Moment</th>
+        <th scope="col" style="width: 34%">What moves</th>
+        <th scope="col" style="width: 18%">Timing</th>
+        <th scope="col" style="width: 28%">From Details.so</th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row" style="font-weight: 600">Tab switch</th><td>Sidebar + top bar stay put. Black nav pill slides to the new tab. Old page disappears instantly; new title, cards, then table rise 8px and fade in, 40ms apart.</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 13px">pill 280ms<br>rise 240ms<br>stagger 40ms</td><td>Page Transition: persistent elements carry you between views; no full-screen wipe.</td></tr>
+        <tr><th scope="row" style="font-weight: 600">Loading strip</th><td>Thin lime line fills across the top of the content on every page change, like the agent "working".</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 13px">420ms</td><td>Preloader: progress as a single line, not a spinner.</td></tr>
+        <tr><th scope="row" style="font-weight: 600">Inbox row → case</th><td>The case view grows from 97% to full size from the top edge, so it reads as the row opening up.</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 13px">grow 260ms</td><td>Contextual Transition: the thing you clicked becomes the next page.</td></tr>
+        <tr><th scope="row" style="font-weight: 600">Agent run timeline</th><td>Backdrop fades; panel grows from 97%; steps rise in one after another, like a replay.</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 13px">fade 160ms<br>grow 260ms<br>steps +50ms</td><td>Contextual Transition + staggered list reveal.</td></tr>
+        <tr><th scope="row" style="font-weight: 600">Hover</th><td>Table rows tint; nav text color shifts. No lift, no shadow.</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 13px">120–200ms</td><td>Card Hover, toned down for dense data.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+    <div style="background: #111111; color: #FFFFFF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; color: #C9C9C4">Easing</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 15px">cubic-bezier(.2, .7, .2, 1)</div><div style="font-size: 13px; color: #C9C9C4">fast start, soft landing; no bounce anywhere</div></div>
+    <div style="background: #C8F06A; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; color: #2B3A0E">Rule</div><div style="font-size: 15px; font-weight: 600">Nothing over 300ms</div><div style="font-size: 13px; color: #2B3A0E">a reviewer clicking fast never waits</div></div>
+    <div style="background: #F7D94C; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; color: #4A3B00">Skipped on purpose</div><div style="font-size: 15px; font-weight: 600">Wipes, page curtains, exit animations</div><div style="font-size: 13px; color: #4A3B00">great on agency sites, slow in a work tool</div></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

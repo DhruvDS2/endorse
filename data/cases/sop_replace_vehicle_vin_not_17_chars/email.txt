@@ -1,0 +1,14 @@
+From: lacey_broussard@mailbox.example
+To: service@lonestarmutual.example
+Date: 2026-12-08 08:13
+Subject: Replacing my car
+
+Hi,
+
+I traded in my 2017 Toyota Camry for a 2024 Ford Escape. The new VIN is 1FMCU9G67RE79444. I paid cash, so there's no loan on it. The bill of sale is attached (bill_of_sale.txt).
+
+Please make this effective December 13.
+
+Thanks,
+Lacey Broussard
+Policy LSM-2983247

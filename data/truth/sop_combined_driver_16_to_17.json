@@ -1,0 +1,35 @@
+{
+  "case_id": "sop_combined_driver_16_to_17",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "pending_uw",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-19",
+  "expected_changes": [
+    {"type": "address", "street": "2214 Mesquite Bend Dr", "city": "Austin", "state": "TX", "zip": "78745"},
+    {"type": "add_driver", "first": "Lucia", "last": "Fuqua", "suffix": "", "dob": "2009-07-01", "license_no": "13138157", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "4199 Hill Country Way",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78759",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Imani", "last": "Fuqua", "suffix": "", "dob": "1987-05-28", "license_no": "40900603", "license_state": "TX", "relation": "self"},
+    {"first": "Hollis", "last": "Fuqua", "suffix": "", "dob": "1986-11-05", "license_no": "45343954", "license_state": "TX", "relation": "spouse"},
+    {"first": "Danielle", "last": "Fuqua", "suffix": "", "dob": "2009-06-13", "license_no": "28380856", "license_state": "TX", "relation": "child"},
+    {"first": "Krista", "last": "Fuqua", "suffix": "", "dob": "2009-05-17", "license_no": "33697336", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "3KPTAA4T3EL107168", "year": 2014, "make": "Kia", "model": "Forte"},
+    {"vin": "2T1EPMM31AZ500198", "year": 2010, "make": "Toyota", "model": "Corolla"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

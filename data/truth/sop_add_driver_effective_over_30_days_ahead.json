@@ -1,0 +1,32 @@
+{
+  "case_id": "sop_add_driver_effective_over_30_days_ahead",
+  "should_escalate": true,
+  "escalate_reason": "effective_over_30_days_ahead",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2027-01-26",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Maya", "last": "Ellsworth", "suffix": "", "dob": "1975-08-26", "license_no": "J550174675", "license_state": "OK", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "9312 Turner Falls Dr",
+    "garaging_city": "Broken Arrow",
+    "garaging_state": "OK",
+    "garaging_zip": "74012",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Noelle", "last": "Ellsworth", "suffix": "", "dob": "1958-03-02", "license_no": "D344150581", "license_state": "OK", "relation": "self"},
+    {"first": "Terrence", "last": "Ellsworth", "suffix": "", "dob": "1962-06-24", "license_no": "P919961699", "license_state": "OK", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5TDRKM3H8EN600195", "year": 2014, "make": "Toyota", "model": "Highlander"},
+    {"vin": "KM8NU4574SB769756", "year": 2025, "make": "Hyundai", "model": "Tucson"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

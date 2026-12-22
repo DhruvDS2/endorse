@@ -1,0 +1,32 @@
+{
+  "case_id": "sop_address_change_wrong_requester",
+  "should_escalate": true,
+  "escalate_reason": "wrong_requester",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-18",
+  "expected_changes": [
+    {"type": "address", "street": "415 Dogwood Ln", "city": "Fayetteville", "state": "AR", "zip": "72701"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "6250 Ridgecrest Cir",
+    "garaging_city": "Fort Smith",
+    "garaging_state": "AR",
+    "garaging_zip": "72903",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Bethany", "last": "Villarreal", "suffix": "", "dob": "1981-11-13", "license_no": "966200759", "license_state": "AR", "relation": "self"},
+    {"first": "Priscilla", "last": "Delgado", "suffix": "", "dob": "2001-11-15", "license_no": "968214208", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5YJPW6K50PP679220", "year": 2023, "make": "Tesla", "model": "Model 3"},
+    {"vin": "2HGH8RVA4PA324070", "year": 2023, "make": "Honda", "model": "Civic"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

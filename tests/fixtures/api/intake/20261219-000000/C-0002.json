@@ -1,0 +1,33 @@
+{
+  "case_id": "C-0002",
+  "policy_id": "LSM-3778050",
+  "requester_email": "landon.gentry@netmail.example",
+  "effective_date": "2026-12-12",
+  "changes": [
+    {
+      "type": "address",
+      "street": "4120 Elm St",
+      "city": "Plano",
+      "state": "TX",
+      "zip": "75024"
+    },
+    {
+      "type": "add_driver",
+      "first": "Josie",
+      "last": "Gentry",
+      "dob": "1990-04-03",
+      "license_no": "4817xx62",
+      "license_state": "TX",
+      "relation": "spouse"
+    }
+  ],
+  "confidence": {
+    "changes.0.street": 0.99,
+    "changes.0.city": 0.99,
+    "changes.1.first": 0.98,
+    "changes.1.dob": 0.97,
+    "changes.1.license_no": 0.62
+  },
+  "missing": [],
+  "notes": ""
+}

@@ -1,0 +1,46 @@
+diff --git a/agent/verify.py b/agent/verify.py
+index ed6907f..5218c1a 100644
+--- a/agent/verify.py
++++ b/agent/verify.py
+@@ -105,10 +105,12 @@ def find_driver(drivers, first, last):
+ 
+ 
+ def find_vehicle(vehicles, change):
++    """By VIN, else by year, make and model. With no year (intake couldn't read it) make and model alone; callers
++    still need exactly one match."""
+     if change.old_vin:
+         return [v for v in vehicles if norm(v["vin"]) == norm(change.old_vin)]
+-    return [v for v in vehicles if (norm(v["year"]), norm(v["make"]), norm(v["model"])) ==
+-            (norm(change.old_year), norm(change.old_make), norm(change.old_model))]
++    keys = ("make", "model") if change.old_year is None else ("year", "make", "model")
++    return [v for v in vehicles if all(norm(v[k]) == norm(getattr(change, f"old_{k}")) for k in keys)]
+ 
+ 
+ def apply(state, c):
+diff --git a/tests/test_agent_fixes.py b/tests/test_agent_fixes.py
+index 2b08c65..dd81806 100644
+--- a/tests/test_agent_fixes.py
++++ b/tests/test_agent_fixes.py
+@@ -236,14 +236,12 @@ def no_manual(monkeypatch):
+ # ---------- 01 · find the vehicle when intake couldn't read its year ----------
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/01-vehicle-without-year.patch")
+ def test_01_vehicle_without_a_year_matches_on_make_and_model():
+     req, before = c0006()
+     [found] = verify.find_vehicle(before["vehicles"], req.changes[0])
+     assert found["vin"] == ALTIMA[3]
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/01-vehicle-without-year.patch")
+ @pytest.mark.parametrize("case", [c0006, c0027, c0036])
+ def test_01_gate_lets_a_yearless_replacement_through(case):
+     req, before = case()
+@@ -263,7 +261,6 @@ def test_01_a_year_still_has_to_match():
+     assert verify.find_vehicle(before["vehicles"], req.changes[0]) == []
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="needs patches/01-vehicle-without-year.patch")
+ def test_01_judge_passes_a_correct_yearless_replacement(monkeypatch):
+     req, before = c0006()
+     after = json.loads(json.dumps(before))

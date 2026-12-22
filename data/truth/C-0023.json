@@ -1,0 +1,34 @@
+{
+  "case_id": "C-0023",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "review_field",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-16",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Logan", "last": "Pryor", "suffix": "", "dob": "2006-05-17", "license_no": "P718205364", "license_state": "OK", "relation": "other"},
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2014, "old_make": "Toyota", "old_model": "Highlander", "new_vin": "5TDKDRBH8RS052281", "year": 2024, "make": "Toyota", "model": "Highlander", "has_lienholder": false}
+  ],
+  "expected_review_fields": ["changes.0.dob"],
+  "expected_policy": {
+    "garaging_street": "9312 Turner Falls Dr",
+    "garaging_city": "Broken Arrow",
+    "garaging_state": "OK",
+    "garaging_zip": "74012",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Noelle", "last": "Ellsworth", "suffix": "", "dob": "1958-03-02", "license_no": "D344150581", "license_state": "OK", "relation": "self"},
+    {"first": "Terrence", "last": "Ellsworth", "suffix": "", "dob": "1962-06-24", "license_no": "P919961699", "license_state": "OK", "relation": "spouse"},
+    {"first": "Logan", "last": "Pryor", "suffix": "", "dob": "2006-05-17", "license_no": "P718205364", "license_state": "OK", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5TDKDRBH8RS052281", "year": 2024, "make": "Toyota", "model": "Highlander"},
+    {"vin": "KM8NU4574SB769756", "year": 2025, "make": "Hyundai", "model": "Tucson"}
+  ],
+  "expected_endorsement_count_delta": 2,
+  "other_policies_untouched": true
+}

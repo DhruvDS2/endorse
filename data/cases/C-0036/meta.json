@@ -1,0 +1,9 @@
+{
+  "case_id": "C-0036",
+  "sop": "replace_vehicle",
+  "policy_id": "LSM-1150509",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale_ford.png"
+  ]
+}

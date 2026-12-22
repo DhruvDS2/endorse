@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent run – layout options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB;text-decoration:none}a:hover{color:#1D4ED8}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #EEF0F3;text-align:left;vertical-align:top}
+.t thead th{font-size:12px;font-weight:600;color:#4B5563;text-transform:uppercase;letter-spacing:.04em;background:#FAFBFC}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="background: #3A3F47; font-family: Inter, system-ui, sans-serif; color: #111827; padding: 40px 32px; display: flex; flex-direction: column; gap: 28px">
+
+  <h1 style="margin: 0; font-size: 22px; font-weight: 600; color: #F9FAFB">Agent run card: 3 options</h1>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 14px; color: #D1D5DB; font-weight: 600">A · Vertical timeline: every step with time and detail</div>
+    <section style="background: #FFFFFF; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #EEF0F3">
+        <span style="width: 64px; font-size: 13px; color: #6B7280; font-family: 'JetBrains Mono', monospace">2:14:03</span>
+        <span style="width: 22px; color: #166534; font-weight: 700">✓</span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Intake</span><span style="font-size: 14px; color: #4B5563">2 changes found · license # at 0.62 confidence</span></div>
+      </div>
+      <div style="display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #EEF0F3">
+        <span style="width: 64px; font-size: 13px; color: #6B7280; font-family: 'JetBrains Mono', monospace">2:14:09</span>
+        <span style="width: 22px; color: #166534; font-weight: 700">✓</span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Pre-check</span><span style="font-size: 14px; color: #4B5563">Old address on file · Arjun not on policy → safe to write</span></div>
+      </div>
+      <div style="display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #EEF0F3">
+        <span style="width: 64px; font-size: 13px; color: #6B7280; font-family: 'JetBrains Mono', monospace">2:15:31</span>
+        <span style="width: 22px; color: #1D4ED8; font-weight: 700">↻</span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600">Save address</span><span style="font-size: 14px; color: #4B5563">Panel said “Error saving” → re-read in fresh session → already saved, no retry</span>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px"><span style="padding: 3px 8px; border-radius: 999px; background: #DCFCE7; color: #166534">pre-check ✓</span><span style="padding: 3px 8px; border-radius: 999px; background: #EFF4FF; color: #1D4ED8">save ↻</span><span style="padding: 3px 8px; border-radius: 999px; background: #DCFCE7; color: #166534">read-back ✓</span></div></div>
+      </div>
+      <div style="display: flex; gap: 16px; padding: 10px 0">
+        <span style="width: 64px; font-size: 13px; color: #6B7280; font-family: 'JetBrains Mono', monospace">2:15:55</span>
+        <span style="width: 22px; color: #92400E; font-weight: 700"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true" style="vertical-align: -1px"><rect x="1" y="1" width="3" height="10" fill="#92400E"/><rect x="6" y="1" width="3" height="10" fill="#92400E"/></svg></span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Add driver</span><span style="font-size: 14px; color: #4B5563">Paused before writing · license # needs a human</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 14px; color: #D1D5DB; font-weight: 600">B · One-line summary: smallest, details live on the trace page</div>
+    <section style="background: #FFFFFF; border-radius: 12px; padding: 16px 24px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+      <div style="display: flex; gap: 3px; flex: 1 1 260px; min-width: 200px">
+        <span style="flex: 1; height: 8px; border-radius: 4px; background: #22C55E"></span>
+        <span style="flex: 1; height: 8px; border-radius: 4px; background: #22C55E"></span>
+        <span style="flex: 1; height: 8px; border-radius: 4px; background: #22C55E"></span>
+        <span style="flex: 1; height: 8px; border-radius: 4px; background: #3B82F6"></span>
+        <span style="flex: 1; height: 8px; border-radius: 4px; background: #F59E0B"></span>
+      </div>
+      <div style="display: flex; gap: 16px; font-size: 14px; color: #374151; flex-wrap: wrap">
+        <span><strong>5</strong> steps</span><span><strong>1</strong> recovery</span><span><strong>0</strong> duplicate writes</span><span style="color: #92400E; font-weight: 600">Paused at step 5</span>
+      </div>
+      <a href="#" style="font-size: 14px; font-weight: 500">Open trace →</a>
+    </section>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 14px; color: #D1D5DB; font-weight: 600">C · Verification ledger: one row per write, shows the checks</div>
+    <section style="background: #FFFFFF; border-radius: 12px; padding: 20px 24px">
+      <table class="t">
+        <thead><tr>
+          <th scope="col" style="width: 22%">Change</th>
+          <th scope="col" style="width: 20%">Pre-check</th>
+          <th scope="col" style="width: 20%">Action</th>
+          <th scope="col" style="width: 20%">Read-back</th>
+          <th scope="col" style="width: 18%">Result</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight: 600">Address → 4120 Elm St</th><td style="color: #166534">✓ not yet applied</td><td style="color: #1D4ED8">Saved (false error, not retried)</td><td style="color: #166534">✓ matches</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 12px; font-weight: 600">Verified</span></td></tr>
+          <tr><th scope="row" style="font-weight: 600">Add driver Arjun Nair</th><td style="color: #166534">✓ not on policy</td><td style="color: #6B7280">Not started</td><td style="color: #6B7280">–</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 600">Needs review</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

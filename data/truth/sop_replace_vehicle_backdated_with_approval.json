@@ -1,0 +1,31 @@
+{
+  "case_id": "sop_replace_vehicle_backdated_with_approval",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-11-23",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2019, "old_make": "Toyota", "old_model": "Camry", "new_vin": "5NMJF3DE8SM059186", "year": 2025, "make": "Hyundai", "model": "Tucson", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "4417 Pecan Hollow Dr",
+    "garaging_city": "Round Rock",
+    "garaging_state": "TX",
+    "garaging_zip": "78664",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Dana", "last": "Whitcombe", "suffix": "", "dob": "1984-03-12", "license_no": "31847726", "license_state": "TX", "relation": "self"},
+    {"first": "Elliot", "last": "Whitcombe", "suffix": "", "dob": "1982-11-05", "license_no": "27610493", "license_state": "TX", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5NMJF3DE8SM059186", "year": 2025, "make": "Hyundai", "model": "Tucson"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

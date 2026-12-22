@@ -1,0 +1,32 @@
+{
+  "case_id": "hard_17",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": null, "old_make": "Chevrolet", "old_model": "Malibu", "new_vin": "2HG0JDHF0NA430038", "year": 2022, "make": "Honda", "model": "Civic", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "8898 Rio Bravo Rd",
+    "garaging_city": "Las Cruces",
+    "garaging_state": "NM",
+    "garaging_zip": "88007",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Colby", "last": "Whitfield", "suffix": "", "dob": "1999-09-26", "license_no": "091481883", "license_state": "NM", "relation": "self"},
+    {"first": "Natalie", "last": "Castellanos", "suffix": "", "dob": "1987-03-17", "license_no": "072025340", "license_state": "NM", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "2HG0JDHF0NA430038", "year": 2022, "make": "Honda", "model": "Civic"},
+    {"vin": "4T1X32X65PU460684", "year": 2023, "make": "Toyota", "model": "Camry"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

@@ -1,0 +1,33 @@
+{
+  "case_id": "C-0031",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-21",
+  "expected_changes": [
+    {"type": "address", "street": "1934 Ridgeway Ct", "city": "Fayetteville", "state": "AR", "zip": "72703"},
+    {"type": "replace_vehicle", "old_vin": "", "old_year": null, "old_make": "Honda", "old_model": "Civic", "new_vin": "JF2GUADC7TH214567", "year": 2026, "make": "Subaru", "model": "Crosstrek", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1934 Ridgeway Ct",
+    "garaging_city": "Fayetteville",
+    "garaging_state": "AR",
+    "garaging_zip": "72703",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Bethany", "last": "Villarreal", "suffix": "", "dob": "1981-11-13", "license_no": "966200759", "license_state": "AR", "relation": "self"},
+    {"first": "Priscilla", "last": "Delgado", "suffix": "", "dob": "2001-11-15", "license_no": "968214208", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5YJPW6K50PP679220", "year": 2023, "make": "Tesla", "model": "Model 3"},
+    {"vin": "JF2GUADC7TH214567", "year": 2026, "make": "Subaru", "model": "Crosstrek"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

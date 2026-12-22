@@ -2,11 +2,20 @@
   "case_id": "C-0000",
   "should_escalate": false,
   "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "",
+  "expected_changes": [],
+  "expected_review_fields": [],
   "expected_policy": {
     "garaging_street": "",
     "garaging_city": "",
     "garaging_state": "",
-    "garaging_zip": ""
+    "garaging_zip": "",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
   },
   "expected_drivers": [],
   "expected_vehicles": [],

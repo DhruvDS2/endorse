@@ -1,0 +1,14 @@
+From: grant.m9@webmail.example
+To: service@lonestarmutual.example
+Date: 2026-12-15 09:47
+Subject: Replacing my car
+
+Hi,
+
+I traded in my 2020 Honda Civic for a 2026 Porsche Cayenne. The new VIN is WP1AA2AY4TS015090. I paid cash, so there's no loan on it. The bill of sale is attached (bill_of_sale.txt).
+
+Please make this effective December 26.
+
+Thanks,
+Grant K. McAllister
+Policy LSM-8910388

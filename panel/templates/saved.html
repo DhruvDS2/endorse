@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+{% if endorsement.status == "pending_uw" %}
+<h3>Policy Change (Pending UW Decision)</h3>
+<p>Endorsement <b>{{ endorsement.id }}</b> was referred to Underwriting for policy <a href="/policy/{{ policy.id }}">{{ policy.id }}</a>.</p>
+<p>Reason: {{ quote.referrals|join("; ") }}.</p>
+<p>Effective {{ endorsement.effective_date }}. Nothing has been applied to the policy. Premium stays {{ endorsement.premium_before|money }} until Underwriting decides.</p>
+{% else %}
+<h3>Policy Change (Bound)</h3>
+<p>Endorsement <b>{{ endorsement.id }}</b> bound and issued for policy <a href="/policy/{{ policy.id }}">{{ policy.id }}</a>.</p>
+<p>Effective {{ endorsement.effective_date }}. Premium (6 mo) {{ endorsement.premium_after|money }} (was {{ endorsement.premium_before|money }}). Premium Change (prorated) {{ endorsement.prorated_delta_cents|signed }}.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Endorse – page transitions prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F3F1}
+a{color:#111111}a:hover{color:#3F6212}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes grow{from{opacity:0;transform:scale(.97)}}
+@keyframes fade{from{opacity:0}}
+@keyframes load{from{width:0}}
+.in{animation:rise 240ms cubic-bezier(.2,.7,.2,1) both}
+.grow{animation:grow 260ms cubic-bezier(.2,.7,.2,1) both;transform-origin:top center}
+.bar{animation:load 420ms cubic-bezier(.4,0,.2,1) both}
+.fade{animation:fade 160ms ease-out both}
+.navbtn{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 12px;border:0;background:transparent;border-radius:10px;font:500 14px Inter,sans-serif;text-align:left;cursor:pointer;transition:color 200ms}
+.row{display:grid;grid-template-columns:90px minmax(0,1fr) 140px 110px;gap:12px;align-items:center;width:100%;padding:12px 14px;border:0;border-top:1px solid #EFEFEC;background:#FFFFFF;font:14px Inter,sans-serif;text-align:left;cursor:pointer;transition:background 120ms}
+.row:hover{background:#FAFAF8}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; min-height: 900px; font-family: Inter, system-ui, sans-serif; color: #111111; background: #F3F3F1; padding: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+
+<aside style="flex: 1 1 200px; max-width: 220px; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 16px 12px; display: flex; flex-direction: column; gap: 18px">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
+    <span style="width: 30px; height: 30px; border-radius: 9px; background: #C8F06A; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3L15 6.5" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span style="font-weight: 700; font-size: 17px">Endorse</span>
+  </div>
+  <nav style="position: relative; display: flex; flex-direction: column; gap: 2px">
+    <div aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 40px; border-radius: 10px; background: #111111; top: {{navTop}}px; transition: top 280ms cubic-bezier(.3,.7,.2,1)"></div>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="9">
+      <button class="navbtn" onClick="{{n.go}}" style="color: {{n.color}}"><span>{{n.label}}</span><span style="font-size: 12px; color: #111111; background: {{n.badgeBg}}; border-radius: 999px; padding: 1px 8px">{{n.badge}}</span></button>
+    </sc-for>
+  </nav>
+</aside>
+
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+  <header style="background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+    <div style="flex: 1 1 240px; height: 38px; border: 1px solid #E7E7E4; border-radius: 10px; display: flex; align-items: center; padding: 0 12px; color: #5F5F5A; font-size: 14px">Search cases, policies, traces…</div>
+    <span style="font-size: 13px; color: #5F5F5A">Click the sidebar, an Inbox row, or “View timeline”</span>
+  </header>
+
+  <sc-if value="{{isOverview}}" hint-placeholder-val="{{ true }}">
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <div style="height: 3px; border-radius: 3px; background: #C8F06A" class="bar"></div>
+      <h1 class="in" style="margin: 0; font-size: 26px; font-weight: 600">Overview</h1>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+        <div class="in" style="animation-delay: 40ms; background: #C8F06A; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; color: #2B3A0E">Handled by agent</span><span style="font-size: 32px; font-weight: 600">87%</span><span style="font-size: 13px; color: #2B3A0E">today · 41 of 47 cases</span></div>
+        <div class="in" style="animation-delay: 80ms; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; color: #5F5F5A">Duplicate writes</span><span style="font-size: 32px; font-weight: 600">0</span><span style="font-size: 13px; color: #5F5F5A">7 recoveries today</span></div>
+        <div class="in" style="animation-delay: 120ms; background: #F7D94C; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; color: #4A3B00">Needs review</span><span style="font-size: 32px; font-weight: 600">3</span><span style="font-size: 13px; color: #4A3B00">oldest waiting 12 min</span></div>
+        <div class="in" style="animation-delay: 160ms; background: #111111; color: #FFFFFF; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; color: #C9C9C4">Cost today</span><span style="font-size: 32px; font-weight: 600">$1.21</span><span style="font-size: 13px; color: #C9C9C4">$0.026 per case</span></div>
+      </div>
+      <div class="in" style="animation-delay: 200ms; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; height: 220px; padding: 18px; display: flex; align-items: flex-end; gap: 10px">
+        <sc-for list="{{bars}}" as="b" hint-placeholder-count="14"><div style="flex: 1; border-radius: 6px 6px 0 0; background: {{b.c}}; height: {{b.h}}%"></div></sc-for>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{isInbox}}" hint-placeholder-val="{{ false }}">
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <div style="height: 3px; border-radius: 3px; background: #C8F06A" class="bar"></div>
+      <h1 class="in" style="margin: 0; font-size: 26px; font-weight: 600">Inbox</h1>
+      <div class="in" style="animation-delay: 60ms; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; overflow: hidden">
+        <div style="display: grid; grid-template-columns: 90px minmax(0, 1fr) 140px 110px; gap: 12px; padding: 10px 14px; font-size: 12px; color: #5F5F5A; background: #FAFAF8"><span>Case</span><span>Request</span><span>Policy</span><span>Status</span></div>
+        <button class="row" onClick="{{openCase}}"><span style="font-family: 'JetBrains Mono', monospace">C-0142</span><span>Address change + add driver</span><span>LSM-2048813</span><span><span style="padding: 3px 9px; border-radius: 999px; background: #F7D94C; font-size: 12px; font-weight: 600">Review</span></span></button>
+        <button class="row"><span style="font-family: 'JetBrains Mono', monospace">C-0141</span><span>Replace vehicle</span><span>LSM-2047120</span><span><span style="padding: 3px 9px; border-radius: 999px; background: #C8F06A; font-size: 12px; font-weight: 600">Done</span></span></button>
+        <button class="row"><span style="font-family: 'JetBrains Mono', monospace">C-0140</span><span>Remove driver</span><span>LSM-2049902</span><span><span style="padding: 3px 9px; border-radius: 999px; background: #C8F06A; font-size: 12px; font-weight: 600">Done</span></span></button>
+        <button class="row"><span style="font-family: 'JetBrains Mono', monospace">C-0139</span><span>Address change</span><span>LSM-2041855</span><span><span style="padding: 3px 9px; border-radius: 999px; background: #F3F3F1; font-size: 12px; font-weight: 600">Running</span></span></button>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{isCase}}" hint-placeholder-val="{{ false }}">
+    <section class="grow" style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+        <div><button onClick="{{backInbox}}" style="border: 0; background: transparent; padding: 0; font: 13px Inter, sans-serif; color: #5F5F5A; cursor: pointer">← Inbox</button><h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 600">Address change + add driver</h1></div>
+        <button onClick="{{openRun}}" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 0; background: #111111; color: #FFFFFF; font: 500 14px Inter, sans-serif; cursor: pointer">View timeline</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+        <div class="in" style="animation-delay: 60ms; background: #C8F06A; border-radius: 16px; padding: 18px"><div style="font-size: 14px">Avg confidence</div><div style="font-size: 32px; font-weight: 600">0.93</div></div>
+        <div class="in" style="animation-delay: 100ms; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 18px"><div style="font-size: 14px; color: #5F5F5A">Changes</div><div style="font-size: 32px; font-weight: 600">2</div></div>
+        <div class="in" style="animation-delay: 140ms; background: #F7D94C; border-radius: 16px; padding: 18px"><div style="font-size: 14px">Agent run</div><div style="font-size: 32px; font-weight: 600">38 steps</div></div>
+        <div class="in" style="animation-delay: 180ms; background: #111111; color: #FFFFFF; border-radius: 16px; padding: 18px"><div style="font-size: 14px; color: #C9C9C4">Needs review</div><div style="font-size: 18px; font-weight: 600">License # unreadable</div></div>
+      </div>
+      <div class="in" style="animation-delay: 220ms; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; height: 200px; padding: 18px; font-weight: 600">Customer email</div>
+        <div style="background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; height: 200px; padding: 18px; font-weight: 600">Extracted request</div>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{isOther}}" hint-placeholder-val="{{ false }}">
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <div style="height: 3px; border-radius: 3px; background: #C8F06A" class="bar"></div>
+      <h1 class="in" style="margin: 0; font-size: 26px; font-weight: 600">{{title}}</h1>
+      <p class="in" style="animation-delay: 40ms; margin: 0; font-size: 15px; color: #5F5F5A">{{blurb}}</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+        <div class="in" style="animation-delay: 80ms; background: {{accent}}; border-radius: 16px; height: 140px"></div>
+        <div class="in" style="animation-delay: 120ms; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; height: 140px"></div>
+        <div class="in" style="animation-delay: 160ms; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; height: 140px"></div>
+      </div>
+      <div class="in" style="animation-delay: 200ms; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; height: 240px"></div>
+    </section>
+  </sc-if>
+</main>
+
+<sc-if value="{{run}}" hint-placeholder-val="{{ false }}">
+  <div class="fade" style="position: absolute; inset: 0; background: rgba(17,17,17,0.45); display: flex; justify-content: center; align-items: flex-start; padding: 110px 24px">
+    <div role="dialog" aria-label="Agent run timeline" class="grow" style="width: 100%; max-width: 680px; background: #FFFFFF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Agent run · C-0142</h2><button onClick="{{closeRun}}" aria-label="Close" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E7E7E4; background: #FFFFFF; font-size: 18px; cursor: pointer">×</button></div>
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+        <div class="in" style="animation-delay: {{s.delay}}ms; display: flex; gap: 14px; padding: 11px 0; border-top: 1px solid #EFEFEC"><span style="width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: {{s.dot}}"></span><div><div style="font-weight: 600">{{s.t}}</div><div style="font-size: 14px; color: #5F5F5A">{{s.d}}</div></div></div>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { page: 'overview', run: false };
+  renderVals() {
+    const items = [
+      ['overview','Overview',''],['inbox','Inbox','12'],['review','Review queue','3'],['traces','Traces',''],
+      ['evals','Evals',''],['sops','SOPs',''],['policies','Policies',''],['faults','Fault lab',''],['settings','Settings','']
+    ];
+    const page = this.state.page;
+    const activeId = page === 'case' ? 'inbox' : page;
+    const idx = items.findIndex((i) => i[0] === activeId);
+    const info = {
+      review: ['Review queue', 'Cases waiting on a human, oldest first.', '#F7D94C'],
+      traces: ['Traces', 'Every agent run, step by step.', '#FFFFFF'],
+      evals: ['Evals', 'Baseline vs Endorse, by model and fault.', '#C8F06A'],
+      sops: ['SOPs', 'The five procedures the agent follows.', '#FFFFFF'],
+      policies: ['Policies', 'Read-only view of PolicyDesk records.', '#FFFFFF'],
+      faults: ['Fault lab', 'Switch on breakdowns and watch the agent recover.', '#F7D94C'],
+      settings: ['Settings', 'Model, confidence bar, spend cap.', '#FFFFFF']
+    }[page] || ['', '', '#FFFFFF'];
+    return {
+      nav: items.map(([id, label, badge], i) => ({
+        label, badge,
+        badgeBg: badge ? (id === 'review' ? '#F7D94C' : '#C8F06A') : 'transparent',
+        color: i === idx ? '#FFFFFF' : '#3F3F3A',
+        go: () => this.setState({ page: id, run: false })
+      })),
+      navTop: idx * 42,
+      isOverview: page === 'overview', isInbox: page === 'inbox', isCase: page === 'case',
+      isOther: !['overview','inbox','case'].includes(page),
+      title: info[0], blurb: info[1], accent: info[2],
+      bars: [40,55,48,70,62,80,58,66,90,72,60,84,76,68].map((h, i) => ({ h, c: i % 4 === 3 ? '#F7D94C' : (i % 2 ? '#111111' : '#C8F06A') })),
+      steps: [
+        ['Intake','2 changes · license # at 0.62','#8DBF2A'],['Plan from SOP','Address first, then driver','#8DBF2A'],
+        ['Pre-check','Safe to write','#8DBF2A'],['Save address · recovered','False save error → read-back confirmed','#111111'],
+        ['Add driver · paused','License # needs a human','#F7D94C']
+      ].map(([t, d, dot], i) => ({ t, d, dot, delay: 80 + i * 50 })),
+      run: this.state.run,
+      openCase: () => this.setState({ page: 'case' }),
+      backInbox: () => this.setState({ page: 'inbox' }),
+      openRun: () => this.setState({ run: true }),
+      closeRun: () => this.setState({ run: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

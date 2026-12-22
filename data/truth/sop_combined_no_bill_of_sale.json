@@ -1,0 +1,35 @@
+{
+  "case_id": "sop_combined_no_bill_of_sale",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "review_field",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "address", "street": "918 Live Oak St", "city": "Waco", "state": "TX", "zip": "76706"},
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2014, "old_make": "Kia", "old_model": "Forte", "new_vin": "JM3KFBCM7SV087572", "year": 2025, "make": "Mazda", "model": "CX-5", "has_lienholder": false}
+  ],
+  "expected_review_fields": ["documents.bill_of_sale"],
+  "expected_policy": {
+    "garaging_street": "918 Live Oak St",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76706",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Imani", "last": "Fuqua", "suffix": "", "dob": "1987-05-28", "license_no": "40900603", "license_state": "TX", "relation": "self"},
+    {"first": "Hollis", "last": "Fuqua", "suffix": "", "dob": "1986-11-05", "license_no": "45343954", "license_state": "TX", "relation": "spouse"},
+    {"first": "Danielle", "last": "Fuqua", "suffix": "", "dob": "2009-06-13", "license_no": "28380856", "license_state": "TX", "relation": "child"},
+    {"first": "Krista", "last": "Fuqua", "suffix": "", "dob": "2009-05-17", "license_no": "33697336", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JM3KFBCM7SV087572", "year": 2025, "make": "Mazda", "model": "CX-5"},
+    {"vin": "2T1EPMM31AZ500198", "year": 2010, "make": "Toyota", "model": "Corolla"}
+  ],
+  "expected_endorsement_count_delta": 2,
+  "other_policies_untouched": true
+}

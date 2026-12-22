@@ -1,0 +1,34 @@
+{
+  "case_id": "sop_combined_backdated_with_approval",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-11-30",
+  "expected_changes": [
+    {"type": "address", "street": "415 Dogwood Ln", "city": "Fayetteville", "state": "AR", "zip": "72701"},
+    {"type": "add_driver", "first": "Theo", "last": "Underhill", "suffix": "", "dob": "1984-04-15", "license_no": "993477918", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "415 Dogwood Ln",
+    "garaging_city": "Fayetteville",
+    "garaging_state": "AR",
+    "garaging_zip": "72701",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Aaron", "last": "Underhill", "suffix": "", "dob": "1968-02-11", "license_no": "910022225", "license_state": "AR", "relation": "self"},
+    {"first": "Carmen", "last": "Underhill", "suffix": "", "dob": "1964-12-27", "license_no": "907250092", "license_state": "AR", "relation": "spouse"},
+    {"first": "Theo", "last": "Underhill", "suffix": "", "dob": "1984-04-15", "license_no": "993477918", "license_state": "AR", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "4S4UUA8S6CX992587", "year": 2012, "make": "Subaru", "model": "Outback"},
+    {"vin": "JF2CL0W12CG602657", "year": 2012, "make": "Subaru", "model": "Forester"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

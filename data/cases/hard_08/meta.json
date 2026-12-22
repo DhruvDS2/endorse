@@ -1,0 +1,8 @@
+{
+  "case_id": "hard_08",
+  "sop": "address_change",
+  "policy_id": "LSM-6538882",
+  "faults": [],
+  "attachments": [],
+  "category": "messy"
+}

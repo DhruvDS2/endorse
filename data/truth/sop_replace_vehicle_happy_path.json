@@ -1,0 +1,31 @@
+{
+  "case_id": "sop_replace_vehicle_happy_path",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-20",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2012, "old_make": "Hyundai", "old_model": "Elantra", "new_vin": "JF2SKAGC7RW353646", "year": 2024, "make": "Subaru", "model": "Forester", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1128 Ridgecrest Pl",
+    "garaging_city": "Rogers",
+    "garaging_state": "AR",
+    "garaging_zip": "72756",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Brianna", "last": "Stroud", "suffix": "", "dob": "1962-12-01", "license_no": "985166180", "license_state": "AR", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1C470NYSXNV943363", "year": 2022, "make": "Jeep", "model": "Grand Cherokee"},
+    {"vin": "JF2SKAGC7RW353646", "year": 2024, "make": "Subaru", "model": "Forester"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

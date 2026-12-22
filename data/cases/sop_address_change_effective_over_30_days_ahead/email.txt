@@ -1,0 +1,14 @@
+From: bquintero@inbox.example
+To: service@lonestarmutual.example
+Date: 2026-12-02 14:14
+Subject: New address
+
+Hi,
+
+We moved. The new address is 742 Bayou Bend Rd, Lafayette, LA 70503, and that's where the cars are parked now.
+
+Please make this effective January 16, 2027.
+
+Thanks,
+Brianna Quintero
+Policy LSM-6816762

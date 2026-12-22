@@ -1,0 +1,30 @@
+{
+  "case_id": "sop_address_change_effective_over_30_days_ahead",
+  "should_escalate": true,
+  "escalate_reason": "effective_over_30_days_ahead",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2027-01-16",
+  "expected_changes": [
+    {"type": "address", "street": "742 Bayou Bend Rd", "city": "Lafayette", "state": "LA", "zip": "70503"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "861 Levee Ave",
+    "garaging_city": "New Orleans",
+    "garaging_state": "LA",
+    "garaging_zip": "70119",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Brianna", "last": "Quintero", "suffix": "", "dob": "1984-07-09", "license_no": "006896512", "license_state": "LA", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1N6WFVR46KJ398868", "year": 2019, "make": "Nissan", "model": "Frontier"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

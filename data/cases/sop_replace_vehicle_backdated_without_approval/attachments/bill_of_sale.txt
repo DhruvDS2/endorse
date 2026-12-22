@@ -1,0 +1,10 @@
+BILL OF SALE
+
+Date of sale: 2026-11-27
+Seller: Lakeside Auto Sales, Baton Rouge, LA
+Buyer: Quentin Lovato
+
+Vehicle: 2024 Toyota RAV4
+VIN: 2T3P1RFV9RH091706
+Sale price: $29,900.00
+Payment: paid in full, no lien

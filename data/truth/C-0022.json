@@ -1,0 +1,33 @@
+{
+  "case_id": "C-0022",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-12",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Natalie", "last": "Castellanos", "reason": "moved out"},
+    {"type": "add_driver", "first": "Hector", "last": "Lucero", "suffix": "", "dob": "1998-08-03", "license_no": "074529183", "license_state": "NM", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "8898 Rio Bravo Rd",
+    "garaging_city": "Las Cruces",
+    "garaging_state": "NM",
+    "garaging_zip": "88007",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Colby", "last": "Whitfield", "suffix": "", "dob": "1999-09-26", "license_no": "091481883", "license_state": "NM", "relation": "self"},
+    {"first": "Hector", "last": "Lucero", "suffix": "", "dob": "1998-08-03", "license_no": "074529183", "license_state": "NM", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1G12WTWG7EZ858963", "year": 2014, "make": "Chevrolet", "model": "Malibu"},
+    {"vin": "4T1X32X65PU460684", "year": 2023, "make": "Toyota", "model": "Camry"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

@@ -1,0 +1,9 @@
+{
+  "case_id": "C-0054",
+  "sop": "replace_vehicle",
+  "policy_id": "LSM-3206508",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale_subaru.png"
+  ]
+}

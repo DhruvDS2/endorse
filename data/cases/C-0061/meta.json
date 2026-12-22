@@ -1,0 +1,9 @@
+{
+  "case_id": "C-0061",
+  "sop": "replace_vehicle",
+  "policy_id": "LSM-9720361",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale_tesla.png"
+  ]
+}

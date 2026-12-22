@@ -1,0 +1,17 @@
+{% macro field(label, name, value) %}{% set i = rid() %}<tr><td><label for="{{ i }}">{{ label }}</label></td><td><input type="text" id="{{ i }}" name="{{ name }}" value="{{ value }}" size="30"></td></tr>{% endmacro %}
+{% macro change_form(action, fields, values, button, hidden={}) %}
+<form method="post" action="{{ action }}" enctype="multipart/form-data">
+{% for name, value in hidden.items() %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+<table border="1" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+{% for label, name in fields %}
+{% if name == "dr_rel" %}{% set i = rid() %}
+<tr><td><label for="{{ i }}">{{ label }}</label></td><td><select id="{{ i }}" name="dr_rel">{% for r in ["self", "spouse", "child", "other"] %}<option value="{{ r }}"{% if values.get("dr_rel") == r %} selected{% endif %}>{{ r }}</option>{% endfor %}</select></td></tr>
+{% elif name == "vh_bos" %}{% set i = rid() %}
+<tr><td><label for="{{ i }}">{{ label }}</label></td><td><input type="file" id="{{ i }}" name="vh_bos"></td></tr>
+{% else %}{{ field(label, name, values.get(name, "")) }}{% endif %}
+{% endfor %}
+</table>
+<br>
+<input type="submit" value="{{ button }}">
+</form>
+{% endmacro %}

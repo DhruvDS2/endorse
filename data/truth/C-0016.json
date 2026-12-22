@@ -1,0 +1,32 @@
+{
+  "case_id": "C-0016",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-21",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Eli", "last": "Montano", "suffix": "", "dob": "2007-03-14", "license_no": "E604182395", "license_state": "OK", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "4340 Canadian River Blvd",
+    "garaging_city": "Norman",
+    "garaging_state": "OK",
+    "garaging_zip": "73072",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Raquel", "last": "Yates", "suffix": "", "dob": "1995-06-11", "license_no": "V615822807", "license_state": "OK", "relation": "self"},
+    {"first": "Beau", "last": "Yates", "suffix": "", "dob": "1999-07-11", "license_no": "K456268834", "license_state": "OK", "relation": "spouse"},
+    {"first": "Eli", "last": "Montano", "suffix": "", "dob": "2007-03-14", "license_no": "E604182395", "license_state": "OK", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1GC640V32JF885544", "year": 2018, "make": "Chevrolet", "model": "Silverado 1500"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

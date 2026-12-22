@@ -1,0 +1,33 @@
+{
+  "case_id": "C-0050",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "address", "street": "1847 Heights Blvd", "city": "Houston", "state": "TX", "zip": "77008"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1847 Heights Blvd",
+    "garaging_city": "Houston",
+    "garaging_state": "TX",
+    "garaging_zip": "77008",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Imani", "last": "Ellsworth", "suffix": "", "dob": "1981-09-15", "license_no": "26379106", "license_state": "TX", "relation": "self"},
+    {"first": "Jerome", "last": "Ellsworth", "suffix": "", "dob": "1984-11-06", "license_no": "26868269", "license_state": "TX", "relation": "spouse"},
+    {"first": "Jolene", "last": "Ellsworth", "suffix": "", "dob": "2003-03-06", "license_no": "12464403", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "4T1P7AVB5ML824828", "year": 2021, "make": "Toyota", "model": "Camry"},
+    {"vin": "2T15N0166FV871031", "year": 2015, "make": "Toyota", "model": "Corolla"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

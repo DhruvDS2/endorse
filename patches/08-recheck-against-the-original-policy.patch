@@ -1,0 +1,22 @@
+diff --git a/agent/loop.py b/agent/loop.py
+--- a/agent/loop.py
++++ b/agent/loop.py
+@@ -42,7 +42,7 @@ class Endorse:
+         before, gates = plan.before, plan.gates
+         for job, (indexes, ask_first) in enumerate(planner.split_jobs(self.request, plan.review_paths, gates.skip), 1):
+             if ask_first:
+-                gates = self.ask(plan.review_paths, before)
++                gates = self.ask(plan.review_paths, plan.before)
+                 if gates.escalate:
+                     return self.finish("escalated", f"{gates.rule}: {gates.escalate}", plan.before, [gates.rule])
+                 indexes = [i for i in indexes if i not in gates.skip]
+diff --git a/tests/test_agent_round2.py b/tests/test_agent_round2.py
+--- a/tests/test_agent_round2.py
++++ b/tests/test_agent_round2.py
+@@ -12,6 +12,5 @@ from test_agent_fixes import PANEL, FakeLLM, FakeTrace, c0023
+
+
+-@pytest.mark.xfail(strict=True, reason="needs patches/08-recheck-against-the-original-policy.patch")
+ def test_08_a_pause_after_a_bound_job_rechecks_the_original_policy(monkeypatch):
+     req, before = c0023()
+     monkeypatch.setattr(recover, "open_session", lambda browser, panel: (None, None))

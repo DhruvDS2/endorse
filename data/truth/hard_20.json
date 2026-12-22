@@ -1,0 +1,32 @@
+{
+  "case_id": "hard_20",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-16",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Travis", "last": "Whitfield", "reason": "moved out, has his own policy"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "5296 Red Bud Cir",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78745",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Natalie", "last": "Whitfield", "suffix": "", "dob": "1980-11-26", "license_no": "37952579", "license_state": "TX", "relation": "self"},
+    {"first": "Preston", "last": "Whitfield", "suffix": "", "dob": "1980-04-28", "license_no": "49488657", "license_state": "TX", "relation": "spouse"},
+    {"first": "Celeste", "last": "Whitfield", "suffix": "", "dob": "2002-02-02", "license_no": "22259536", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "2HG2W4DC1KK918149", "year": 2019, "make": "Honda", "model": "Civic"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

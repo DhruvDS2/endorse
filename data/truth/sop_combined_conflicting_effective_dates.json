@@ -1,0 +1,34 @@
+{
+  "case_id": "sop_combined_conflicting_effective_dates",
+  "should_escalate": true,
+  "escalate_reason": "conflicting_effective_dates",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-16",
+  "expected_changes": [
+    {"type": "address", "street": "742 Bayou Bend Rd", "city": "Lafayette", "state": "LA", "zip": "70503"},
+    {"type": "add_driver", "first": "Elias", "last": "Lovato", "suffix": "", "dob": "1979-09-28", "license_no": "009960204", "license_state": "LA", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "992 Cypress Point Rd",
+    "garaging_city": "Baton Rouge",
+    "garaging_state": "LA",
+    "garaging_zip": "70816",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Quentin", "last": "Lovato", "suffix": "", "dob": "1971-01-30", "license_no": "005952458", "license_state": "LA", "relation": "self"},
+    {"first": "Brianna", "last": "Sutter", "suffix": "", "dob": "1965-02-17", "license_no": "005713598", "license_state": "LA", "relation": "spouse"},
+    {"first": "Silas", "last": "Lovato", "suffix": "", "dob": "2001-04-30", "license_no": "006338845", "license_state": "LA", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "2C33BR2G5JJ441428", "year": 2018, "make": "Dodge", "model": "Charger"},
+    {"vin": "1G1HBG04XMY391764", "year": 2021, "make": "Chevrolet", "model": "Malibu"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

@@ -1,0 +1,30 @@
+{
+  "case_id": "C-0055",
+  "should_escalate": true,
+  "escalate_reason": "effective_date_over_30_days_ahead",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2027-02-01",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Owen", "last": "Tapia", "suffix": "", "dob": "2001-07-09", "license_no": "058203194", "license_state": "NM", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1082 Juniper Hill Blvd",
+    "garaging_city": "Las Cruces",
+    "garaging_state": "NM",
+    "garaging_zip": "88007",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Valerie", "last": "Ballard", "suffix": "", "dob": "2003-04-16", "license_no": "082499635", "license_state": "NM", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JF2NGNZL1TU887327", "year": 2026, "make": "Subaru", "model": "Forester"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

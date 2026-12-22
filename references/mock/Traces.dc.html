@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Endorse – Traces</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F3F3F1}a{color:#111111}</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #F3F3F1; padding: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 0 0 220px"><dc-import name="Sidebar" active="traces" hint-size="100%,540px"></dc-import></div>
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+  <dc-import name="Topbar" hint-size="100%,62px"></dc-import>
+  <div style="padding: 4px 4px 0"><h1 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Traces</h1><div style="font-size: 14px; color: #5F5F5A">Every agent run, step by step: what it saw, what it did, what it checked</div></div>
+
+  <section style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+    <div style="flex: 1 1 280px; max-width: 340px; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; overflow: hidden">
+      <div style="padding: 14px 16px; font-size: 13px; color: #5F5F5A; background: #FAFAF8">Runs today · 47</div>
+      <a href="#" style="display: flex; justify-content: space-between; gap: 8px; padding: 12px 16px; border-top: 1px solid #EFEFEC; background: #111111; color: #FFFFFF; text-decoration: none"><div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px">run-0142-a</div><div style="font-size: 13px; color: #C9C9C4">C-0142 · Sonnet 5.5 · false_fail</div></div><span style="align-self: center; padding: 3px 9px; border-radius: 999px; background: #F7D94C; color: #111111; font-size: 12px; font-weight: 600">Paused</span></a>
+      <a href="#" style="display: flex; justify-content: space-between; gap: 8px; padding: 12px 16px; border-top: 1px solid #EFEFEC; text-decoration: none"><div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px">run-0141-a</div><div style="font-size: 13px; color: #5F5F5A">C-0141 · Sonnet 5.5 · timeout</div></div><span style="align-self: center; padding: 3px 9px; border-radius: 999px; background: #C8F06A; font-size: 12px; font-weight: 600">Done</span></a>
+      <a href="#" style="display: flex; justify-content: space-between; gap: 8px; padding: 12px 16px; border-top: 1px solid #EFEFEC; text-decoration: none"><div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px">run-0140-a</div><div style="font-size: 13px; color: #5F5F5A">C-0140 · Sonnet 5.5 · none</div></div><span style="align-self: center; padding: 3px 9px; border-radius: 999px; background: #C8F06A; font-size: 12px; font-weight: 600">Done</span></a>
+      <a href="#" style="display: flex; justify-content: space-between; gap: 8px; padding: 12px 16px; border-top: 1px solid #EFEFEC; text-decoration: none"><div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px">run-0137-a</div><div style="font-size: 13px; color: #5F5F5A">C-0137 · Sonnet 5.5 · popup</div></div><span style="align-self: center; padding: 3px 9px; border-radius: 999px; background: #FDE2E2; color: #991B1B; font-size: 12px; font-weight: 600">Escalated</span></a>
+    </div>
+
+    <div style="flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+        <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5F5F5A">run-0142-a</div><div style="font-size: 18px; font-weight: 600">C-0142 · Address change + add driver</div></div>
+        <div style="display: flex; gap: 16px; font-size: 14px; color: #3F3F3A; flex-wrap: wrap"><span><strong>38</strong> steps</span><span><strong>1</strong> recovery</span><span><strong>1m 52s</strong></span><span><strong>$0.027</strong></span></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+        <div style="flex: 3 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column">
+          <h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 600">Steps</h2>
+          <sc-for list="{{steps}}" as="s" hint-placeholder-count="7">
+            <div style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid #EFEFEC; align-items: flex-start; background: {{s.bg}}">
+              <span style="width: 54px; flex: none; font: 12px 'JetBrains Mono', monospace; color: #5F5F5A; padding-top: 2px">{{s.ts}}</span>
+              <span style="width: 62px; flex: none; text-align: center; padding: 2px 0; border-radius: 6px; font-size: 12px; font-weight: 600; background: {{s.kbg}}; color: {{s.kfg}}">{{s.kind}}</span>
+              <span style="flex: 1; font-size: 14px">{{s.text}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex: 2 1 260px; min-width: 0; background: #111111; color: #E7E7E4; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #C9C9C4"><span>What the agent saw · step 22</span><span>PolicyDesk</span></div>
+          <pre style="margin: 0; font: 12px/1.65 'JetBrains Mono', monospace; color: #E7E7E4; white-space: pre-wrap">dialog "Error saving"
+  button "OK"
+form "Address"
+  textbox "Street" = 4120 Elm St
+  textbox "City" = Plano
+  combobox "State" = TX
+  textbox "ZIP" = 75024
+  button "Save"</pre>
+          <div style="border-top: 1px solid #333333; padding-top: 10px; font-size: 13px; color: #C8F06A">Decision: don't click Save again. Re-read the policy in a fresh session.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const k = {
+      decide: ['#F3F3F1', '#111111'], verify: ['#C8F06A', '#111111'], act: ['#111111', '#FFFFFF'],
+      recover: ['#DBE7FF', '#1E3A8A'], escalate: ['#F7D94C', '#111111']
+    };
+    const rows = [
+      ['14:14:03', 'decide', 'Intake: 2 changes, license # 0.62'],
+      ['14:14:09', 'verify', 'Pre-check: old address on file, not yet applied'],
+      ['14:15:12', 'act', 'Start Endorsement → Address tab → fill form'],
+      ['14:15:30', 'act', 'Click Save'],
+      ['14:15:31', 'recover', 'Page shows "Error saving" → no retry, re-read'],
+      ['14:15:44', 'verify', 'Read-back in fresh session: address matches, +1 endorsement'],
+      ['14:15:55', 'escalate', 'Add driver paused: license # below 0.85']
+    ];
+    return { steps: rows.map(([ts, kind, text]) => ({ ts, kind, text, kbg: k[kind][0], kfg: k[kind][1], bg: kind === 'recover' ? '#F8FAFF' : 'transparent' })) };
+  }
+}
+</script>
+</body>
+</html>

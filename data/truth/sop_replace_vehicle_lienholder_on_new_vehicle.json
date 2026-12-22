@@ -1,0 +1,31 @@
+{
+  "case_id": "sop_replace_vehicle_lienholder_on_new_vehicle",
+  "should_escalate": true,
+  "escalate_reason": "lienholder_on_new_vehicle",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2022, "old_make": "Jeep", "old_model": "Grand Cherokee", "new_vin": "7FARS6H80SL033910", "year": 2025, "make": "Honda", "model": "CR-V", "has_lienholder": true}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1128 Ridgecrest Pl",
+    "garaging_city": "Rogers",
+    "garaging_state": "AR",
+    "garaging_zip": "72756",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Brianna", "last": "Stroud", "suffix": "", "dob": "1962-12-01", "license_no": "985166180", "license_state": "AR", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1C470NYSXNV943363", "year": 2022, "make": "Jeep", "model": "Grand Cherokee"},
+    {"vin": "5NPVNY5A5CT078141", "year": 2012, "make": "Hyundai", "model": "Elantra"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

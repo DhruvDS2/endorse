@@ -1,0 +1,10 @@
+BILL OF SALE
+
+Date of sale: 2026-12-06
+Seller: Lakeside Auto Sales, Metairie, LA
+Buyer: Lacey Broussard
+
+Vehicle: 2024 Ford Escape
+VIN: 1FMCU9G67RE79444
+Sale price: $27,650.00
+Payment: paid in full, no lien

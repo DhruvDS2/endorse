@@ -1,0 +1,10 @@
+{
+  "case_id": "hard_20",
+  "sop": "remove_driver",
+  "policy_id": "LSM-1993956",
+  "faults": [
+    "paged_drivers"
+  ],
+  "attachments": [],
+  "category": "panel"
+}

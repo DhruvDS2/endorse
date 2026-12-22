@@ -1,0 +1,31 @@
+{
+  "case_id": "C-0001",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-20",
+  "expected_changes": [
+    {"type": "address", "street": "1290 Larkspur Ln", "city": "Georgetown", "state": "TX", "zip": "78628"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1290 Larkspur Ln",
+    "garaging_city": "Georgetown",
+    "garaging_state": "TX",
+    "garaging_zip": "78628",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Dana", "last": "Whitcombe", "suffix": "", "dob": "1984-03-12", "license_no": "31847726", "license_state": "TX", "relation": "self"},
+    {"first": "Elliot", "last": "Whitcombe", "suffix": "", "dob": "1982-11-05", "license_no": "27610493", "license_state": "TX", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "4T1B11HKXKU7F0042", "year": 2019, "make": "Toyota", "model": "Camry"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

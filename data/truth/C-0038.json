@@ -1,0 +1,32 @@
+{
+  "case_id": "C-0038",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2027-01-03",
+  "expected_changes": [
+    {"type": "address", "street": "110 Sugar Mill Dr", "city": "Youngsville", "state": "LA", "zip": "70592"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "110 Sugar Mill Dr",
+    "garaging_city": "Youngsville",
+    "garaging_state": "LA",
+    "garaging_zip": "70592",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Mateo", "last": "Arceneaux", "suffix": "", "dob": "1980-03-19", "license_no": "004530625", "license_state": "LA", "relation": "self"},
+    {"first": "Renata", "last": "Upshaw", "suffix": "", "dob": "1975-11-15", "license_no": "009318945", "license_state": "LA", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1N6E5R0HXFF134566", "year": 2015, "make": "Nissan", "model": "Frontier"},
+    {"vin": "1N64WNXD8KS725369", "year": 2019, "make": "Nissan", "model": "Frontier"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

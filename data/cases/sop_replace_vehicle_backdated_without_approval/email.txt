@@ -1,0 +1,14 @@
+From: qlovato@webmail.example
+To: service@lonestarmutual.example
+Date: 2026-12-09 17:26
+Subject: Replacing my car
+
+Hi,
+
+I traded in my 2018 Dodge Charger for a 2024 Toyota RAV4. The new VIN is 2T3P1RFV9RH091706. I paid cash, so there's no loan on it. The bill of sale is attached (bill_of_sale.txt).
+
+Sorry for the late notice. Please make this effective November 29, when it actually happened.
+
+Thanks,
+Quentin Lovato
+Policy LSM-9720361

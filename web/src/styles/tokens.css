@@ -1,0 +1,25 @@
+:root {
+  --bg: #f3f3f1;
+  --card: #ffffff;
+  --border: #e7e7e4;
+  --row-line: #efefec;
+  --head-bg: #fafaf8;
+  --radius: 16px;
+  --gap: 16px;
+  --lime: #c8f06a;
+  --yellow: #f7d94c;
+  --black: #111111;
+  --text: #111111;
+  --text-2: #5f5f5a;
+  --positive: #f3fbdf;
+  --warn-text: #8a5a00;
+  --warn-bg: #fdf6d8;
+  --warn-border: #ead27a;
+  --input-border: #8f8f88;
+  --focus: #111111;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: var(--ease);
+  --ease-pill: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --font: Inter, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}

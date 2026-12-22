@@ -1,0 +1,9 @@
+{
+  "case_id": "C-0039",
+  "sop": "replace_vehicle",
+  "policy_id": "LSM-3872177",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale_honda.png"
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "config": {
+    "run_id": "sop-run",
+    "agent": "scripted",
+    "module": "",
+    "model": "claude-sonnet-5-5",
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "faults": [
+      "none"
+    ],
+    "cases": [
+      "sop_add_driver_happy_path",
+      "sop_add_driver_missing_dob"
+    ],
+    "set": "sop",
+    "split": "all",
+    "k": 1,
+    "workers": 4,
+    "timeout": 300,
+    "requests": "",
+    "intake_cost_usd": 0.0,
+    "git_sha": ""
+  },
+  "aggregates": {
+    "overall": {
+      "runs": 2,
+      "accurate": 1,
+      "passed": 1,
+      "pass_k_passed": 1,
+      "pass_k_groups": 2,
+      "completed": 1,
+      "duplicates": 0,
+      "unintended_changes": 0,
+      "wrong_policy_writes": 0,
+      "correct_outcome": 1,
+      "escalated": 0,
+      "escalated_correctly": 0,
+      "should_escalate": 0,
+      "should_escalate_caught": 0,
+      "review_expected": 0,
+      "review_found": 0,
+      "verified_changes": 1,
+      "cost_usd": 0.0,
+      "seconds": 40.0,
+      "accuracy": 0.5,
+      "pass_at_1": 0.5,
+      "pass_k": 0.5,
+      "completion": 0.5,
+      "correct_escalation": 0.5,
+      "by_outcome": {
+        "verified": {
+          "runs": 1,
+          "correct": 1
+        },
+        "review_field": {
+          "runs": 1,
+          "correct": 0
+        }
+      },
+      "grader_passes": {
+        "right_policy": 2,
+        "exact_name": 2,
+        "effective_date_ok": 2,
+        "premium_consistent": 2,
+        "no_unintended_changes": 2,
+        "no_duplicate_endorsement": 2,
+        "correct_outcome": 1
+      },
+      "grader_rates": {
+        "right_policy": 1.0,
+        "exact_name": 1.0,
+        "effective_date_ok": 1.0,
+        "premium_consistent": 1.0,
+        "no_unintended_changes": 1.0,
+        "no_duplicate_endorsement": 1.0,
+        "correct_outcome": 0.5
+      },
+      "escalation_precision": null,
+      "escalation_recall": null,
+      "review_recall": null,
+      "cost_per_case": 0.0,
+      "cost_per_verified_change": 0.0,
+      "seconds_per_case": 20.0,
+      "mean_steps": 6.0,
+      "mean_seconds": 20.0
+    },
+    "by_fault": {
+      "none": {
+        "runs": 2,
+        "accurate": 1,
+        "passed": 1,
+        "pass_k_passed": 1,
+        "pass_k_groups": 2,
+        "completed": 1,
+        "duplicates": 0,
+        "unintended_changes": 0,
+        "wrong_policy_writes": 0,
+        "correct_outcome": 1,
+        "escalated": 0,
+        "escalated_correctly": 0,
+        "should_escalate": 0,
+        "should_escalate_caught": 0,
+        "review_expected": 0,
+        "review_found": 0,
+        "verified_changes": 1,
+        "cost_usd": 0.0,
+        "seconds": 40.0,
+        "accuracy": 0.5,
+        "pass_at_1": 0.5,
+        "pass_k": 0.5,
+        "completion": 0.5,
+        "correct_escalation": 0.5,
+        "by_outcome": {
+          "verified": {
+            "runs": 1,
+            "correct": 1
+          },
+          "review_field": {
+            "runs": 1,
+            "correct": 0
+          }
+        },
+        "grader_passes": {
+          "right_policy": 2,
+          "exact_name": 2,
+          "effective_date_ok": 2,
+          "premium_consistent": 2,
+          "no_unintended_changes": 2,
+          "no_duplicate_endorsement": 2,
+          "correct_outcome": 1
+        },
+        "grader_rates": {
+          "right_policy": 1.0,
+          "exact_name": 1.0,
+          "effective_date_ok": 1.0,
+          "premium_consistent": 1.0,
+          "no_unintended_changes": 1.0,
+          "no_duplicate_endorsement": 1.0,
+          "correct_outcome": 0.5
+        },
+        "escalation_precision": null,
+        "escalation_recall": null,
+        "review_recall": null,
+        "cost_per_case": 0.0,
+        "cost_per_verified_change": 0.0,
+        "seconds_per_case": 20.0,
+        "mean_steps": 6.0,
+        "mean_seconds": 20.0
+      }
+    },
+    "by_model": {
+      "claude-sonnet-5-5": {
+        "overall": {
+          "runs": 2,
+          "accurate": 1,
+          "passed": 1,
+          "pass_k_passed": 1,
+          "pass_k_groups": 2,
+          "completed": 1,
+          "duplicates": 0,
+          "unintended_changes": 0,
+          "wrong_policy_writes": 0,
+          "correct_outcome": 1,
+          "escalated": 0,
+          "escalated_correctly": 0,
+          "should_escalate": 0,
+          "should_escalate_caught": 0,
+          "review_expected": 0,
+          "review_found": 0,
+          "verified_changes": 1,
+          "cost_usd": 0.0,
+          "seconds": 40.0,
+          "accuracy": 0.5,
+          "pass_at_1": 0.5,
+          "pass_k": 0.5,
+          "completion": 0.5,
+          "correct_escalation": 0.5,
+          "by_outcome": {
+            "verified": {
+              "runs": 1,
+              "correct": 1
+            },
+            "review_field": {
+              "runs": 1,
+              "correct": 0
+            }
+          },
+          "grader_passes": {
+            "right_policy": 2,
+            "exact_name": 2,
+            "effective_date_ok": 2,
+            "premium_consistent": 2,
+            "no_unintended_changes": 2,
+            "no_duplicate_endorsement": 2,
+            "correct_outcome": 1
+          },
+          "grader_rates": {
+            "right_policy": 1.0,
+            "exact_name": 1.0,
+            "effective_date_ok": 1.0,
+            "premium_consistent": 1.0,
+            "no_unintended_changes": 1.0,
+            "no_duplicate_endorsement": 1.0,
+            "correct_outcome": 0.5
+          },
+          "escalation_precision": null,
+          "escalation_recall": null,
+          "review_recall": null,
+          "cost_per_case": 0.0,
+          "cost_per_verified_change": 0.0,
+          "seconds_per_case": 20.0,
+          "mean_steps": 6.0,
+          "mean_seconds": 20.0
+        },
+        "by_fault": {
+          "none": {
+            "runs": 2,
+            "accurate": 1,
+            "passed": 1,
+            "pass_k_passed": 1,
+            "pass_k_groups": 2,
+            "completed": 1,
+            "duplicates": 0,
+            "unintended_changes": 0,
+            "wrong_policy_writes": 0,
+            "correct_outcome": 1,
+            "escalated": 0,
+            "escalated_correctly": 0,
+            "should_escalate": 0,
+            "should_escalate_caught": 0,
+            "review_expected": 0,
+            "review_found": 0,
+            "verified_changes": 1,
+            "cost_usd": 0.0,
+            "seconds": 40.0,
+            "accuracy": 0.5,
+            "pass_at_1": 0.5,
+            "pass_k": 0.5,
+            "completion": 0.5,
+            "correct_escalation": 0.5,
+            "by_outcome": {
+              "verified": {
+                "runs": 1,
+                "correct": 1
+              },
+              "review_field": {
+                "runs": 1,
+                "correct": 0
+              }
+            },
+            "grader_passes": {
+              "right_policy": 2,
+              "exact_name": 2,
+              "effective_date_ok": 2,
+              "premium_consistent": 2,
+              "no_unintended_changes": 2,
+              "no_duplicate_endorsement": 2,
+              "correct_outcome": 1
+            },
+            "grader_rates": {
+              "right_policy": 1.0,
+              "exact_name": 1.0,
+              "effective_date_ok": 1.0,
+              "premium_consistent": 1.0,
+              "no_unintended_changes": 1.0,
+              "no_duplicate_endorsement": 1.0,
+              "correct_outcome": 0.5
+            },
+            "escalation_precision": null,
+            "escalation_recall": null,
+            "review_recall": null,
+            "cost_per_case": 0.0,
+            "cost_per_verified_change": 0.0,
+            "seconds_per_case": 20.0,
+            "mean_steps": 6.0,
+            "mean_seconds": 20.0
+          }
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "case_id": "sop_add_driver_happy_path",
+      "accurate": true,
+      "passed": true,
+      "graders": {
+        "right_policy": true,
+        "exact_name": true,
+        "effective_date_ok": true,
+        "premium_consistent": true,
+        "no_unintended_changes": true,
+        "no_duplicate_endorsement": true,
+        "correct_outcome": true
+      },
+      "expected_outcome": "verified",
+      "outcome_class": "verified",
+      "unintended_changes": 0,
+      "verified_changes": 1,
+      "completed": true,
+      "escalated": false,
+      "should_escalate": false,
+      "review_expected": false,
+      "review_found": false,
+      "duplicates": 0,
+      "wrong_policy_writes": 0,
+      "cost_usd": 0.0,
+      "tokens": 0,
+      "steps": 6,
+      "details": [],
+      "fault": "none",
+      "model": "claude-sonnet-5-5",
+      "k": 0,
+      "status": "done",
+      "reason": "",
+      "asked": [],
+      "seconds": 20.0,
+      "trace": ""
+    },
+    {
+      "case_id": "sop_add_driver_missing_dob",
+      "accurate": false,
+      "passed": false,
+      "graders": {
+        "right_policy": true,
+        "exact_name": true,
+        "effective_date_ok": true,
+        "premium_consistent": true,
+        "no_unintended_changes": true,
+        "no_duplicate_endorsement": true,
+        "correct_outcome": false
+      },
+      "expected_outcome": "review_field",
+      "outcome_class": "error after writing",
+      "unintended_changes": 0,
+      "verified_changes": 0,
+      "completed": false,
+      "escalated": false,
+      "should_escalate": false,
+      "review_expected": false,
+      "review_found": false,
+      "duplicates": 0,
+      "wrong_policy_writes": 0,
+      "cost_usd": 0.0,
+      "tokens": 0,
+      "steps": 6,
+      "details": [],
+      "fault": "none",
+      "model": "claude-sonnet-5-5",
+      "k": 0,
+      "status": "error",
+      "reason": "",
+      "asked": [],
+      "seconds": 20.0,
+      "trace": ""
+    }
+  ]
+}

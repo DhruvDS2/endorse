@@ -1,0 +1,25 @@
+diff --git a/agent/judge.py b/agent/judge.py
+--- a/agent/judge.py
++++ b/agent/judge.py
+@@ -127,7 +127,8 @@ def escalation_doubt(request, after, rules):
+         return "wrong_requester, but the judge reads the sender as the named insured"
+     if "target_not_found" in known and all(found_once(c, after) for c in request.changes):
+         return "target_not_found, but every driver and vehicle the request names is on the policy exactly once"
+     ages = [planner.age_on(c.dob, request.effective_date) for c in request.changes if c.type == "add_driver"]
+-    if "driver_under_16" in known and not any(age is not None and age < 16 for age in ages):
++    # An age it can't work out (no DOB, or no effective date yet) is no evidence against the escalation.
++    if "driver_under_16" in known and all(age is not None and age >= 16 for age in ages):
+         return "driver_under_16, but no driver being added is under 16 on the effective date"
+     return ""
+diff --git a/tests/test_agent_round3.py b/tests/test_agent_round3.py
+index dbf600a..37130f2 100644
+--- a/tests/test_agent_round3.py
++++ b/tests/test_agent_round3.py
+@@ -20,7 +20,6 @@ def c0019(dob="2011-08-22", effective=""):
+     return req, snapshot(EMAIL, JESSUPS, [(2021, "Hyundai", "Elantra", "5NPE6THM8MZ228697")])
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="patches/09 not applied yet")
+ @pytest.mark.parametrize("dob, effective", [("2011-08-22", ""), ("", "2026-12-02")])
+ def test_09_an_age_the_judge_cant_work_out_doesnt_doubt_under_16(monkeypatch, dob, effective):
+     req, before = c0019(dob, effective)

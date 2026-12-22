@@ -11,7 +11,15 @@ dependencies = [
   "playwright",
   "anthropic",
   "python-dotenv",
+  "pyyaml",
+  "sentence-transformers>=6.3.0",
 ]
 
 [dependency-groups]
-dev = ["pytest"]
+dev = [
+    "httpx>=0.29.0",
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

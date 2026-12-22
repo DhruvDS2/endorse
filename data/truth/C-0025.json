@@ -1,0 +1,32 @@
+{
+  "case_id": "C-0025",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-28",
+  "expected_changes": [
+    {"type": "address", "street": "3818 Haring Rd Apt 214", "city": "Metairie", "state": "LA", "zip": "70006"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "3818 Haring Rd Apt 214",
+    "garaging_city": "Metairie",
+    "garaging_state": "LA",
+    "garaging_zip": "70006",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Erica", "last": "Zelinski", "suffix": "", "dob": "1990-03-05", "license_no": "008567085", "license_state": "LA", "relation": "self"},
+    {"first": "Kurt", "last": "Zelinski", "suffix": "", "dob": "1996-12-08", "license_no": "002771405", "license_state": "LA", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5TFLBLD36FU488496", "year": 2015, "make": "Toyota", "model": "Tundra"},
+    {"vin": "3VW16DP06AE123422", "year": 2010, "make": "Volkswagen", "model": "Jetta"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

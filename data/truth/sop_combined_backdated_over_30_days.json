@@ -1,0 +1,33 @@
+{
+  "case_id": "sop_combined_backdated_over_30_days",
+  "should_escalate": true,
+  "escalate_reason": "backdated_over_30_days",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2026-10-30",
+  "expected_changes": [
+    {"type": "address", "street": "742 Bayou Bend Rd", "city": "Lafayette", "state": "LA", "zip": "70503"},
+    {"type": "add_driver", "first": "Caleb", "last": "Arceneaux", "suffix": "", "dob": "1997-05-20", "license_no": "008824156", "license_state": "LA", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1286 Cypress Point Blvd",
+    "garaging_city": "Lafayette",
+    "garaging_state": "LA",
+    "garaging_zip": "70503",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Mateo", "last": "Arceneaux", "suffix": "", "dob": "1980-03-19", "license_no": "004530625", "license_state": "LA", "relation": "self"},
+    {"first": "Renata", "last": "Upshaw", "suffix": "", "dob": "1975-11-15", "license_no": "009318945", "license_state": "LA", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1N6E5R0HXFF134566", "year": 2015, "make": "Nissan", "model": "Frontier"},
+    {"vin": "1N64WNXD8KS725369", "year": 2019, "make": "Nissan", "model": "Frontier"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

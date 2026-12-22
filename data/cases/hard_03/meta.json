@@ -1,0 +1,10 @@
+{
+  "case_id": "hard_03",
+  "sop": "replace_vehicle",
+  "policy_id": "LSM-7240943",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale_honda.png"
+  ],
+  "category": "ambiguity"
+}

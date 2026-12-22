@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block nav %}{% endblock %}
+{% block body %}
+<br>
+<center>
+<form method="post" action="/login">
+<table border="1" cellpadding="4" cellspacing="0" bgcolor="#ffffff">
+<tr><td colspan="2" bgcolor="#336699"><font face="Verdana" color="#ffffff"><b>Sign On</b></font></td></tr>
+{% if error %}<tr><td colspan="2"><font color="red">{{ error }}</font></td></tr>{% endif %}
+<tr><td><label for="x7_u">Username</label></td><td><input type="text" id="x7_u" name="lgn_u" size="20"></td></tr>
+<tr><td><label for="x7_p">Password</label></td><td><input type="password" id="x7_p" name="lgn_p" size="20"></td></tr>
+<tr><td colspan="2" align="right"><input type="submit" value="Log In"></td></tr>
+</table>
+</form>
+</center>
+{% endblock %}

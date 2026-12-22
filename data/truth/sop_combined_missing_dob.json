@@ -1,0 +1,32 @@
+{
+  "case_id": "sop_combined_missing_dob",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "review_field",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-22",
+  "expected_changes": [
+    {"type": "address", "street": "2208 Arroyo Seco Rd NE", "city": "Albuquerque", "state": "NM", "zip": "87112"},
+    {"type": "add_driver", "first": "Theo", "last": "Ballard", "suffix": "", "dob": "1995-10-01", "license_no": "083399004", "license_state": "NM", "relation": "other"}
+  ],
+  "expected_review_fields": ["changes.1.dob"],
+  "expected_policy": {
+    "garaging_street": "2208 Arroyo Seco Rd NE",
+    "garaging_city": "Albuquerque",
+    "garaging_state": "NM",
+    "garaging_zip": "87112",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Valerie", "last": "Ballard", "suffix": "", "dob": "2003-04-16", "license_no": "082499635", "license_state": "NM", "relation": "self"},
+    {"first": "Theo", "last": "Ballard", "suffix": "", "dob": "1995-10-01", "license_no": "083399004", "license_state": "NM", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JF2NGNZL1TU887327", "year": 2026, "make": "Subaru", "model": "Forester"}
+  ],
+  "expected_endorsement_count_delta": 2,
+  "other_policies_untouched": true
+}

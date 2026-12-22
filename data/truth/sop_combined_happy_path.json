@@ -1,0 +1,34 @@
+{
+  "case_id": "sop_combined_happy_path",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "address", "street": "2208 Arroyo Seco Rd NE", "city": "Albuquerque", "state": "NM", "zip": "87112"},
+    {"type": "add_driver", "first": "Maya", "last": "Archuleta", "suffix": "", "dob": "1991-05-08", "license_no": "023975418", "license_state": "NM", "relation": "other"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "2208 Arroyo Seco Rd NE",
+    "garaging_city": "Albuquerque",
+    "garaging_state": "NM",
+    "garaging_zip": "87112",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Paige", "last": "Archuleta", "suffix": "", "dob": "1999-05-28", "license_no": "038022164", "license_state": "NM", "relation": "self"},
+    {"first": "Jared", "last": "Archuleta", "suffix": "", "dob": "1994-01-22", "license_no": "37755423", "license_state": "TX", "relation": "spouse"},
+    {"first": "Maya", "last": "Archuleta", "suffix": "", "dob": "1991-05-08", "license_no": "023975418", "license_state": "NM", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "5FN558R76HP709280", "year": 2017, "make": "Honda", "model": "Pilot"},
+    {"vin": "4T1J38FG7HM330099", "year": 2017, "make": "Toyota", "model": "Camry"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

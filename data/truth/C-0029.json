@@ -1,0 +1,32 @@
+{
+  "case_id": "C-0029",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "pending_uw",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-07",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Mateo", "last": "Delgado", "suffix": "", "dob": "2009-10-02", "license_no": "009417263", "license_state": "LA", "relation": "child"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "3696 Levee Way",
+    "garaging_city": "New Orleans",
+    "garaging_state": "LA",
+    "garaging_zip": "70122",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Felicia", "last": "Delgado", "suffix": "", "dob": "1972-10-26", "license_no": "008810506", "license_state": "LA", "relation": "self"},
+    {"first": "Brent", "last": "Delgado", "suffix": "", "dob": "1974-07-30", "license_no": "008235303", "license_state": "LA", "relation": "spouse"},
+    {"first": "Celeste", "last": "Delgado", "suffix": "", "dob": "2003-06-20", "license_no": "001338627", "license_state": "LA", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1GNRXSRZXRU686819", "year": 2024, "make": "Chevrolet", "model": "Tahoe"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

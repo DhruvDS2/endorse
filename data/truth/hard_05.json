@@ -1,0 +1,30 @@
+{
+  "case_id": "hard_05",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-12",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2017, "old_make": "Toyota", "old_model": "Camry", "new_vin": "JM3LDBRT6PJ415247", "year": 2023, "make": "Mazda", "model": "CX-5", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "9589 Lantana Blvd",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76706",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Marcus", "last": "Delacroix", "suffix": "", "dob": "1967-06-29", "license_no": "29690477", "license_state": "TX", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JM3LDBRT6PJ415247", "year": 2023, "make": "Mazda", "model": "CX-5"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

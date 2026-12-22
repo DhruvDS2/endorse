@@ -1,0 +1,64 @@
+[
+ {
+  "id": "LSM-2048813",
+  "insured_name": "Dana Whitcombe",
+  "insured_email": "x@y.example",
+  "garaging_street": "1 Old St",
+  "garaging_city": "Austin",
+  "garaging_state": "TX",
+  "garaging_zip": "78701",
+  "effective_date": "2026-09-01",
+  "premium_cents": 70000,
+  "status": "active",
+  "drivers": [
+   {
+    "first": "Dana",
+    "last": "Whitcombe",
+    "dob": "1984-03-12",
+    "license_no": "31847726",
+    "license_state": "TX",
+    "relation": "self"
+   }
+  ],
+  "vehicles": [
+   {
+    "vin": "4T1B11HKXKU7F0042",
+    "year": 2019,
+    "make": "Toyota",
+    "model": "Camry",
+    "value_cents": 1850000
+   }
+  ]
+ },
+ {
+  "id": "LSM-3778050",
+  "insured_name": "Landon Gentry",
+  "insured_email": "x@y.example",
+  "garaging_street": "1 Old St",
+  "garaging_city": "Austin",
+  "garaging_state": "TX",
+  "garaging_zip": "78701",
+  "effective_date": "2026-09-01",
+  "premium_cents": 70000,
+  "status": "active",
+  "drivers": [
+   {
+    "first": "Landon",
+    "last": "Gentry",
+    "dob": "1984-03-12",
+    "license_no": "31847726",
+    "license_state": "TX",
+    "relation": "self"
+   }
+  ],
+  "vehicles": [
+   {
+    "vin": "4T1B11HKXKU7F0042",
+    "year": 2019,
+    "make": "Toyota",
+    "model": "Camry",
+    "value_cents": 1850000
+   }
+  ]
+ }
+]

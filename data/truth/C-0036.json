@@ -1,0 +1,32 @@
+{
+  "case_id": "C-0036",
+  "should_escalate": true,
+  "escalate_reason": "backdated_without_approval",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-17",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": null, "old_make": "Subaru", "old_model": "Forester", "new_vin": "1FTFW1E52MFB30917", "year": 2021, "make": "Ford", "model": "F-150", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1079 Pecan Grove Dr",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76712",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Spencer", "last": "Cantu", "suffix": "", "dob": "1960-03-02", "license_no": "21127546", "license_state": "TX", "relation": "self"},
+    {"first": "Amanda", "last": "Cantu", "suffix": "", "dob": "1957-12-31", "license_no": "39824828", "license_state": "TX", "relation": "spouse"},
+    {"first": "Brooke", "last": "Cantu", "suffix": "", "dob": "2007-03-23", "license_no": "11051401", "license_state": "TX", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "JF2ZHSYM2KR266008", "year": 2019, "make": "Subaru", "model": "Forester"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

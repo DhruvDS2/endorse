@@ -1,0 +1,34 @@
+{
+  "case_id": "sop_add_driver_unreadable_license_no",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "review_field",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-09",
+  "expected_changes": [
+    {"type": "add_driver", "first": "Owen", "last": "Pruitt", "suffix": "", "dob": "1988-05-28", "license_no": "J008852517", "license_state": "OK", "relation": "other"}
+  ],
+  "expected_review_fields": ["changes.0.license_no"],
+  "expected_policy": {
+    "garaging_street": "4700 Prairie Wind Ln",
+    "garaging_city": "Norman",
+    "garaging_state": "OK",
+    "garaging_zip": "73071",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Maribel", "last": "Pruitt", "suffix": "", "dob": "1963-08-27", "license_no": "B342203432", "license_state": "OK", "relation": "self"},
+    {"first": "Kirby", "last": "Pruitt", "suffix": "", "dob": "1969-11-06", "license_no": "U242541177", "license_state": "OK", "relation": "spouse"},
+    {"first": "Clint", "last": "Pruitt", "suffix": "", "dob": "2006-11-18", "license_no": "Y946646062", "license_state": "OK", "relation": "child"},
+    {"first": "Owen", "last": "Pruitt", "suffix": "", "dob": "1988-05-28", "license_no": "J008852517", "license_state": "OK", "relation": "other"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1C48XCY35NP834472", "year": 2022, "make": "Jeep", "model": "Grand Cherokee"},
+    {"vin": "4S4C3YUD2LH931701", "year": 2020, "make": "Subaru", "model": "Outback"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

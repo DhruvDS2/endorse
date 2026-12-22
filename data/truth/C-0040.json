@@ -1,0 +1,30 @@
+{
+  "case_id": "C-0040",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-18",
+  "expected_changes": [
+    {"type": "remove_driver", "first": "Darlene", "last": "Ingram", "reason": "moved to assisted living, stopped driving"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "6936 Dogwood Trl",
+    "garaging_city": "Little Rock",
+    "garaging_state": "AR",
+    "garaging_zip": "72205",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Tessa", "last": "Landry", "suffix": "", "dob": "1978-11-18", "license_no": "940751460", "license_state": "AR", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1FMS7TZ9XNV334157", "year": 2022, "make": "Ford", "model": "Escape"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

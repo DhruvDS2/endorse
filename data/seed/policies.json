@@ -1,0 +1,3417 @@
+[
+  {
+    "id": "LSM-2048813",
+    "insured_name": "Dana R. Whitcombe",
+    "insured_email": "dana.whitcombe@mailbox.example",
+    "garaging_street": "4417 Pecan Hollow Dr",
+    "garaging_city": "Round Rock",
+    "garaging_state": "TX",
+    "garaging_zip": "78664",
+    "effective_date": "2026-09-01",
+    "term_start": "2026-09-01",
+    "term_end": "2027-03-01",
+    "premium_cents": 74350,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Dana",
+        "last": "Whitcombe",
+        "suffix": "",
+        "dob": "1984-03-12",
+        "license_no": "31847726",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Elliot",
+        "last": "Whitcombe",
+        "suffix": "",
+        "dob": "1982-11-05",
+        "license_no": "27610493",
+        "license_state": "TX",
+        "relation": "spouse"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "4T1B11HKXKU7F0042",
+        "year": 2019,
+        "make": "Toyota",
+        "model": "Camry",
+        "value_cents": 1850000
+      }
+    ]
+  },
+  {
+    "id": "LSM-8703376",
+    "insured_name": "Aaron Underhill",
+    "insured_email": "aaron.u4@netmail.example",
+    "garaging_street": "3339 Dogwood Cir",
+    "garaging_city": "Fort Smith",
+    "garaging_state": "AR",
+    "garaging_zip": "72908",
+    "effective_date": "2026-09-26",
+    "term_start": "2026-09-26",
+    "term_end": "2027-03-26",
+    "premium_cents": 87600,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Aaron",
+        "last": "Underhill",
+        "suffix": "",
+        "dob": "1968-02-11",
+        "license_no": "910022225",
+        "license_state": "AR",
+        "relation": "self"
+      },
+      {
+        "first": "Carmen",
+        "last": "Underhill",
+        "suffix": "",
+        "dob": "1964-12-27",
+        "license_no": "907250092",
+        "license_state": "AR",
+        "relation": "spouse"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "4S4UUA8S6CX992587",
+        "year": 2012,
+        "make": "Subaru",
+        "model": "Outback",
+        "value_cents": 365000
+      },
+      {
+        "vin": "JF2CL0W12CG602657",
+        "year": 2012,
+        "make": "Subaru",
+        "model": "Forester",
+        "value_cents": 350000
+      }
+    ]
+  },
+  {
+    "id": "LSM-6169035",
+    "insured_name": "Brianna L. Stroud",
+    "insured_email": "brianna.stroud@netmail.example",
+    "garaging_street": "1128 Ridgecrest Pl",
+    "garaging_city": "Rogers",
+    "garaging_state": "AR",
+    "garaging_zip": "72756",
+    "effective_date": "2026-10-04",
+    "term_start": "2026-10-04",
+    "term_end": "2027-04-04",
+    "premium_cents": 92850,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Brianna",
+        "last": "Stroud",
+        "suffix": "",
+        "dob": "1962-12-01",
+        "license_no": "985166180",
+        "license_state": "AR",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1C470NYSXNV943363",
+        "year": 2022,
+        "make": "Jeep",
+        "model": "Grand Cherokee",
+        "value_cents": 2295000
+      },
+      {
+        "vin": "5NPVNY5A5CT078141",
+        "year": 2012,
+        "make": "Hyundai",
+        "model": "Elantra",
+        "value_cents": 255000
+      }
+    ]
+  },
+  {
+    "id": "LSM-2970582",
+    "insured_name": "Landon Renfro",
+    "insured_email": "renfro.l@webmail.example",
+    "garaging_street": "8882 Buffalo Gap Cir",
+    "garaging_city": "Springdale",
+    "garaging_state": "AR",
+    "garaging_zip": "72762",
+    "effective_date": "2026-08-31",
+    "term_start": "2026-08-31",
+    "term_end": "2027-02-28",
+    "premium_cents": 45000,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Landon",
+        "last": "Renfro",
+        "suffix": "",
+        "dob": "1969-04-16",
+        "license_no": "931191358",
+        "license_state": "AR",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1C4PP9966EK156836",
+        "year": 2014,
+        "make": "Jeep",
+        "model": "Grand Cherokee",
+        "value_cents": 685000
+      }
+    ]
+  },
+  {
+    "id": "LSM-7070033",
+    "insured_name": "Tamara Fairbanks",
+    "insured_email": "tamarafairbanks76@mailbox.example",
+    "garaging_street": "3370 Indian Paintbrush Blvd",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78748",
+    "effective_date": "2026-08-19",
+    "term_start": "2026-08-19",
+    "term_end": "2027-02-19",
+    "premium_cents": 61400,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Tamara",
+        "last": "Fairbanks",
+        "suffix": "",
+        "dob": "1974-11-08",
+        "license_no": "28704572",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Cody",
+        "last": "Fairbanks",
+        "suffix": "",
+        "dob": "1969-01-14",
+        "license_no": "34843766",
+        "license_state": "TX",
+        "relation": "spouse"
+      },
+      {
+        "first": "Lowell",
+        "last": "Fairbanks",
+        "suffix": "",
+        "dob": "2004-01-10",
+        "license_no": "12162173",
+        "license_state": "TX",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1G1X5WJUXGR589027",
+        "year": 2016,
+        "make": "Chevrolet",
+        "model": "Malibu",
+        "value_cents": 555000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3835066",
+    "insured_name": "Brianna Zelinski",
+    "insured_email": "briannazelinski61@postbox.example",
+    "garaging_street": "5977 Chinquapin Ln",
+    "garaging_city": "Springdale",
+    "garaging_state": "AR",
+    "garaging_zip": "72764",
+    "effective_date": "2026-08-08",
+    "term_start": "2026-08-08",
+    "term_end": "2027-02-08",
+    "premium_cents": 93400,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Brianna",
+        "last": "Zelinski",
+        "suffix": "",
+        "dob": "1985-03-25",
+        "license_no": "946468885",
+        "license_state": "AR",
+        "relation": "self"
+      },
+      {
+        "first": "Ivan",
+        "last": "Corrigan",
+        "suffix": "",
+        "dob": "1990-01-24",
+        "license_no": "934976754",
+        "license_state": "AR",
+        "relation": "other"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "3KP1J8M18NM307617",
+        "year": 2022,
+        "make": "Kia",
+        "model": "Forte",
+        "value_cents": 1095000
+      },
+      {
+        "vin": "JN8UBFD0XKA063293",
+        "year": 2019,
+        "make": "Nissan",
+        "model": "Rogue",
+        "value_cents": 1010000
+      }
+    ]
+  },
+  {
+    "id": "LSM-9912375",
+    "insured_name": "Imani K. Ellsworth",
+    "insured_email": "ellsworth.i@inbox.example",
+    "garaging_street": "7928 Hill Country Trl",
+    "garaging_city": "Houston",
+    "garaging_state": "TX",
+    "garaging_zip": "77084",
+    "effective_date": "2026-08-17",
+    "term_start": "2026-08-17",
+    "term_end": "2027-02-17",
+    "premium_cents": 129500,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Imani",
+        "last": "Ellsworth",
+        "suffix": "",
+        "dob": "1981-09-15",
+        "license_no": "26379106",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Jerome",
+        "last": "Ellsworth",
+        "suffix": "",
+        "dob": "1984-11-06",
+        "license_no": "26868269",
+        "license_state": "TX",
+        "relation": "spouse"
+      },
+      {
+        "first": "Jolene",
+        "last": "Ellsworth",
+        "suffix": "",
+        "dob": "2003-03-06",
+        "license_no": "12464403",
+        "license_state": "TX",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "4T1P7AVB5ML824828",
+        "year": 2021,
+        "make": "Toyota",
+        "model": "Camry",
+        "value_cents": 1270000
+      },
+      {
+        "vin": "2T15N0166FV871031",
+        "year": 2015,
+        "make": "Toyota",
+        "model": "Corolla",
+        "value_cents": 420000
+      }
+    ],
+    "endorsements": [
+      {
+        "id": "END-1187",
+        "type": "add_driver",
+        "effective_date": "2026-12-21",
+        "created_at": "2026-12-02T15:31:07+00:00",
+        "premium_before": 112600,
+        "premium_after": 129500,
+        "status": "bound",
+        "prorated_delta_cents": 5327,
+        "is_rating": 1
+      }
+    ]
+  },
+  {
+    "id": "LSM-6556447",
+    "insured_name": "Bethany Kincaid",
+    "insured_email": "bethany.kincaid@mailbox.example",
+    "garaging_street": "543 Agarita Ln",
+    "garaging_city": "Fort Worth",
+    "garaging_state": "TX",
+    "garaging_zip": "76107",
+    "effective_date": "2026-08-16",
+    "term_start": "2026-08-16",
+    "term_end": "2027-02-16",
+    "premium_cents": 113250,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Bethany",
+        "last": "Kincaid",
+        "suffix": "",
+        "dob": "1996-02-10",
+        "license_no": "47930800",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Danielle",
+        "last": "Okafor",
+        "suffix": "",
+        "dob": "1965-01-20",
+        "license_no": "48527584",
+        "license_state": "TX",
+        "relation": "other"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "2C3BZHGY0KY704419",
+        "year": 2019,
+        "make": "Dodge",
+        "model": "Charger",
+        "value_cents": 1150000
+      },
+      {
+        "vin": "1HG78PKDXSU505539",
+        "year": 2025,
+        "make": "Honda",
+        "model": "Accord",
+        "value_cents": 2410000
+      }
+    ]
+  },
+  {
+    "id": "LSM-2349783",
+    "insured_name": "Noelle A. Ellsworth",
+    "insured_email": "noelle.ellsworth@inbox.example",
+    "garaging_street": "9312 Turner Falls Dr",
+    "garaging_city": "Broken Arrow",
+    "garaging_state": "OK",
+    "garaging_zip": "74012",
+    "effective_date": "2026-11-03",
+    "term_start": "2026-11-03",
+    "term_end": "2027-05-03",
+    "premium_cents": 97750,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Noelle",
+        "last": "Ellsworth",
+        "suffix": "",
+        "dob": "1958-03-02",
+        "license_no": "D344150581",
+        "license_state": "OK",
+        "relation": "self"
+      },
+      {
+        "first": "Terrence",
+        "last": "Ellsworth",
+        "suffix": "",
+        "dob": "1962-06-24",
+        "license_no": "P919961699",
+        "license_state": "OK",
+        "relation": "spouse"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5TDRKM3H8EN600195",
+        "year": 2014,
+        "make": "Toyota",
+        "model": "Highlander",
+        "value_cents": 655000
+      },
+      {
+        "vin": "KM8NU4574SB769756",
+        "year": 2025,
+        "make": "Hyundai",
+        "model": "Tucson",
+        "value_cents": 2410000
+      }
+    ]
+  },
+  {
+    "id": "LSM-5878656",
+    "insured_name": "Dustin Fairbanks",
+    "insured_email": "fairbanks.d@netmail.example",
+    "garaging_street": "8632 Prairie Dawn St",
+    "garaging_city": "Fort Worth",
+    "garaging_state": "TX",
+    "garaging_zip": "76116",
+    "effective_date": "2026-11-17",
+    "term_start": "2026-11-17",
+    "term_end": "2027-05-17",
+    "premium_cents": 162000,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Dustin",
+        "last": "Fairbanks",
+        "suffix": "",
+        "dob": "1954-03-06",
+        "license_no": "20514354",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Priscilla",
+        "last": "Benavides",
+        "suffix": "",
+        "dob": "1958-02-04",
+        "license_no": "13593118",
+        "license_state": "TX",
+        "relation": "spouse"
+      },
+      {
+        "first": "Jared",
+        "last": "Fairbanks",
+        "suffix": "",
+        "dob": "2003-07-20",
+        "license_no": "28060678",
+        "license_state": "TX",
+        "relation": "child"
+      },
+      {
+        "first": "Savannah",
+        "last": "Fairbanks",
+        "suffix": "",
+        "dob": "2001-04-13",
+        "license_no": "23132209",
+        "license_state": "TX",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "KM8RT2R88RW738007",
+        "year": 2024,
+        "make": "Hyundai",
+        "model": "Tucson",
+        "value_cents": 2070000
+      },
+      {
+        "vin": "1C4PMV9N9GZ991333",
+        "year": 2016,
+        "make": "Jeep",
+        "model": "Wrangler",
+        "value_cents": 795000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3060702",
+    "insured_name": "Brooke Jessup",
+    "insured_email": "brooke.j9@mailbox.example",
+    "garaging_street": "1119 Agarita Dr",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76710",
+    "effective_date": "2026-10-23",
+    "term_start": "2026-10-23",
+    "term_end": "2027-04-23",
+    "premium_cents": 87700,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Brooke",
+        "last": "Jessup",
+        "suffix": "",
+        "dob": "1979-05-17",
+        "license_no": "17908497",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Spencer",
+        "last": "Jessup",
+        "suffix": "",
+        "dob": "1977-12-09",
+        "license_no": "20833615",
+        "license_state": "TX",
+        "relation": "spouse"
+      },
+      {
+        "first": "Aaron",
+        "last": "Jessup",
+        "suffix": "",
+        "dob": "2010-10-16",
+        "license_no": "33936772",
+        "license_state": "TX",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5NPE6THM8MZ228697",
+        "year": 2021,
+        "make": "Hyundai",
+        "model": "Elantra",
+        "value_cents": 990000
+      }
+    ]
+  },
+  {
+    "id": "LSM-6372227",
+    "insured_name": "Gideon D. Cantu",
+    "insured_email": "gideon.cantu@homemail.example",
+    "garaging_street": "6531 Lantana Rd",
+    "garaging_city": "Tyler",
+    "garaging_state": "TX",
+    "garaging_zip": "75701",
+    "effective_date": "2026-09-25",
+    "term_start": "2026-09-25",
+    "term_end": "2027-03-25",
+    "premium_cents": 107500,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Gideon",
+        "last": "Cantu",
+        "suffix": "",
+        "dob": "1976-01-05",
+        "license_no": "47915637",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Jasper",
+        "last": "Salinas",
+        "suffix": "",
+        "dob": "1984-02-11",
+        "license_no": "42696888",
+        "license_state": "TX",
+        "relation": "other"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "4T1AS8GF3NS320413",
+        "year": 2022,
+        "make": "Toyota",
+        "model": "Camry",
+        "value_cents": 1475000
+      },
+      {
+        "vin": "3VWS9U0U4LY928247",
+        "year": 2020,
+        "make": "Volkswagen",
+        "model": "Jetta",
+        "value_cents": 890000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3778050",
+    "insured_name": "Landon Gentry",
+    "insured_email": "landon.gentry@netmail.example",
+    "garaging_street": "2409 Bluebonnet Cir",
+    "garaging_city": "Tyler",
+    "garaging_state": "TX",
+    "garaging_zip": "75703",
+    "effective_date": "2026-11-30",
+    "term_start": "2026-11-30",
+    "term_end": "2027-05-30",
+    "premium_cents": 63750,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Landon",
+        "last": "Gentry",
+        "suffix": "",
+        "dob": "1988-10-12",
+        "license_no": "19019217",
+        "license_state": "TX",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "4S4CB1XBXRT498123",
+        "year": 2024,
+        "make": "Subaru",
+        "model": "Outback",
+        "value_cents": 2220000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3872177",
+    "insured_name": "Priscilla Iverson",
+    "insured_email": "priscilla.i4@mailbox.example",
+    "garaging_street": "178 Redbud St",
+    "garaging_city": "Oklahoma City",
+    "garaging_state": "OK",
+    "garaging_zip": "73120",
+    "effective_date": "2026-09-03",
+    "term_start": "2026-09-03",
+    "term_end": "2027-03-03",
+    "premium_cents": 125750,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Priscilla",
+        "last": "Iverson",
+        "suffix": "",
+        "dob": "1962-11-22",
+        "license_no": "L713591391",
+        "license_state": "OK",
+        "relation": "self"
+      },
+      {
+        "first": "Rafael",
+        "last": "Iverson",
+        "suffix": "",
+        "dob": "1962-01-02",
+        "license_no": "J958836104",
+        "license_state": "OK",
+        "relation": "spouse"
+      },
+      {
+        "first": "Denise",
+        "last": "Iverson",
+        "suffix": "",
+        "dob": "2002-09-05",
+        "license_no": "P496960645",
+        "license_state": "OK",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1G1W5S895EB964785",
+        "year": 2014,
+        "make": "Chevrolet",
+        "model": "Malibu",
+        "value_cents": 410000
+      },
+      {
+        "vin": "1HG7ZJFW39A683472",
+        "year": 2009,
+        "make": "Honda",
+        "model": "Accord",
+        "value_cents": 250000
+      }
+    ]
+  },
+  {
+    "id": "LSM-6604613",
+    "insured_name": "Celeste Vance",
+    "insured_email": "celeste_vance@homemail.example",
+    "garaging_street": "5831 Pecan Grove Rd",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78759",
+    "effective_date": "2026-09-11",
+    "term_start": "2026-09-11",
+    "term_end": "2027-03-11",
+    "premium_cents": 94650,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Celeste",
+        "last": "Vance",
+        "suffix": "",
+        "dob": "1978-03-17",
+        "license_no": "31441787",
+        "license_state": "TX",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1HG2AT5U1KA727195",
+        "year": 2019,
+        "make": "Honda",
+        "model": "Accord",
+        "value_cents": 975000
+      },
+      {
+        "vin": "1GC0Z9ZS1AN530304",
+        "year": 2010,
+        "make": "Chevrolet",
+        "model": "Silverado 1500",
+        "value_cents": 395000
+      }
+    ]
+  },
+  {
+    "id": "LSM-2603826",
+    "insured_name": "Terrence L. Dunaway",
+    "insured_email": "terrence.dunaway@inbox.example",
+    "garaging_street": "2359 Spanish Moss St",
+    "garaging_city": "Baton Rouge",
+    "garaging_state": "LA",
+    "garaging_zip": "70810",
+    "effective_date": "2026-09-09",
+    "term_start": "2026-09-09",
+    "term_end": "2027-03-09",
+    "premium_cents": 83100,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Terrence",
+        "last": "Dunaway",
+        "suffix": "",
+        "dob": "1978-09-06",
+        "license_no": "003098410",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Shelby",
+        "last": "Dunaway",
+        "suffix": "",
+        "dob": "1982-07-08",
+        "license_no": "006349245",
+        "license_state": "LA",
+        "relation": "spouse"
+      },
+      {
+        "first": "Neil",
+        "last": "Dunaway",
+        "suffix": "",
+        "dob": "2005-12-22",
+        "license_no": "000467670",
+        "license_state": "LA",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "3TM5DS6SXHF415208",
+        "year": 2017,
+        "make": "Toyota",
+        "model": "Tacoma",
+        "value_cents": 850000
+      }
+    ]
+  },
+  {
+    "id": "LSM-4349934",
+    "insured_name": "Wyatt Ochoa",
+    "insured_email": "ochoa.w@postbox.example",
+    "garaging_street": "3021 Canadian River Rd",
+    "garaging_city": "Oklahoma City",
+    "garaging_state": "OK",
+    "garaging_zip": "73162",
+    "effective_date": "2026-09-25",
+    "term_start": "2026-09-25",
+    "term_end": "2027-03-25",
+    "premium_cents": 166850,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Wyatt",
+        "last": "Ochoa",
+        "suffix": "",
+        "dob": "1974-08-21",
+        "license_no": "N558568676",
+        "license_state": "OK",
+        "relation": "self"
+      },
+      {
+        "first": "Bethany",
+        "last": "Chavarria",
+        "suffix": "",
+        "dob": "1970-11-29",
+        "license_no": "P493293285",
+        "license_state": "OK",
+        "relation": "other"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "2HGRXYEX8DB295961",
+        "year": 2013,
+        "make": "Honda",
+        "model": "Civic",
+        "value_cents": 340000
+      },
+      {
+        "vin": "1N6C742F5PE518469",
+        "year": 2023,
+        "make": "Nissan",
+        "model": "Frontier",
+        "value_cents": 1970000
+      },
+      {
+        "vin": "1GN6EMVE5JW060420",
+        "year": 2018,
+        "make": "Chevrolet",
+        "model": "Tahoe",
+        "value_cents": 1645000
+      }
+    ]
+  },
+  {
+    "id": "LSM-8689284",
+    "insured_name": "Heather Kowalczyk",
+    "insured_email": "kowalczyk.h@mailbox.example",
+    "garaging_street": "9429 Chamisa Pl",
+    "garaging_city": "Albuquerque",
+    "garaging_state": "NM",
+    "garaging_zip": "87112",
+    "effective_date": "2026-10-20",
+    "term_start": "2026-10-20",
+    "term_end": "2027-04-20",
+    "premium_cents": 122500,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Heather",
+        "last": "Kowalczyk",
+        "suffix": "",
+        "dob": "1965-10-01",
+        "license_no": "078950547",
+        "license_state": "NM",
+        "relation": "self"
+      },
+      {
+        "first": "Clint",
+        "last": "Jaramillo",
+        "suffix": "",
+        "dob": "1970-09-10",
+        "license_no": "037683152",
+        "license_state": "NM",
+        "relation": "spouse"
+      },
+      {
+        "first": "Kendra",
+        "last": "Kowalczyk",
+        "suffix": "",
+        "dob": "2005-07-25",
+        "license_no": "010490535",
+        "license_state": "NM",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5XY2U7W23FP942044",
+        "year": 2015,
+        "make": "Kia",
+        "model": "Sorento",
+        "value_cents": 590000
+      },
+      {
+        "vin": "3KPRKGHE6MC274712",
+        "year": 2021,
+        "make": "Kia",
+        "model": "Forte",
+        "value_cents": 940000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3175036",
+    "insured_name": "Maribel T. Pruitt",
+    "insured_email": "maribel_pruitt@netmail.example",
+    "garaging_street": "4700 Prairie Wind Ln",
+    "garaging_city": "Norman",
+    "garaging_state": "OK",
+    "garaging_zip": "73071",
+    "effective_date": "2026-10-06",
+    "term_start": "2026-10-06",
+    "term_end": "2027-04-06",
+    "premium_cents": 163000,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Maribel",
+        "last": "Pruitt",
+        "suffix": "",
+        "dob": "1963-08-27",
+        "license_no": "B342203432",
+        "license_state": "OK",
+        "relation": "self"
+      },
+      {
+        "first": "Kirby",
+        "last": "Pruitt",
+        "suffix": "",
+        "dob": "1969-11-06",
+        "license_no": "U242541177",
+        "license_state": "OK",
+        "relation": "spouse"
+      },
+      {
+        "first": "Clint",
+        "last": "Pruitt",
+        "suffix": "",
+        "dob": "2006-11-18",
+        "license_no": "Y946646062",
+        "license_state": "OK",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1C48XCY35NP834472",
+        "year": 2022,
+        "make": "Jeep",
+        "model": "Grand Cherokee",
+        "value_cents": 2295000
+      },
+      {
+        "vin": "4S4C3YUD2LH931701",
+        "year": 2020,
+        "make": "Subaru",
+        "model": "Outback",
+        "value_cents": 1215000
+      }
+    ]
+  },
+  {
+    "id": "LSM-6167798",
+    "insured_name": "Marcus Vance",
+    "insured_email": "marcus.v6@inbox.example",
+    "garaging_street": "3173 Prairie Dawn Way",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78745",
+    "effective_date": "2026-10-25",
+    "term_start": "2026-10-25",
+    "term_end": "2027-04-25",
+    "premium_cents": 102050,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Marcus",
+        "last": "Vance",
+        "suffix": "",
+        "dob": "1959-02-25",
+        "license_no": "40615009",
+        "license_state": "TX",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1N40GEARX9E620415",
+        "year": 2009,
+        "make": "Nissan",
+        "model": "Altima",
+        "value_cents": 250000
+      },
+      {
+        "vin": "1GC107ET28L034953",
+        "year": 2008,
+        "make": "Chevrolet",
+        "model": "Silverado 1500",
+        "value_cents": 290000
+      }
+    ]
+  },
+  {
+    "id": "LSM-7610506",
+    "insured_name": "Darnell Navarro",
+    "insured_email": "darnellnavarro98@netmail.example",
+    "garaging_street": "9155 Juniper Hill Ct",
+    "garaging_city": "Santa Fe",
+    "garaging_state": "NM",
+    "garaging_zip": "87507",
+    "effective_date": "2026-11-07",
+    "term_start": "2026-11-07",
+    "term_end": "2027-05-07",
+    "premium_cents": 45000,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Darnell",
+        "last": "Navarro",
+        "suffix": "",
+        "dob": "1982-10-24",
+        "license_no": "082073045",
+        "license_state": "NM",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1N6AGXESXKY818193",
+        "year": 2019,
+        "make": "Nissan",
+        "model": "Frontier",
+        "value_cents": 1080000
+      }
+    ]
+  },
+  {
+    "id": "LSM-8910388",
+    "insured_name": "Grant K. McAllister",
+    "insured_email": "grant.m9@webmail.example",
+    "garaging_street": "8003 Sandia Vista Cir",
+    "garaging_city": "Farmington",
+    "garaging_state": "NM",
+    "garaging_zip": "87401",
+    "effective_date": "2026-09-25",
+    "term_start": "2026-09-25",
+    "term_end": "2027-03-25",
+    "premium_cents": 113600,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Grant",
+        "last": "McAllister",
+        "suffix": "",
+        "dob": "2004-07-19",
+        "license_no": "066300703",
+        "license_state": "NM",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5NPMGZN3XLS968959",
+        "year": 2020,
+        "make": "Hyundai",
+        "model": "Elantra",
+        "value_cents": 850000
+      },
+      {
+        "vin": "2HGDSGNV8LT260721",
+        "year": 2020,
+        "make": "Honda",
+        "model": "Civic",
+        "value_cents": 970000
+      }
+    ]
+  },
+  {
+    "id": "LSM-8233204",
+    "insured_name": "Kayla D. Upshaw",
+    "insured_email": "upshaw.k@mailbox.example",
+    "garaging_street": "5918 Blackjack Oak Cir",
+    "garaging_city": "Broken Arrow",
+    "garaging_state": "OK",
+    "garaging_zip": "74014",
+    "effective_date": "2026-09-22",
+    "term_start": "2026-09-22",
+    "term_end": "2027-03-22",
+    "premium_cents": 89400,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Kayla",
+        "last": "Upshaw",
+        "suffix": "",
+        "dob": "1981-07-30",
+        "license_no": "F187845365",
+        "license_state": "OK",
+        "relation": "self"
+      },
+      {
+        "first": "Preston",
+        "last": "Upshaw",
+        "suffix": "",
+        "dob": "1980-05-07",
+        "license_no": "J095636872",
+        "license_state": "OK",
+        "relation": "spouse"
+      },
+      {
+        "first": "Gabriela",
+        "last": "Upshaw",
+        "suffix": "",
+        "dob": "2009-06-29",
+        "license_no": "Y237137041",
+        "license_state": "OK",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5TFA4J2W0NN973504",
+        "year": 2022,
+        "make": "Toyota",
+        "model": "Tundra",
+        "value_cents": 2460000
+      }
+    ]
+  },
+  {
+    "id": "LSM-1219556",
+    "insured_name": "Imani L. Fuqua",
+    "insured_email": "imani.f6@inbox.example",
+    "garaging_street": "4199 Hill Country Way",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78759",
+    "effective_date": "2026-08-22",
+    "term_start": "2026-08-22",
+    "term_end": "2027-02-22",
+    "premium_cents": 155750,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Imani",
+        "last": "Fuqua",
+        "suffix": "",
+        "dob": "1987-05-28",
+        "license_no": "40900603",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Hollis",
+        "last": "Fuqua",
+        "suffix": "",
+        "dob": "1986-11-05",
+        "license_no": "45343954",
+        "license_state": "TX",
+        "relation": "spouse"
+      },
+      {
+        "first": "Danielle",
+        "last": "Fuqua",
+        "suffix": "",
+        "dob": "2009-06-13",
+        "license_no": "28380856",
+        "license_state": "TX",
+        "relation": "child"
+      },
+      {
+        "first": "Krista",
+        "last": "Fuqua",
+        "suffix": "",
+        "dob": "2009-05-17",
+        "license_no": "33697336",
+        "license_state": "TX",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "3KPTAA4T3EL107168",
+        "year": 2014,
+        "make": "Kia",
+        "model": "Forte",
+        "value_cents": 325000
+      },
+      {
+        "vin": "2T1EPMM31AZ500198",
+        "year": 2010,
+        "make": "Toyota",
+        "model": "Corolla",
+        "value_cents": 250000
+      }
+    ]
+  },
+  {
+    "id": "LSM-6374304",
+    "insured_name": "Colby Whitfield",
+    "insured_email": "colby.whitfield@homemail.example",
+    "garaging_street": "8898 Rio Bravo Rd",
+    "garaging_city": "Las Cruces",
+    "garaging_state": "NM",
+    "garaging_zip": "88007",
+    "effective_date": "2026-10-04",
+    "term_start": "2026-10-04",
+    "term_end": "2027-04-04",
+    "premium_cents": 102800,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Colby",
+        "last": "Whitfield",
+        "suffix": "",
+        "dob": "1999-09-26",
+        "license_no": "091481883",
+        "license_state": "NM",
+        "relation": "self"
+      },
+      {
+        "first": "Natalie",
+        "last": "Castellanos",
+        "suffix": "",
+        "dob": "1987-03-17",
+        "license_no": "072025340",
+        "license_state": "NM",
+        "relation": "other"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1G12WTWG7EZ858963",
+        "year": 2014,
+        "make": "Chevrolet",
+        "model": "Malibu",
+        "value_cents": 410000
+      },
+      {
+        "vin": "4T1X32X65PU460684",
+        "year": 2023,
+        "make": "Toyota",
+        "model": "Camry",
+        "value_cents": 1715000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3290035",
+    "insured_name": "Wade M. Fuqua",
+    "insured_email": "wade.fuqua@postbox.example",
+    "garaging_street": "9681 Agarita Ln",
+    "garaging_city": "Corpus Christi",
+    "garaging_state": "TX",
+    "garaging_zip": "78413",
+    "effective_date": "2026-10-05",
+    "term_start": "2026-10-05",
+    "term_end": "2027-04-05",
+    "premium_cents": 113350,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Wade",
+        "last": "Fuqua",
+        "suffix": "",
+        "dob": "2002-11-13",
+        "license_no": "27599917",
+        "license_state": "TX",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5XY88LRH8JF389672",
+        "year": 2018,
+        "make": "Kia",
+        "model": "Sorento",
+        "value_cents": 930000
+      },
+      {
+        "vin": "1HGDBSU35FM832884",
+        "year": 2015,
+        "make": "Honda",
+        "model": "Accord",
+        "value_cents": 535000
+      }
+    ]
+  },
+  {
+    "id": "LSM-1993956",
+    "insured_name": "Natalie Whitfield",
+    "insured_email": "natalie_whitfield@homemail.example",
+    "garaging_street": "5296 Red Bud Cir",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78745",
+    "effective_date": "2026-10-20",
+    "term_start": "2026-10-20",
+    "term_end": "2027-04-20",
+    "premium_cents": 68250,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Natalie",
+        "last": "Whitfield",
+        "suffix": "",
+        "dob": "1980-11-26",
+        "license_no": "37952579",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Preston",
+        "last": "Whitfield",
+        "suffix": "",
+        "dob": "1980-04-28",
+        "license_no": "49488657",
+        "license_state": "TX",
+        "relation": "spouse"
+      },
+      {
+        "first": "Celeste",
+        "last": "Whitfield",
+        "suffix": "",
+        "dob": "2002-02-02",
+        "license_no": "22259536",
+        "license_state": "TX",
+        "relation": "child"
+      },
+      {
+        "first": "Travis",
+        "last": "Whitfield",
+        "suffix": "",
+        "dob": "2004-05-11",
+        "license_no": "19672241",
+        "license_state": "TX",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "2HG2W4DC1KK918149",
+        "year": 2019,
+        "make": "Honda",
+        "model": "Civic",
+        "value_cents": 835000
+      }
+    ]
+  },
+  {
+    "id": "LSM-8072394",
+    "insured_name": "Rosalind Ledoux",
+    "insured_email": "ledoux.r@mailbox.example",
+    "garaging_street": "609 Sandia Vista Way",
+    "garaging_city": "Roswell",
+    "garaging_state": "NM",
+    "garaging_zip": "88203",
+    "effective_date": "2026-09-10",
+    "term_start": "2026-09-10",
+    "term_end": "2027-03-10",
+    "premium_cents": 92800,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Rosalind",
+        "last": "Ledoux",
+        "suffix": "",
+        "dob": "1977-07-03",
+        "license_no": "047815572",
+        "license_state": "NM",
+        "relation": "self"
+      },
+      {
+        "first": "Clint",
+        "last": "Ledoux",
+        "suffix": "",
+        "dob": "1981-04-02",
+        "license_no": "031956094",
+        "license_state": "NM",
+        "relation": "spouse"
+      },
+      {
+        "first": "Landon",
+        "last": "Ledoux",
+        "suffix": "",
+        "dob": "2009-10-27",
+        "license_no": "012383057",
+        "license_state": "NM",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5YJ6V94P1SF356825",
+        "year": 2025,
+        "make": "Tesla",
+        "model": "Model 3",
+        "value_cents": 3610000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3845680",
+    "insured_name": "Denise Kowalczyk",
+    "insured_email": "denise.kowalczyk@inbox.example",
+    "garaging_street": "1491 Hill Country Trl",
+    "garaging_city": "Plano",
+    "garaging_state": "TX",
+    "garaging_zip": "75023",
+    "effective_date": "2026-10-26",
+    "term_start": "2026-10-26",
+    "term_end": "2027-04-26",
+    "premium_cents": 247600,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Denise",
+        "last": "Kowalczyk",
+        "suffix": "",
+        "dob": "1980-06-04",
+        "license_no": "20182725",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Darnell",
+        "last": "Kowalczyk",
+        "suffix": "",
+        "dob": "1978-07-27",
+        "license_no": "20463892",
+        "license_state": "TX",
+        "relation": "spouse"
+      },
+      {
+        "first": "Savannah",
+        "last": "Kowalczyk",
+        "suffix": "",
+        "dob": "2008-11-13",
+        "license_no": "25620172",
+        "license_state": "TX",
+        "relation": "child"
+      },
+      {
+        "first": "Renata",
+        "last": "Kowalczyk",
+        "suffix": "",
+        "dob": "2002-07-28",
+        "license_no": "11104486",
+        "license_state": "TX",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "JM3GHY2M0LM058958",
+        "year": 2020,
+        "make": "Mazda",
+        "model": "CX-5",
+        "value_cents": 1175000
+      },
+      {
+        "vin": "5FNSCY9H9EK711647",
+        "year": 2014,
+        "make": "Honda",
+        "model": "Pilot",
+        "value_cents": 655000
+      },
+      {
+        "vin": "2GNL730T7FS945997",
+        "year": 2015,
+        "make": "Chevrolet",
+        "model": "Equinox",
+        "value_cents": 535000
+      }
+    ]
+  },
+  {
+    "id": "LSM-6538882",
+    "insured_name": "Spencer Esparza",
+    "insured_email": "spencer.esparza@postbox.example",
+    "garaging_street": "4383 Dogwood Way",
+    "garaging_city": "Jonesboro",
+    "garaging_state": "AR",
+    "garaging_zip": "72404",
+    "effective_date": "2026-11-06",
+    "term_start": "2026-11-06",
+    "term_end": "2027-05-06",
+    "premium_cents": 157050,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Spencer",
+        "last": "Esparza",
+        "suffix": "",
+        "dob": "1972-04-07",
+        "license_no": "956835474",
+        "license_state": "AR",
+        "relation": "self"
+      },
+      {
+        "first": "Jolene",
+        "last": "Esparza",
+        "suffix": "",
+        "dob": "1974-08-15",
+        "license_no": "946302908",
+        "license_state": "AR",
+        "relation": "spouse"
+      },
+      {
+        "first": "Owen",
+        "last": "Esparza",
+        "suffix": "",
+        "dob": "2008-08-15",
+        "license_no": "931954945",
+        "license_state": "AR",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "4T105TGM9GA707061",
+        "year": 2016,
+        "make": "Toyota",
+        "model": "Camry",
+        "value_cents": 600000
+      },
+      {
+        "vin": "3TMXXFR12PL329790",
+        "year": 2023,
+        "make": "Toyota",
+        "model": "Tacoma",
+        "value_cents": 2100000
+      }
+    ]
+  },
+  {
+    "id": "LSM-9581922",
+    "insured_name": "Raquel B. Yates",
+    "insured_email": "raquel.y6@homemail.example",
+    "garaging_street": "4340 Canadian River Blvd",
+    "garaging_city": "Norman",
+    "garaging_state": "OK",
+    "garaging_zip": "73072",
+    "effective_date": "2026-09-29",
+    "term_start": "2026-09-29",
+    "term_end": "2027-03-29",
+    "premium_cents": 52850,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Raquel",
+        "last": "Yates",
+        "suffix": "",
+        "dob": "1995-06-11",
+        "license_no": "V615822807",
+        "license_state": "OK",
+        "relation": "self"
+      },
+      {
+        "first": "Beau",
+        "last": "Yates",
+        "suffix": "",
+        "dob": "1999-07-11",
+        "license_no": "K456268834",
+        "license_state": "OK",
+        "relation": "spouse"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1GC640V32JF885544",
+        "year": 2018,
+        "make": "Chevrolet",
+        "model": "Silverado 1500",
+        "value_cents": 1315000
+      }
+    ]
+  },
+  {
+    "id": "LSM-4497584",
+    "insured_name": "Rafael D. Villarreal",
+    "insured_email": "rafaelvillarreal25@netmail.example",
+    "garaging_street": "9806 Ozark View Blvd",
+    "garaging_city": "Springdale",
+    "garaging_state": "AR",
+    "garaging_zip": "72764",
+    "effective_date": "2026-10-13",
+    "term_start": "2026-10-13",
+    "term_end": "2027-04-13",
+    "premium_cents": 74250,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Rafael",
+        "last": "Villarreal",
+        "suffix": "",
+        "dob": "1954-01-19",
+        "license_no": "930656236",
+        "license_state": "AR",
+        "relation": "self"
+      },
+      {
+        "first": "Darlene",
+        "last": "Villarreal",
+        "suffix": "",
+        "dob": "1951-12-31",
+        "license_no": "996270421",
+        "license_state": "AR",
+        "relation": "spouse"
+      },
+      {
+        "first": "Carmen",
+        "last": "Villarreal",
+        "suffix": "",
+        "dob": "2007-11-28",
+        "license_no": "929568459",
+        "license_state": "AR",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5XY80MJ31KY831260",
+        "year": 2019,
+        "make": "Kia",
+        "model": "Sorento",
+        "value_cents": 1080000
+      }
+    ]
+  },
+  {
+    "id": "LSM-4098182",
+    "insured_name": "Landon Flanagan",
+    "insured_email": "lflanagan@netmail.example",
+    "garaging_street": "4567 Caliche Pl",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76710",
+    "effective_date": "2026-10-13",
+    "term_start": "2026-10-13",
+    "term_end": "2027-04-13",
+    "premium_cents": 181200,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Landon",
+        "last": "Flanagan",
+        "suffix": "",
+        "dob": "1963-03-02",
+        "license_no": "48671400",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Tamara",
+        "last": "Flanagan",
+        "suffix": "",
+        "dob": "1959-12-12",
+        "license_no": "18612519",
+        "license_state": "TX",
+        "relation": "spouse"
+      },
+      {
+        "first": "Trina",
+        "last": "Flanagan",
+        "suffix": "",
+        "dob": "2010-01-07",
+        "license_no": "42756395",
+        "license_state": "TX",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1C4S430F3GK712858",
+        "year": 2016,
+        "make": "Jeep",
+        "model": "Wrangler",
+        "value_cents": 795000
+      },
+      {
+        "vin": "5TD0E8AS3RE255914",
+        "year": 2024,
+        "make": "Toyota",
+        "model": "Highlander",
+        "value_cents": 2960000
+      }
+    ]
+  },
+  {
+    "id": "LSM-1808955",
+    "insured_name": "Garrett Vance",
+    "insured_email": "vance.g@webmail.example",
+    "garaging_street": "8628 Red Bud Way",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76712",
+    "effective_date": "2026-08-15",
+    "term_start": "2026-08-15",
+    "term_end": "2027-02-15",
+    "premium_cents": 101700,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Garrett",
+        "last": "Vance",
+        "suffix": "",
+        "dob": "1991-03-29",
+        "license_no": "46917554",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Leticia",
+        "last": "Vance",
+        "suffix": "",
+        "dob": "1985-04-15",
+        "license_no": "47800478",
+        "license_state": "TX",
+        "relation": "spouse"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "3KPHCW651RD235680",
+        "year": 2024,
+        "make": "Kia",
+        "model": "Forte",
+        "value_cents": 1480000
+      },
+      {
+        "vin": "5NPFE2Y51CP774357",
+        "year": 2012,
+        "make": "Hyundai",
+        "model": "Elantra",
+        "value_cents": 255000
+      }
+    ]
+  },
+  {
+    "id": "LSM-2186296",
+    "insured_name": "Brooke Ochoa",
+    "insured_email": "brooke_ochoa@netmail.example",
+    "garaging_street": "428 Bison Blvd",
+    "garaging_city": "Broken Arrow",
+    "garaging_state": "OK",
+    "garaging_zip": "74011",
+    "effective_date": "2026-08-02",
+    "term_start": "2026-08-02",
+    "term_end": "2027-02-02",
+    "premium_cents": 186600,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Brooke",
+        "last": "Ochoa",
+        "suffix": "",
+        "dob": "1979-06-07",
+        "license_no": "J228109630",
+        "license_state": "OK",
+        "relation": "self"
+      },
+      {
+        "first": "Cody",
+        "last": "Ochoa",
+        "suffix": "",
+        "dob": "1982-08-09",
+        "license_no": "009810244",
+        "license_state": "LA",
+        "relation": "spouse"
+      },
+      {
+        "first": "Lacey",
+        "last": "Ochoa",
+        "suffix": "",
+        "dob": "2005-09-05",
+        "license_no": "U500994585",
+        "license_state": "OK",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1FAH2XRP5PH553198",
+        "year": 2023,
+        "make": "Ford",
+        "model": "Mustang",
+        "value_cents": 2035000
+      },
+      {
+        "vin": "4T18L0KX1MN558898",
+        "year": 2021,
+        "make": "Toyota",
+        "model": "Camry",
+        "value_cents": 1270000
+      },
+      {
+        "vin": "5XYT4FZX7MY593872",
+        "year": 2021,
+        "make": "Kia",
+        "model": "Sorento",
+        "value_cents": 1460000
+      }
+    ]
+  },
+  {
+    "id": "LSM-1761982",
+    "insured_name": "Lowell Vance",
+    "insured_email": "lowell.vance@homemail.example",
+    "garaging_street": "3488 Dogwood Blvd",
+    "garaging_city": "Springdale",
+    "garaging_state": "AR",
+    "garaging_zip": "72764",
+    "effective_date": "2026-11-15",
+    "term_start": "2026-11-15",
+    "term_end": "2027-05-15",
+    "premium_cents": 97300,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Lowell",
+        "last": "Vance",
+        "suffix": "",
+        "dob": "1966-03-04",
+        "license_no": "922953281",
+        "license_state": "AR",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5XY876MX2SY039883",
+        "year": 2025,
+        "make": "Kia",
+        "model": "Sorento",
+        "value_cents": 2665000
+      },
+      {
+        "vin": "5NPHEJSF0FH424804",
+        "year": 2015,
+        "make": "Hyundai",
+        "model": "Elantra",
+        "value_cents": 400000
+      }
+    ]
+  },
+  {
+    "id": "LSM-4597561",
+    "insured_name": "Valerie Ballard",
+    "insured_email": "valerie_ballard@postbox.example",
+    "garaging_street": "1082 Juniper Hill Blvd",
+    "garaging_city": "Las Cruces",
+    "garaging_state": "NM",
+    "garaging_zip": "88007",
+    "effective_date": "2026-08-24",
+    "term_start": "2026-08-24",
+    "term_end": "2027-02-24",
+    "premium_cents": 67450,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Valerie",
+        "last": "Ballard",
+        "suffix": "",
+        "dob": "2003-04-16",
+        "license_no": "082499635",
+        "license_state": "NM",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "JF2NGNZL1TU887327",
+        "year": 2026,
+        "make": "Subaru",
+        "model": "Forester",
+        "value_cents": 2900000
+      }
+    ]
+  },
+  {
+    "id": "LSM-2564053",
+    "insured_name": "Odessa Ingram",
+    "insured_email": "ingram.o@mailbox.example",
+    "garaging_street": "554 Calle Cielo Cir",
+    "garaging_city": "Farmington",
+    "garaging_state": "NM",
+    "garaging_zip": "87401",
+    "effective_date": "2026-08-04",
+    "term_start": "2026-08-04",
+    "term_end": "2027-02-04",
+    "premium_cents": 104900,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Odessa",
+        "last": "Ingram",
+        "suffix": "",
+        "dob": "1970-11-13",
+        "license_no": "058444692",
+        "license_state": "NM",
+        "relation": "self"
+      },
+      {
+        "first": "Emilio",
+        "last": "Ingram",
+        "suffix": "",
+        "dob": "1968-11-12",
+        "license_no": "056779513",
+        "license_state": "NM",
+        "relation": "spouse"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1C4AFTPZ0FH560071",
+        "year": 2015,
+        "make": "Jeep",
+        "model": "Grand Cherokee",
+        "value_cents": 800000
+      },
+      {
+        "vin": "1GNBHHYL4NF924399",
+        "year": 2022,
+        "make": "Chevrolet",
+        "model": "Tahoe",
+        "value_cents": 3010000
+      }
+    ]
+  },
+  {
+    "id": "LSM-1150509",
+    "insured_name": "Spencer Cantu",
+    "insured_email": "spencer_cantu@inbox.example",
+    "garaging_street": "1079 Pecan Grove Dr",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76712",
+    "effective_date": "2026-11-22",
+    "term_start": "2026-11-22",
+    "term_end": "2027-05-22",
+    "premium_cents": 81600,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Spencer",
+        "last": "Cantu",
+        "suffix": "",
+        "dob": "1960-03-02",
+        "license_no": "21127546",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Amanda",
+        "last": "Cantu",
+        "suffix": "",
+        "dob": "1957-12-31",
+        "license_no": "39824828",
+        "license_state": "TX",
+        "relation": "spouse"
+      },
+      {
+        "first": "Brooke",
+        "last": "Cantu",
+        "suffix": "",
+        "dob": "2007-03-23",
+        "license_no": "11051401",
+        "license_state": "TX",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "JF2ZHSYM2KR266008",
+        "year": 2019,
+        "make": "Subaru",
+        "model": "Forester",
+        "value_cents": 1010000
+      }
+    ]
+  },
+  {
+    "id": "LSM-1841659",
+    "insured_name": "Nolan Flanagan",
+    "insured_email": "nolanflanagan61@mailbox.example",
+    "garaging_street": "3429 Camino Alto Rd",
+    "garaging_city": "Rio Rancho",
+    "garaging_state": "NM",
+    "garaging_zip": "87124",
+    "effective_date": "2026-10-02",
+    "term_start": "2026-10-02",
+    "term_end": "2027-04-02",
+    "premium_cents": 79450,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Nolan",
+        "last": "Flanagan",
+        "suffix": "",
+        "dob": "1964-08-25",
+        "license_no": "055260974",
+        "license_state": "NM",
+        "relation": "self"
+      },
+      {
+        "first": "Priscilla",
+        "last": "Wainwright",
+        "suffix": "",
+        "dob": "1963-04-09",
+        "license_no": "034848446",
+        "license_state": "NM",
+        "relation": "spouse"
+      },
+      {
+        "first": "Rafael",
+        "last": "Flanagan",
+        "suffix": "",
+        "dob": "2006-01-13",
+        "license_no": "015894675",
+        "license_state": "NM",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1GN5LJ9C8LX583288",
+        "year": 2020,
+        "make": "Chevrolet",
+        "model": "Tahoe",
+        "value_cents": 2225000
+      }
+    ]
+  },
+  {
+    "id": "LSM-7115071",
+    "insured_name": "Carmen Iverson",
+    "insured_email": "carmen.i8@homemail.example",
+    "garaging_street": "6905 Bayou Vista Cir",
+    "garaging_city": "Metairie",
+    "garaging_state": "LA",
+    "garaging_zip": "70002",
+    "effective_date": "2026-10-13",
+    "term_start": "2026-10-13",
+    "term_end": "2027-04-13",
+    "premium_cents": 98200,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Carmen",
+        "last": "Iverson",
+        "suffix": "",
+        "dob": "1970-11-16",
+        "license_no": "002732916",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Neil",
+        "last": "Iverson",
+        "suffix": "",
+        "dob": "1966-01-09",
+        "license_no": "001908397",
+        "license_state": "LA",
+        "relation": "spouse"
+      },
+      {
+        "first": "Gideon",
+        "last": "Iverson",
+        "suffix": "",
+        "dob": "2008-05-16",
+        "license_no": "008270008",
+        "license_state": "LA",
+        "relation": "child"
+      },
+      {
+        "first": "Monique",
+        "last": "Iverson",
+        "suffix": "",
+        "dob": "2005-10-06",
+        "license_no": "000000995",
+        "license_state": "LA",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "2HGBUS3W9FF873403",
+        "year": 2015,
+        "make": "Honda",
+        "model": "Civic",
+        "value_cents": 455000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3728453",
+    "insured_name": "Erica A. Zelinski",
+    "insured_email": "erica.z4@inbox.example",
+    "garaging_street": "3899 Levee Rd",
+    "garaging_city": "New Orleans",
+    "garaging_state": "LA",
+    "garaging_zip": "70122",
+    "effective_date": "2026-11-08",
+    "term_start": "2026-11-08",
+    "term_end": "2027-05-08",
+    "premium_cents": 120400,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Erica",
+        "last": "Zelinski",
+        "suffix": "",
+        "dob": "1990-03-05",
+        "license_no": "008567085",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Kurt",
+        "last": "Zelinski",
+        "suffix": "",
+        "dob": "1996-12-08",
+        "license_no": "002771405",
+        "license_state": "LA",
+        "relation": "spouse"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5TFLBLD36FU488496",
+        "year": 2015,
+        "make": "Toyota",
+        "model": "Tundra",
+        "value_cents": 855000
+      },
+      {
+        "vin": "3VW16DP06AE123422",
+        "year": 2010,
+        "make": "Volkswagen",
+        "model": "Jetta",
+        "value_cents": 250000
+      }
+    ]
+  },
+  {
+    "id": "LSM-9435900",
+    "insured_name": "Rosalind Romero",
+    "insured_email": "romero.r@netmail.example",
+    "garaging_street": "277 Levee St",
+    "garaging_city": "Lafayette",
+    "garaging_state": "LA",
+    "garaging_zip": "70506",
+    "effective_date": "2026-09-25",
+    "term_start": "2026-09-25",
+    "term_end": "2027-03-25",
+    "premium_cents": 206800,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Rosalind",
+        "last": "Romero",
+        "suffix": "",
+        "dob": "1959-04-20",
+        "license_no": "003228374",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Owen",
+        "last": "Romero",
+        "suffix": "",
+        "dob": "1959-02-08",
+        "license_no": "005388492",
+        "license_state": "LA",
+        "relation": "spouse"
+      },
+      {
+        "first": "Alonzo",
+        "last": "Romero",
+        "suffix": "",
+        "dob": "2007-08-31",
+        "license_no": "002237644",
+        "license_state": "LA",
+        "relation": "child"
+      },
+      {
+        "first": "Emilio",
+        "last": "Romero",
+        "suffix": "",
+        "dob": "2002-08-09",
+        "license_no": "008325113",
+        "license_state": "LA",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "2HG45PNJ4ET756350",
+        "year": 2014,
+        "make": "Honda",
+        "model": "Civic",
+        "value_cents": 395000
+      },
+      {
+        "vin": "1C4VTYAZ9FJ744417",
+        "year": 2015,
+        "make": "Jeep",
+        "model": "Grand Cherokee",
+        "value_cents": 800000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3206508",
+    "insured_name": "Paige A. Archuleta",
+    "insured_email": "paigearchuleta53@webmail.example",
+    "garaging_street": "4061 Turquoise Trail Ln",
+    "garaging_city": "Farmington",
+    "garaging_state": "NM",
+    "garaging_zip": "87401",
+    "effective_date": "2026-09-20",
+    "term_start": "2026-09-20",
+    "term_end": "2027-03-20",
+    "premium_cents": 92400,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Paige",
+        "last": "Archuleta",
+        "suffix": "",
+        "dob": "1999-05-28",
+        "license_no": "038022164",
+        "license_state": "NM",
+        "relation": "self"
+      },
+      {
+        "first": "Jared",
+        "last": "Archuleta",
+        "suffix": "",
+        "dob": "1994-01-22",
+        "license_no": "37755423",
+        "license_state": "TX",
+        "relation": "spouse"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5FN558R76HP709280",
+        "year": 2017,
+        "make": "Honda",
+        "model": "Pilot",
+        "value_cents": 1030000
+      },
+      {
+        "vin": "4T1J38FG7HM330099",
+        "year": 2017,
+        "make": "Toyota",
+        "model": "Camry",
+        "value_cents": 695000
+      }
+    ]
+  },
+  {
+    "id": "LSM-1944438",
+    "insured_name": "Felicia Delgado",
+    "insured_email": "fdelgado@netmail.example",
+    "garaging_street": "3696 Levee Way",
+    "garaging_city": "New Orleans",
+    "garaging_state": "LA",
+    "garaging_zip": "70122",
+    "effective_date": "2026-08-29",
+    "term_start": "2026-08-29",
+    "term_end": "2027-02-28",
+    "premium_cents": 106400,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Felicia",
+        "last": "Delgado",
+        "suffix": "",
+        "dob": "1972-10-26",
+        "license_no": "008810506",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Brent",
+        "last": "Delgado",
+        "suffix": "",
+        "dob": "1974-07-30",
+        "license_no": "008235303",
+        "license_state": "LA",
+        "relation": "spouse"
+      },
+      {
+        "first": "Celeste",
+        "last": "Delgado",
+        "suffix": "",
+        "dob": "2003-06-20",
+        "license_no": "001338627",
+        "license_state": "LA",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1GNRXSRZXRU686819",
+        "year": 2024,
+        "make": "Chevrolet",
+        "model": "Tahoe",
+        "value_cents": 4070000
+      }
+    ]
+  },
+  {
+    "id": "LSM-4480065",
+    "insured_name": "Valerie Holloway",
+    "insured_email": "valerie.h9@postbox.example",
+    "garaging_street": "2964 Wheatfield Cir",
+    "garaging_city": "Oklahoma City",
+    "garaging_state": "OK",
+    "garaging_zip": "73118",
+    "effective_date": "2026-08-21",
+    "term_start": "2026-08-21",
+    "term_end": "2027-02-21",
+    "premium_cents": 98200,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Valerie",
+        "last": "Holloway",
+        "suffix": "",
+        "dob": "1958-02-16",
+        "license_no": "P207251471",
+        "license_state": "OK",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "2T3UU0MLXNX552502",
+        "year": 2022,
+        "make": "Toyota",
+        "model": "RAV4",
+        "value_cents": 1640000
+      },
+      {
+        "vin": "1FM5WJZ70LD055452",
+        "year": 2020,
+        "make": "Ford",
+        "model": "Escape",
+        "value_cents": 1175000
+      }
+    ]
+  },
+  {
+    "id": "LSM-7056102",
+    "insured_name": "Marcus Delacroix",
+    "insured_email": "marcus.delacroix@netmail.example",
+    "garaging_street": "9589 Lantana Blvd",
+    "garaging_city": "Waco",
+    "garaging_state": "TX",
+    "garaging_zip": "76706",
+    "effective_date": "2026-10-10",
+    "term_start": "2026-10-10",
+    "term_end": "2027-04-10",
+    "premium_cents": 48200,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Marcus",
+        "last": "Delacroix",
+        "suffix": "",
+        "dob": "1967-06-29",
+        "license_no": "29690477",
+        "license_state": "TX",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "4T1E4JTG2HK579285",
+        "year": 2017,
+        "make": "Toyota",
+        "model": "Camry",
+        "value_cents": 695000
+      }
+    ]
+  },
+  {
+    "id": "LSM-7293121",
+    "insured_name": "Celeste Arceneaux",
+    "insured_email": "arceneaux.c@homemail.example",
+    "garaging_street": "7716 Brazos Bend Cir",
+    "garaging_city": "Fort Worth",
+    "garaging_state": "TX",
+    "garaging_zip": "76116",
+    "effective_date": "2026-11-06",
+    "term_start": "2026-11-06",
+    "term_end": "2027-05-06",
+    "premium_cents": 53150,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Celeste",
+        "last": "Arceneaux",
+        "suffix": "",
+        "dob": "1983-09-14",
+        "license_no": "43652805",
+        "license_state": "TX",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "3KPGHAAM6RL556439",
+        "year": 2024,
+        "make": "Kia",
+        "model": "Forte",
+        "value_cents": 1480000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3872773",
+    "insured_name": "Tessa M. Landry",
+    "insured_email": "tlandry@inbox.example",
+    "garaging_street": "6936 Dogwood Trl",
+    "garaging_city": "Little Rock",
+    "garaging_state": "AR",
+    "garaging_zip": "72205",
+    "effective_date": "2026-11-26",
+    "term_start": "2026-11-26",
+    "term_end": "2027-05-26",
+    "premium_cents": 50700,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Tessa",
+        "last": "Landry",
+        "suffix": "",
+        "dob": "1978-11-18",
+        "license_no": "940751460",
+        "license_state": "AR",
+        "relation": "self"
+      },
+      {
+        "first": "Darlene",
+        "last": "Ingram",
+        "suffix": "",
+        "dob": "1950-05-18",
+        "license_no": "989121387",
+        "license_state": "AR",
+        "relation": "other"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1FMS7TZ9XNV334157",
+        "year": 2022,
+        "make": "Ford",
+        "model": "Escape",
+        "value_cents": 1585000
+      }
+    ]
+  },
+  {
+    "id": "LSM-8159809",
+    "insured_name": "Bethany Villarreal",
+    "insured_email": "bethany_villarreal@postbox.example",
+    "garaging_street": "6250 Ridgecrest Cir",
+    "garaging_city": "Fort Smith",
+    "garaging_state": "AR",
+    "garaging_zip": "72903",
+    "effective_date": "2026-11-27",
+    "term_start": "2026-11-27",
+    "term_end": "2027-05-27",
+    "premium_cents": 110000,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Bethany",
+        "last": "Villarreal",
+        "suffix": "",
+        "dob": "1981-11-13",
+        "license_no": "966200759",
+        "license_state": "AR",
+        "relation": "self"
+      },
+      {
+        "first": "Priscilla",
+        "last": "Delgado",
+        "suffix": "",
+        "dob": "2001-11-15",
+        "license_no": "968214208",
+        "license_state": "AR",
+        "relation": "other"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5YJPW6K50PP679220",
+        "year": 2023,
+        "make": "Tesla",
+        "model": "Model 3",
+        "value_cents": 2670000
+      },
+      {
+        "vin": "2HGH8RVA4PA324070",
+        "year": 2023,
+        "make": "Honda",
+        "model": "Civic",
+        "value_cents": 1525000
+      }
+    ]
+  },
+  {
+    "id": "LSM-1073754",
+    "insured_name": "Georgia A. Varner",
+    "insured_email": "georgiavarner90@inbox.example",
+    "garaging_street": "7852 Bluebonnet Ct",
+    "garaging_city": "Austin",
+    "garaging_state": "TX",
+    "garaging_zip": "78745",
+    "effective_date": "2026-10-03",
+    "term_start": "2026-10-03",
+    "term_end": "2027-04-03",
+    "premium_cents": 150150,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Georgia",
+        "last": "Varner",
+        "suffix": "",
+        "dob": "1962-04-11",
+        "license_no": "23839336",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Preston",
+        "last": "Varner",
+        "suffix": "",
+        "dob": "1960-10-29",
+        "license_no": "K187373915",
+        "license_state": "OK",
+        "relation": "spouse"
+      },
+      {
+        "first": "Dante",
+        "last": "Varner",
+        "suffix": "",
+        "dob": "2002-07-04",
+        "license_no": "43690818",
+        "license_state": "TX",
+        "relation": "child"
+      },
+      {
+        "first": "Brooke",
+        "last": "Varner",
+        "suffix": "",
+        "dob": "2002-01-08",
+        "license_no": "24393110",
+        "license_state": "TX",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1G1PGKBMXHY066308",
+        "year": 2017,
+        "make": "Chevrolet",
+        "model": "Malibu",
+        "value_cents": 645000
+      },
+      {
+        "vin": "1G1PL8TZ0RV609600",
+        "year": 2024,
+        "make": "Chevrolet",
+        "model": "Malibu",
+        "value_cents": 1850000
+      }
+    ]
+  },
+  {
+    "id": "LSM-2551298",
+    "insured_name": "Grant S. Rasmussen",
+    "insured_email": "rasmussen.g@inbox.example",
+    "garaging_street": "3155 Azalea Cir",
+    "garaging_city": "Metairie",
+    "garaging_state": "LA",
+    "garaging_zip": "70005",
+    "effective_date": "2026-08-30",
+    "term_start": "2026-08-30",
+    "term_end": "2027-02-28",
+    "premium_cents": 157300,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Grant",
+        "last": "Rasmussen",
+        "suffix": "",
+        "dob": "1968-05-07",
+        "license_no": "003026900",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Gideon",
+        "last": "Ellsworth",
+        "suffix": "",
+        "dob": "2001-02-16",
+        "license_no": "000282429",
+        "license_state": "LA",
+        "relation": "other"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5J6X1V938LN373682",
+        "year": 2020,
+        "make": "Honda",
+        "model": "CR-V",
+        "value_cents": 1255000
+      },
+      {
+        "vin": "5FNJJUK1XRM568774",
+        "year": 2024,
+        "make": "Honda",
+        "model": "Pilot",
+        "value_cents": 2960000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3892608",
+    "insured_name": "Preston Cantu",
+    "insured_email": "prestoncantu51@netmail.example",
+    "garaging_street": "8412 Cimarron Blvd",
+    "garaging_city": "Oklahoma City",
+    "garaging_state": "OK",
+    "garaging_zip": "73120",
+    "effective_date": "2026-09-05",
+    "term_start": "2026-09-05",
+    "term_end": "2027-03-05",
+    "premium_cents": 56900,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Preston",
+        "last": "Cantu",
+        "suffix": "",
+        "dob": "1979-09-18",
+        "license_no": "D580356014",
+        "license_state": "OK",
+        "relation": "self"
+      },
+      {
+        "first": "Vernon",
+        "last": "Dowling",
+        "suffix": "",
+        "dob": "1987-06-11",
+        "license_no": "S529685442",
+        "license_state": "OK",
+        "relation": "other"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5TDD26M71PR445352",
+        "year": 2023,
+        "make": "Toyota",
+        "model": "Highlander",
+        "value_cents": 2545000
+      }
+    ]
+  },
+  {
+    "id": "LSM-6816762",
+    "insured_name": "Brianna Quintero",
+    "insured_email": "bquintero@inbox.example",
+    "garaging_street": "861 Levee Ave",
+    "garaging_city": "New Orleans",
+    "garaging_state": "LA",
+    "garaging_zip": "70119",
+    "effective_date": "2026-09-03",
+    "term_start": "2026-09-03",
+    "term_end": "2027-03-03",
+    "premium_cents": 59800,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Brianna",
+        "last": "Quintero",
+        "suffix": "",
+        "dob": "1984-07-09",
+        "license_no": "006896512",
+        "license_state": "LA",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1N6WFVR46KJ398868",
+        "year": 2019,
+        "make": "Nissan",
+        "model": "Frontier",
+        "value_cents": 1080000
+      }
+    ]
+  },
+  {
+    "id": "LSM-8284407",
+    "insured_name": "Lorena Zamora",
+    "insured_email": "lorena_zamora@homemail.example",
+    "garaging_street": "7837 Crepe Myrtle Cir",
+    "garaging_city": "New Orleans",
+    "garaging_state": "LA",
+    "garaging_zip": "70115",
+    "effective_date": "2026-10-09",
+    "term_start": "2026-10-09",
+    "term_end": "2027-04-09",
+    "premium_cents": 120950,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Lorena",
+        "last": "Zamora",
+        "suffix": "",
+        "dob": "1983-03-25",
+        "license_no": "002722357",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Wyatt",
+        "last": "Zamora",
+        "suffix": "",
+        "dob": "1987-05-30",
+        "license_no": "005791224",
+        "license_state": "LA",
+        "relation": "spouse"
+      },
+      {
+        "first": "Alonzo",
+        "last": "Zamora",
+        "suffix": "",
+        "dob": "2009-03-04",
+        "license_no": "002443586",
+        "license_state": "LA",
+        "relation": "child"
+      },
+      {
+        "first": "Emilio",
+        "last": "Zamora",
+        "suffix": "",
+        "dob": "2005-07-24",
+        "license_no": "004817279",
+        "license_state": "LA",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "3VWBUDKT9RD543060",
+        "year": 2024,
+        "make": "Volkswagen",
+        "model": "Jetta",
+        "value_cents": 1625000
+      }
+    ]
+  },
+  {
+    "id": "LSM-9939451",
+    "insured_name": "Isaac Underhill",
+    "insured_email": "iunderhill@homemail.example",
+    "garaging_street": "3169 Persimmon Ave",
+    "garaging_city": "Conway",
+    "garaging_state": "AR",
+    "garaging_zip": "72034",
+    "effective_date": "2026-08-31",
+    "term_start": "2026-08-31",
+    "term_end": "2027-02-28",
+    "premium_cents": 89750,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Isaac",
+        "last": "Underhill",
+        "suffix": "",
+        "dob": "1983-05-06",
+        "license_no": "923671365",
+        "license_state": "AR",
+        "relation": "self"
+      },
+      {
+        "first": "Grant",
+        "last": "Lovato",
+        "suffix": "",
+        "dob": "2001-02-14",
+        "license_no": "918179154",
+        "license_state": "AR",
+        "relation": "other"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "JF2W1JE23FM062762",
+        "year": 2015,
+        "make": "Subaru",
+        "model": "Forester",
+        "value_cents": 550000
+      },
+      {
+        "vin": "1N6W4X7Y1ML558444",
+        "year": 2021,
+        "make": "Nissan",
+        "model": "Frontier",
+        "value_cents": 1460000
+      }
+    ]
+  },
+  {
+    "id": "LSM-1525198",
+    "insured_name": "Trina Okafor",
+    "insured_email": "trina_okafor@inbox.example",
+    "garaging_street": "5299 Magnolia Way",
+    "garaging_city": "Lake Charles",
+    "garaging_state": "LA",
+    "garaging_zip": "70607",
+    "effective_date": "2026-09-14",
+    "term_start": "2026-09-14",
+    "term_end": "2027-03-14",
+    "premium_cents": 207950,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Trina",
+        "last": "Okafor",
+        "suffix": "",
+        "dob": "1987-11-15",
+        "license_no": "000308189",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Brent",
+        "last": "Ingram",
+        "suffix": "",
+        "dob": "1986-08-30",
+        "license_no": "007800314",
+        "license_state": "LA",
+        "relation": "spouse"
+      },
+      {
+        "first": "Odessa",
+        "last": "Okafor",
+        "suffix": "",
+        "dob": "2009-07-27",
+        "license_no": "007093170",
+        "license_state": "LA",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1FM80YZC2EC649795",
+        "year": 2014,
+        "make": "Ford",
+        "model": "Explorer",
+        "value_cents": 620000
+      },
+      {
+        "vin": "1GN9RR5E4EF722573",
+        "year": 2014,
+        "make": "Chevrolet",
+        "model": "Tahoe",
+        "value_cents": 900000
+      }
+    ],
+    "endorsements": [
+      {
+        "id": "END-1203",
+        "type": "remove_driver",
+        "effective_date": "2026-12-31",
+        "created_at": "2026-12-04T19:02:44+00:00",
+        "premium_before": 231850,
+        "premium_after": 207950,
+        "status": "bound",
+        "prorated_delta_cents": -9639,
+        "is_rating": 1
+      }
+    ]
+  },
+  {
+    "id": "LSM-6069988",
+    "insured_name": "Ellis Oakes",
+    "insured_email": "ellis.oakes@inbox.example",
+    "garaging_street": "1844 Rio Bravo Rd",
+    "garaging_city": "Santa Fe",
+    "garaging_state": "NM",
+    "garaging_zip": "87505",
+    "effective_date": "2026-09-01",
+    "term_start": "2026-09-01",
+    "term_end": "2027-03-01",
+    "premium_cents": 246200,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Ellis",
+        "last": "Oakes",
+        "suffix": "",
+        "dob": "1953-01-12",
+        "license_no": "081221667",
+        "license_state": "NM",
+        "relation": "self"
+      },
+      {
+        "first": "Danielle",
+        "last": "Purcell",
+        "suffix": "",
+        "dob": "1949-09-24",
+        "license_no": "018829375",
+        "license_state": "NM",
+        "relation": "spouse"
+      },
+      {
+        "first": "Kayla",
+        "last": "Oakes",
+        "suffix": "",
+        "dob": "2010-09-25",
+        "license_no": "097928243",
+        "license_state": "NM",
+        "relation": "child"
+      },
+      {
+        "first": "Quentin",
+        "last": "Oakes",
+        "suffix": "",
+        "dob": "2004-01-11",
+        "license_no": "046339867",
+        "license_state": "NM",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "3VW3U5UR4MD972899",
+        "year": 2021,
+        "make": "Volkswagen",
+        "model": "Jetta",
+        "value_cents": 1035000
+      },
+      {
+        "vin": "2T17DZC07FA767129",
+        "year": 2015,
+        "make": "Toyota",
+        "model": "Corolla",
+        "value_cents": 420000
+      },
+      {
+        "vin": "5XYSPR397SB700532",
+        "year": 2025,
+        "make": "Kia",
+        "model": "Sorento",
+        "value_cents": 2665000
+      }
+    ]
+  },
+  {
+    "id": "LSM-7240943",
+    "insured_name": "Bradley D. Dunaway",
+    "insured_email": "bradleydunaway88@webmail.example",
+    "garaging_street": "7850 Wheatfield Trl",
+    "garaging_city": "Edmond",
+    "garaging_state": "OK",
+    "garaging_zip": "73034",
+    "effective_date": "2026-10-11",
+    "term_start": "2026-10-11",
+    "term_end": "2027-04-11",
+    "premium_cents": 218300,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Bradley",
+        "last": "Dunaway",
+        "suffix": "",
+        "dob": "1959-03-20",
+        "license_no": "F896384720",
+        "license_state": "OK",
+        "relation": "self"
+      },
+      {
+        "first": "Adriana",
+        "last": "Dunaway",
+        "suffix": "",
+        "dob": "1957-05-05",
+        "license_no": "A121077244",
+        "license_state": "OK",
+        "relation": "spouse"
+      },
+      {
+        "first": "Natalie",
+        "last": "Dunaway",
+        "suffix": "",
+        "dob": "2009-12-27",
+        "license_no": "M457816664",
+        "license_state": "OK",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "4T1HR8CY3FJ216934",
+        "year": 2015,
+        "make": "Toyota",
+        "model": "Camry",
+        "value_cents": 515000
+      },
+      {
+        "vin": "2T1D5XUX2FA506443",
+        "year": 2015,
+        "make": "Toyota",
+        "model": "Corolla",
+        "value_cents": 420000
+      },
+      {
+        "vin": "2T1VT3F87PL597529",
+        "year": 2023,
+        "make": "Toyota",
+        "model": "Corolla",
+        "value_cents": 1400000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3998055",
+    "insured_name": "Mateo D. Arceneaux",
+    "insured_email": "mateo.a1@inbox.example",
+    "garaging_street": "1286 Cypress Point Blvd",
+    "garaging_city": "Lafayette",
+    "garaging_state": "LA",
+    "garaging_zip": "70503",
+    "effective_date": "2026-09-28",
+    "term_start": "2026-09-28",
+    "term_end": "2027-03-28",
+    "premium_cents": 138650,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Mateo",
+        "last": "Arceneaux",
+        "suffix": "",
+        "dob": "1980-03-19",
+        "license_no": "004530625",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Renata",
+        "last": "Upshaw",
+        "suffix": "",
+        "dob": "1975-11-15",
+        "license_no": "009318945",
+        "license_state": "LA",
+        "relation": "spouse"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1N6E5R0HXFF134566",
+        "year": 2015,
+        "make": "Nissan",
+        "model": "Frontier",
+        "value_cents": 590000
+      },
+      {
+        "vin": "1N64WNXD8KS725369",
+        "year": 2019,
+        "make": "Nissan",
+        "model": "Frontier",
+        "value_cents": 1080000
+      }
+    ]
+  },
+  {
+    "id": "LSM-3938312",
+    "insured_name": "Yesenia B. Castellanos",
+    "insured_email": "yeseniacastellanos27@mailbox.example",
+    "garaging_street": "1306 Longhorn St",
+    "garaging_city": "Plano",
+    "garaging_state": "TX",
+    "garaging_zip": "75093",
+    "effective_date": "2026-11-24",
+    "term_start": "2026-11-24",
+    "term_end": "2027-05-24",
+    "premium_cents": 81300,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Yesenia",
+        "last": "Castellanos",
+        "suffix": "",
+        "dob": "1979-09-18",
+        "license_no": "17959792",
+        "license_state": "TX",
+        "relation": "self"
+      },
+      {
+        "first": "Ramon",
+        "last": "Castellanos",
+        "suffix": "",
+        "dob": "1975-11-20",
+        "license_no": "44455895",
+        "license_state": "TX",
+        "relation": "spouse"
+      },
+      {
+        "first": "Darlene",
+        "last": "Castellanos",
+        "suffix": "",
+        "dob": "2009-04-27",
+        "license_no": "34237651",
+        "license_state": "TX",
+        "relation": "child"
+      },
+      {
+        "first": "Georgia",
+        "last": "Castellanos",
+        "suffix": "",
+        "dob": "2001-08-26",
+        "license_no": "10030015",
+        "license_state": "TX",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "5FN5CE1C0DP755923",
+        "year": 2013,
+        "make": "Honda",
+        "model": "Pilot",
+        "value_cents": 565000
+      }
+    ]
+  },
+  {
+    "id": "LSM-2983247",
+    "insured_name": "Lacey Broussard",
+    "insured_email": "lacey_broussard@mailbox.example",
+    "garaging_street": "3388 Belle Grove Trl",
+    "garaging_city": "Metairie",
+    "garaging_state": "LA",
+    "garaging_zip": "70005",
+    "effective_date": "2026-10-22",
+    "term_start": "2026-10-22",
+    "term_end": "2027-04-22",
+    "premium_cents": 95400,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Lacey",
+        "last": "Broussard",
+        "suffix": "",
+        "dob": "1969-12-09",
+        "license_no": "000745165",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Kurt",
+        "last": "Broussard",
+        "suffix": "",
+        "dob": "1972-01-18",
+        "license_no": "005265372",
+        "license_state": "LA",
+        "relation": "spouse"
+      },
+      {
+        "first": "Lowell",
+        "last": "Broussard",
+        "suffix": "",
+        "dob": "2006-04-02",
+        "license_no": "008595503",
+        "license_state": "LA",
+        "relation": "child"
+      },
+      {
+        "first": "Bradley",
+        "last": "Broussard",
+        "suffix": "",
+        "dob": "2006-06-04",
+        "license_no": "004027046",
+        "license_state": "LA",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "4T1ZU6VE4HG094658",
+        "year": 2017,
+        "make": "Toyota",
+        "model": "Camry",
+        "value_cents": 695000
+      }
+    ]
+  },
+  {
+    "id": "LSM-9720361",
+    "insured_name": "Quentin Lovato",
+    "insured_email": "qlovato@webmail.example",
+    "garaging_street": "992 Cypress Point Rd",
+    "garaging_city": "Baton Rouge",
+    "garaging_state": "LA",
+    "garaging_zip": "70816",
+    "effective_date": "2026-11-23",
+    "term_start": "2026-11-23",
+    "term_end": "2027-05-23",
+    "premium_cents": 136200,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Quentin",
+        "last": "Lovato",
+        "suffix": "",
+        "dob": "1971-01-30",
+        "license_no": "005952458",
+        "license_state": "LA",
+        "relation": "self"
+      },
+      {
+        "first": "Brianna",
+        "last": "Sutter",
+        "suffix": "",
+        "dob": "1965-02-17",
+        "license_no": "005713598",
+        "license_state": "LA",
+        "relation": "spouse"
+      },
+      {
+        "first": "Silas",
+        "last": "Lovato",
+        "suffix": "",
+        "dob": "2001-04-30",
+        "license_no": "006338845",
+        "license_state": "LA",
+        "relation": "child"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "2C33BR2G5JJ441428",
+        "year": 2018,
+        "make": "Dodge",
+        "model": "Charger",
+        "value_cents": 985000
+      },
+      {
+        "vin": "1G1HBG04XMY391764",
+        "year": 2021,
+        "make": "Chevrolet",
+        "model": "Malibu",
+        "value_cents": 1175000
+      }
+    ]
+  },
+  {
+    "id": "LSM-6630418",
+    "insured_name": "Megan Holt",
+    "insured_email": "megan.holt@inbox.example",
+    "garaging_street": "1418 Sassafras Ln",
+    "garaging_city": "Conway",
+    "garaging_state": "AR",
+    "garaging_zip": "72034",
+    "effective_date": "2026-10-28",
+    "term_start": "2026-10-28",
+    "term_end": "2027-04-28",
+    "premium_cents": 135400,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Megan",
+        "last": "Holt",
+        "suffix": "",
+        "dob": "1975-06-21",
+        "license_no": "948105562",
+        "license_state": "AR",
+        "relation": "self"
+      },
+      {
+        "first": "Tyler",
+        "last": "Holt",
+        "suffix": "",
+        "dob": "1973-02-08",
+        "license_no": "936620417",
+        "license_state": "AR",
+        "relation": "spouse"
+      },
+      {
+        "first": "Ava",
+        "last": "Holt",
+        "suffix": "",
+        "dob": "2004-09-30",
+        "license_no": "925183306",
+        "license_state": "AR",
+        "relation": "child"
+      },
+      {
+        "first": "Ava",
+        "last": "Brennan",
+        "suffix": "",
+        "dob": "2002-04-17",
+        "license_no": "961047728",
+        "license_state": "AR",
+        "relation": "other"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "2T3VEGSB4KH607844",
+        "year": 2019,
+        "make": "Toyota",
+        "model": "RAV4",
+        "value_cents": 1045000
+      },
+      {
+        "vin": "2HGRAX309GW044042",
+        "year": 2016,
+        "make": "Honda",
+        "model": "Civic",
+        "value_cents": 530000
+      }
+    ]
+  },
+  {
+    "id": "LSM-5402217",
+    "insured_name": "Rhett Calloway",
+    "insured_email": "rhett.calloway@homemail.example",
+    "garaging_street": "6012 Caliche Ct",
+    "garaging_city": "Lubbock",
+    "garaging_state": "TX",
+    "garaging_zip": "79424",
+    "effective_date": "2026-09-14",
+    "term_start": "2026-09-14",
+    "term_end": "2027-03-14",
+    "premium_cents": 78300,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Rhett",
+        "last": "Calloway",
+        "suffix": "",
+        "dob": "1988-08-02",
+        "license_no": "36620591",
+        "license_state": "TX",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "1FTGUM5H0MW502161",
+        "year": 2021,
+        "make": "Ford",
+        "model": "F-150",
+        "value_cents": 2115000
+      }
+    ]
+  },
+  {
+    "id": "LSM-5408830",
+    "insured_name": "Rhett Calloway",
+    "insured_email": "rhett.calloway@homemail.example",
+    "garaging_street": "6012 Caliche Ct",
+    "garaging_city": "Lubbock",
+    "garaging_state": "TX",
+    "garaging_zip": "79424",
+    "effective_date": "2026-11-02",
+    "term_start": "2026-11-02",
+    "term_end": "2027-05-02",
+    "premium_cents": 56100,
+    "status": "active",
+    "drivers": [
+      {
+        "first": "Rhett",
+        "last": "Calloway",
+        "suffix": "",
+        "dob": "1988-08-02",
+        "license_no": "36620591",
+        "license_state": "TX",
+        "relation": "self"
+      }
+    ],
+    "vehicles": [
+      {
+        "vin": "2HG869R19HL650579",
+        "year": 2017,
+        "make": "Honda",
+        "model": "Civic",
+        "value_cents": 620000
+      }
+    ]
+  }
+]

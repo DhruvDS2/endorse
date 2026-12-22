@@ -1,0 +1,31 @@
+{
+  "case_id": "C-0009",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-18",
+  "expected_changes": [
+    {"type": "replace_vehicle", "old_vin": "", "old_year": 2020, "old_make": "Ford", "old_model": "Escape", "new_vin": "2T3P1RFVXSC218305", "year": 2025, "make": "Toyota", "model": "RAV4", "has_lienholder": false}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "2964 Wheatfield Cir",
+    "garaging_city": "Oklahoma City",
+    "garaging_state": "OK",
+    "garaging_zip": "73118",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Valerie", "last": "Holloway", "suffix": "", "dob": "1958-02-16", "license_no": "P207251471", "license_state": "OK", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "2T3UU0MLXNX552502", "year": 2022, "make": "Toyota", "model": "RAV4"},
+    {"vin": "2T3P1RFVXSC218305", "year": 2025, "make": "Toyota", "model": "RAV4"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

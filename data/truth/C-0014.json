@@ -1,0 +1,32 @@
+{
+  "case_id": "C-0014",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "review_field",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-15",
+  "expected_changes": [
+    {"type": "address", "street": "1640 Calle Ponderosa", "city": "Santa Fe", "state": "NM", "zip": "87505"},
+    {"type": "add_driver", "first": "Adriana", "last": "Navarro", "suffix": "", "dob": "1984-05-09", "license_no": "061937482", "license_state": "NM", "relation": "spouse"}
+  ],
+  "expected_review_fields": ["changes.1.license_no"],
+  "expected_policy": {
+    "garaging_street": "1640 Calle Ponderosa",
+    "garaging_city": "Santa Fe",
+    "garaging_state": "NM",
+    "garaging_zip": "87505",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Darnell", "last": "Navarro", "suffix": "", "dob": "1982-10-24", "license_no": "082073045", "license_state": "NM", "relation": "self"},
+    {"first": "Adriana", "last": "Navarro", "suffix": "", "dob": "1984-05-09", "license_no": "061937482", "license_state": "NM", "relation": "spouse"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1N6AGXESXKY818193", "year": 2019, "make": "Nissan", "model": "Frontier"}
+  ],
+  "expected_endorsement_count_delta": 2,
+  "other_policies_untouched": true
+}
