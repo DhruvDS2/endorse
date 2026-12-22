@@ -46,6 +46,7 @@
 | 2026-12-22 | W6-T Change titles | ready | this PR | The case list and review queue crashed (500, KeyError) on any run with a mailing-address or name-correction change, first seen on the hard set. Both types get titles in the API and the case view, unknown types fall back to their name, and a test checks every contract change type has a title. make test 1060 passed (patch 09 applied) |
 | 2026-12-22 | W6-Z README final | ready | this PR | README cut to what a reader needs: the agent's structure (boss + Reader and Writer sub-agents + Judge), one results table (original 40, hard set, fault lab, side effects, cost), the hard-set failure causes, limits, run and repo map. Run-by-run history stays in PROGRESS.md and results/. Project marked done |
 | 2026-12-22 | W7 Scale plan | planned | this PR | Wave 7 in TASKS.md: Phase A, hard-set fixes as patches plus a new held-out hard2 set and a re-measure; Phase B, the remaining case sets, a model sweep, a regression gate, cost controls; Phase C, a live runner, email ingest, concurrency with per-policy locks and persisted idempotency, durable state, an ops view; Phase D, a terminal UI and vision; plus housekeeping. Nothing started |
+| 2026-12-22 | W7 plans-future.md | ready | this PR | plans-future.md: where v1 stands, the Wave 7 scale plan (same lanes as TASKS.md) and the open items (the portfolio write-up drafts, the explainer page), for when the project is picked up again |
 
 ## Ideas to expand
 
