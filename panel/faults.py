@@ -18,8 +18,11 @@ from fastapi.templating import Jinja2Templates
 
 from panel import db
 
-FAULTS = ("slow", "popup", "timeout", "false_fail", "stale", "false_success")
+FAULTS = ("slow", "popup", "timeout", "false_fail", "stale", "false_success", "renamed_bind", "paged_drivers")
 SAVE_ERROR = "ERR 0x5F: Transaction could not be completed. Please try again."
+BIND_LABEL = "Bind & Issue"
+RENAMED_BIND_LABEL = "Issue Endorsement"
+DRIVERS_PER_PAGE = 3
 SESSION_COOKIE = "PDSESSID"
 EDIT_TABS = ("address", "drivers", "vehicles")
 NOTICES = (
@@ -174,6 +177,20 @@ def search_rows(q: str, rows: list) -> list:
         previous = state["searches"].get(q)
         state["searches"][q] = fresh
     return fresh if previous is None else list(previous)
+
+
+def bind_label(request: Request) -> str:
+    """renamed_bind: the label on the Quote screen's bind button, as if a PolicyDesk update renamed it."""
+    with _lock:
+        on = _on("renamed_bind") is not None
+    return RENAMED_BIND_LABEL if on else BIND_LABEL
+
+
+def drivers_per_page(request: Request) -> int:
+    """paged_drivers: how many rows the Drivers tab shows per page, with Prev / Next links. 0 shows them all."""
+    with _lock:
+        on = _on("paged_drivers") is not None
+    return DRIVERS_PER_PAGE if on else 0
 
 
 def _faultlab_page(request, message="", error="", status_code=200):

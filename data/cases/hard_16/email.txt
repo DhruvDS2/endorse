@@ -1,0 +1,15 @@
+From: wade.fuqua@postbox.example
+To: service@lonestarmutual.example
+Date: 2026-12-07 14:02
+Subject: mailing address + cancel
+
+Hi,
+
+Two things:
+
+1. I got a PO box. Please send my mail to PO Box 6621, Corpus Christi, TX 78466.
+
+2. I'm switching to a group auto plan through my new job on January 1, so please cancel my policy with you effective December 31. Send the cancellation paperwork and any refund to the PO box.
+
+Thanks,
+Wade Fuqua

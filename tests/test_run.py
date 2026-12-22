@@ -134,6 +134,23 @@ def test_k_reruns_each_case_on_a_fresh_db_with_its_own_seed(out, monkeypatch, ca
     assert data["aggregates"]["overall"]["pass_k_groups"] == 1
 
 
+def test_a_case_turns_on_its_own_meta_faults_on_top_of_the_condition(out, monkeypatch):
+    active = {}
+    set_active = run.faults.set_active
+
+    def spy(faults, seed=0, db_path=None):
+        active[Path(db_path).parent.parent.name, Path(db_path).parent.name] = sorted(faults)
+        set_active(faults, seed=seed, db_path=db_path)
+
+    monkeypatch.setattr(run.faults, "set_active", spy)
+    fake(monkeypatch, "noop", "--cases", "C-0010", "hard_19", "--faults", "none,popup")
+    assert active == {
+        ("none", "C-0010-0"): [], ("popup", "C-0010-0"): ["popup"],
+        ("none", "hard_19-0"): ["renamed_bind"], ("popup", "hard_19-0"): ["popup", "renamed_bind"],
+    }
+    assert sorted(r["fault"] for r in results(out)["runs"]) == ["none", "none", "popup", "popup"]
+
+
 def test_models_each_get_k_runs_and_their_own_row(out, monkeypatch):
     monkeypatch.setenv("INTAKE_DRY_RUN", "1")
     fake(monkeypatch, "noop", "--agent", "endorse", "--cases", "C-0010", "--models",
@@ -147,7 +164,7 @@ def test_models_each_get_k_runs_and_their_own_row(out, monkeypatch):
 
 
 def test_sets_pick_cases_by_id(tmp_path, monkeypatch):
-    for name in ("C-0001", "C-0040", "C-0041", "sop_add_driver_1", "reg_C-0002"):
+    for name in ("C-0001", "C-0040", "C-0041", "sop_add_driver_1", "reg_C-0002", "hard_01"):
         (tmp_path / name).mkdir()
     (tmp_path / "C-0099.txt").write_text("")
     monkeypatch.setattr(run, "CASES_DIR", tmp_path)
@@ -155,6 +172,7 @@ def test_sets_pick_cases_by_id(tmp_path, monkeypatch):
     assert run.case_set("all") == ["C-0001", "C-0040", "C-0041"]
     assert run.case_set("sop") == ["sop_add_driver_1"]
     assert run.case_set("regression") == ["reg_C-0002"]
+    assert run.case_set("hard") == ["hard_01"]
     assert [run.split_of(c) for c in ("C-0041", "reg_C-0002", "sop_combined_driver_16_to_17")] == ["dev", "test", "test"]
 
 

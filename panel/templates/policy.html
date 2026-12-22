@@ -66,7 +66,10 @@
 {% else %}
 <tr><td colspan="5">No drivers.</td></tr>
 {% endfor %}
-</table>
+</table>{% if pager %}
+<font size="2">Records {{ pager.first }}-{{ pager.last }} of {{ pager.total }} &middot; Page {{ pager.page }} of {{ pager.pages }}
+{% if pager.page > 1 %}<a href="/policy/{{ policy.id }}?tab=drivers&amp;page={{ pager.page - 1 }}">&lt;&lt; Prev</a>{% endif %}
+{% if pager.page < pager.pages %}<a href="/policy/{{ policy.id }}?tab=drivers&amp;page={{ pager.page + 1 }}">Next &gt;&gt;</a>{% endif %}</font>{% endif %}
 {% if draft %}<br><b>Add Driver</b>{{ change_form(stage ~ "add_driver", forms.add_driver, values, buttons.add_driver) }}{% endif %}
 {% else %}
 <table border="1" cellpadding="3" cellspacing="0">

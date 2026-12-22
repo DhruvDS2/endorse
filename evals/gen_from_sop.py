@@ -154,6 +154,13 @@ def choose(case, options, salt):
     return options[digest(case["sop"], case["rule"], salt) % len(options)]
 
 
+def unambiguous(policy, seed):
+    """A policy a generated case can use without a twist its rule doesn't expect: the insured holds no other
+    policy, and no two of its drivers share a first name. The hard set uses both on purpose."""
+    firsts = [d["first"] for d in policy["drivers"]]
+    return len(set(firsts)) == len(firsts) and sum(p["insured_email"] == policy["insured_email"] for p in seed) == 1
+
+
 def build(sop, rule, seed):
     h = digest(sop, rule)
     sent = datetime(2026, 12, 2, 8) + timedelta(days=h % 14, hours=h // 14 % 11, minutes=h // 154 % 60)
@@ -161,7 +168,7 @@ def build(sop, rule, seed):
     case = {"sop": sop, "rule": rule, "sent": sent, "effective": effective, "dated": rule != "no_effective_date",
             "attachments": {}, "review": []}
     need, day = NEEDS.get(sop, lambda p: True), effective.isoformat()
-    case["policy"] = choose(case, [p for p in seed if not p.get("endorsements") and need(p)
+    case["policy"] = choose(case, [p for p in seed if not p.get("endorsements") and need(p) and unambiguous(p, seed)
                                    and (p.get("term_start") or p["effective_date"]) < day < (p.get("term_end") or "9")],
                             "policy")
     case["sender"], case["signer"] = case["policy"]["insured_email"], case["policy"]["insured_name"]

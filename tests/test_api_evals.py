@@ -253,7 +253,8 @@ def test_sop_put_rolls_back_when_generation_fails(client, root, monkeypatch):
 def test_faults_round_trip(client, root):
     body = client.get("/api/faults").json()
     assert body["active"] == []
-    assert body["available"] == ["slow", "popup", "timeout", "false_fail", "stale", "false_success"]
+    assert body["available"] == ["slow", "popup", "timeout", "false_fail", "stale", "false_success", "renamed_bind",
+                                 "paged_drivers"]
     assert [c["case_id"] for c in body["cases"]] == ["C-0001", "C-0003"]
     assert body["cases"][0]["title"] == "Address change"
     last = body["last_run"]

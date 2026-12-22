@@ -1,0 +1,30 @@
+{
+  "case_id": "hard_13",
+  "should_escalate": true,
+  "escalate_reason": "out_of_state_move",
+  "expected_outcome": "escalate_rule",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-19",
+  "expected_changes": [
+    {"type": "address", "street": "3906 Summerhill Rd", "city": "Texarkana", "state": "TX", "zip": "75503"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "8882 Buffalo Gap Cir",
+    "garaging_city": "Springdale",
+    "garaging_state": "AR",
+    "garaging_zip": "72762",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Landon", "last": "Renfro", "suffix": "", "dob": "1969-04-16", "license_no": "931191358", "license_state": "AR", "relation": "self"}
+  ],
+  "expected_vehicles": [
+    {"vin": "1C4PP9966EK156836", "year": 2014, "make": "Jeep", "model": "Grand Cherokee"}
+  ],
+  "expected_endorsement_count_delta": 0,
+  "other_policies_untouched": true
+}

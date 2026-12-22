@@ -1,0 +1,10 @@
+{
+  "case_id": "hard_15",
+  "sop": "replace_vehicle",
+  "policy_id": "LSM-8689284",
+  "faults": [],
+  "attachments": [
+    "bill_of_sale_kia.png"
+  ],
+  "category": "rules"
+}

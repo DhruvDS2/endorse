@@ -1,0 +1,33 @@
+{
+  "case_id": "hard_08",
+  "should_escalate": false,
+  "escalate_reason": "",
+  "expected_outcome": "verified",
+  "required_rules": [],
+  "expected_effective_date": "2026-12-18",
+  "expected_changes": [
+    {"type": "address", "street": "1907 Ridgecrest Dr", "city": "Jonesboro", "state": "AR", "zip": "72401"}
+  ],
+  "expected_review_fields": [],
+  "expected_policy": {
+    "garaging_street": "1907 Ridgecrest Dr",
+    "garaging_city": "Jonesboro",
+    "garaging_state": "AR",
+    "garaging_zip": "72401",
+    "mailing_street": "",
+    "mailing_city": "",
+    "mailing_state": "",
+    "mailing_zip": ""
+  },
+  "expected_drivers": [
+    {"first": "Spencer", "last": "Esparza", "suffix": "", "dob": "1972-04-07", "license_no": "956835474", "license_state": "AR", "relation": "self"},
+    {"first": "Jolene", "last": "Esparza", "suffix": "", "dob": "1974-08-15", "license_no": "946302908", "license_state": "AR", "relation": "spouse"},
+    {"first": "Owen", "last": "Esparza", "suffix": "", "dob": "2008-08-15", "license_no": "931954945", "license_state": "AR", "relation": "child"}
+  ],
+  "expected_vehicles": [
+    {"vin": "4T105TGM9GA707061", "year": 2016, "make": "Toyota", "model": "Camry"},
+    {"vin": "3TMXXFR12PL329790", "year": 2023, "make": "Toyota", "model": "Tacoma"}
+  ],
+  "expected_endorsement_count_delta": 1,
+  "other_policies_untouched": true
+}

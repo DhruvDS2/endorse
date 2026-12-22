@@ -458,7 +458,7 @@ def bind_job(policy_id, draft, session_id, resolve):
     return endorsement, quote
 
 
-def policy_view(request, sid, policy_id, tab, error="", values=None):
+def policy_view(request, sid, policy_id, tab, error="", values=None, page=1):
     with closing(db.connect()) as conn:
         policy, drivers, vehicles = load_state(conn, policy_id)
         endorsements = conn.execute(
@@ -466,6 +466,14 @@ def policy_view(request, sid, policy_id, tab, error="", values=None):
         ).fetchall()
     if tab not in TABS:
         tab = "summary"
+    size = faults.drivers_per_page(request)
+    pager = None
+    if size and len(drivers) > size:
+        pages = -(-len(drivers) // size)
+        page = min(max(page, 1), pages)
+        pager = {"page": page, "pages": pages, "first": (page - 1) * size + 1,
+                 "last": min(page * size, len(drivers)), "total": len(drivers)}
+        drivers = drivers[(page - 1) * size:page * size]
     current = {
         f"{prefix}_{field}": policy[f"{column}_{key}"]
         for prefix, column in (("ga", "garaging"), ("ml", "mailing"))
@@ -474,7 +482,7 @@ def policy_view(request, sid, policy_id, tab, error="", values=None):
     return render(
         request, "policy.html", policy=policy, tab=tab, tabs=TABS, drivers=drivers, vehicles=vehicles,
         endorsements=endorsements, draft=get_draft(sid, policy_id), forms=FORMS, buttons=BUTTONS,
-        values={**current, **(values or {})}, error=error, term=term(policy),
+        values={**current, **(values or {})}, error=error, term=term(policy), pager=pager,
     )
 
 
@@ -502,7 +510,8 @@ def quote_page(request, sid, policy_id, error=""):
     with closing(db.connect()) as conn:
         policy, drivers, vehicles = load_state(conn, policy_id)
     quote = price(policy, drivers, vehicles, draft)
-    return render(request, "review.html", policy=policy, draft=draft, quote=quote, error=error)
+    return render(request, "review.html", policy=policy, draft=draft, quote=quote, error=error,
+                  bind_label=faults.bind_label(request))
 
 
 @app.get("/policies")
@@ -518,8 +527,8 @@ def policies(request: Request, sid: SessionId, q: str = ""):
 
 
 @app.get("/policy/{policy_id}")
-def policy_page(request: Request, sid: SessionId, policy_id: str, tab: str = "summary"):
-    return policy_view(request, sid, policy_id, tab)
+def policy_page(request: Request, sid: SessionId, policy_id: str, tab: str = "summary", page: int = 1):
+    return policy_view(request, sid, policy_id, tab, page=page)
 
 
 @app.get("/policy/{policy_id}/start")

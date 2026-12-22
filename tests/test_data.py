@@ -549,9 +549,9 @@ def test_vehicle_swaps_carry_a_bill_of_sale():
 
 
 def test_seed_shape():
-    assert len(SEED) == 63
+    assert len(SEED) == 66
     assert SEED[0]["id"] == "LSM-2048813"
-    assert len(POLICIES) == 63
+    assert len(POLICIES) == 66
     states = Counter(p["garaging_state"] for p in SEED)
     assert set(states) == STATES and min(states.values()) >= 8
     ages = []
@@ -634,7 +634,7 @@ def test_seed_loads_into_fresh_db(tmp_path):
                     key=lambda row: row[1])
     assert len(seeded) == 2
     assert counts == {
-        "policies": 63,
+        "policies": len(SEED),
         "drivers": sum(len(p["drivers"]) for p in SEED),
         "vehicles": sum(len(p["vehicles"]) for p in SEED),
         "endorsements": len(seeded),

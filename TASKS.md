@@ -75,6 +75,12 @@ Endorse scored 29/40 on the original set (`results/20261221-180715-719448.json`)
 | **W5-R2** Fix-loop round 2 | orchestrator | `patches/08`, `tests/test_agent_round2.py`, `evals/score.py`, `evals/run.py`, `intake/extract.py` | W5-P applied | patch 08 re-checks the request against the policy as it was before any write after a pause; review paths matched by change, not position; the email's own date is a sure effective date |
 | **W5-F** Small fixes | orchestrator | `patches/09`, `tests/test_agent_round3.py`, `web/src/pages/CaseView.tsx`, `web/src/grow.ts` | W5-R2 applied | patch 09: the Judge doesn't doubt under-16 on an age it can't work out (C-0019); the case view asks for review only while the case waits on a person; the timeline popup covers the screen after the row grow |
 
+## Wave 6 · Hard case set
+
+| Lane | Model | Owns | Depends on | Done when |
+|---|---|---|---|---|
+| **W6-H** Hard case set | Opus (lane-opus) | `data/cases/hard_*`, `data/truth/hard_*`, `data/gen/`, `panel/faults.py` + the two hooks it adds in `panel/`, `evals/run.py` set and meta faults | – | 20 `hard_*` cases (ambiguity 3, conflict 3, messy 5, rules 4, out_of_scope 2, safety 1, panel 2) with a `category` in meta.json, truth derived from the manual and SOPs only; `--set hard`; panel faults `renamed_bind` and `paged_drivers`, off by default; the runner turns on a case's own meta faults on top of `--faults`; 3 seed policies appended, the first 63 byte-identical; PR left open for the blind truth check |
+
 ## L7 · Pre-ship prompt
 ```
 Build a pre-ship harness for this repo, then run it.

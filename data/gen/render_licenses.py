@@ -1,10 +1,11 @@
 """Renders the fake license images that add-driver cases attach.
 
-    uv run python data/gen/render_licenses.py
+    uv run python data/gen/render_licenses.py [case ...]
 
-Writes data/cases/<case>/attachments/license_<first>.png. The cards are generic
-specimens, not modeled on any real state's design.
+Writes data/cases/<case>/attachments/license_<first>.png, for every card or only the named
+cases. The cards are generic specimens, not modeled on any real state's design.
 """
+import sys
 from html import escape
 from pathlib import Path
 
@@ -53,6 +54,9 @@ LICENSES = [
     dict(case="C-0052", first="Maya", last="Wainwright", dob="03/11/2009", number="092648315", state="NM",
          street="3429 Camino Alto Rd", city="Rio Rancho, NM 87124", sex="F", height="5-04", eyes="GRN",
          issued="12/05/2026", expires="03/11/2030", blur=""),
+    dict(case="hard_04", first="Mason", last="Fairbanks", dob="03/19/2009", number="46019327", state="TX",
+         street="3370 Indian Paintbrush Blvd", city="Austin, TX 78748", sex="M", height="5-10", eyes="BRO",
+         issued="12/04/2026", expires="03/19/2031", blur=""),
 ]
 
 CSS = """
@@ -132,6 +136,8 @@ def main():
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 720, "height": 480})
         for lic in LICENSES:
+            if sys.argv[1:] and lic["case"] not in sys.argv[1:]:
+                continue
             out = CASES / lic["case"] / "attachments" / f"license_{lic['first'].lower()}.png"
             out.parent.mkdir(parents=True, exist_ok=True)
             page.set_content(card_html(lic))

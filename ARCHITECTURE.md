@@ -10,7 +10,7 @@ Agent roles (Endorse, Reader, Writer, Judge) and v1+ scope: see V1_PLUS.md.
 |---|---|---|---|
 | 1 | PolicyDesk 2004: legacy admin panel + rating | `panel/` | lane L1 |
 | 2 | Fault lab: fault injector | `panel/faults.py` | lane L2 |
-| 3 | Seed data, 63 C-cases + generated `sop_*` / `reg_*` cases, hidden truth | `data/` | lanes L3, C, E, F |
+| 3 | Seed data, 63 C-cases + 20 `hard_*` cases + generated `sop_*` / `reg_*` cases, hidden truth | `data/` | lanes L3, C, E, F, W6-H |
 | 4 | Intake: email + docs → ChangeRequest | `intake/` | lanes L4, G |
 | 5 | Servicing manual + rule retrieval (BM25 + bge-small, SQLite) | `data/manual/`, `rules/` | lane H |
 | 6 | Model client (Anthropic now, model-agnostic interface) | `agent/models.py` | **Dhruv** |
@@ -36,7 +36,7 @@ Lanes code against these. A change goes through the orchestrator, once, for ever
   - Wave 3: a change is a job — Start Policy Change (effective date) → edit tabs → Quote (prorated premium delta) → Bind & Issue → "Policy Change (Bound)" or "Policy Change (Pending UW Decision)". Effective date ≤ 30 days ahead; backdating needs an approval code; replacing a vehicle needs a bill-of-sale upload; an out-of-sequence date opens a conflict screen. Non-rating changes (mailing address, name correction) don't re-rate. Every write goes to `audit_log`.
   - "Today" for date rules is env `PANEL_TODAY` (ISO date), default the real date; the eval runner sets it per case.
   - Element ids are ugly and unstable on purpose; visible labels are stable.
-- **C3 · Faults** — `slow` (2–8s), `popup` (modal over the form), `timeout` (session dies mid-form), `false_fail` (Bind shows an error but the write committed), `false_success` (Bind shows success but nothing was written; hook `bind_is_fake`), `stale` (search lags one load behind a write). Set per case in `meta.json` or from Fault lab. Hook signatures are frozen in `panel/faults.py`; `panel/app.py` calls them.
+- **C3 · Faults** — `slow` (2–8s), `popup` (modal over the form), `timeout` (session dies mid-form), `false_fail` (Bind shows an error but the write committed), `false_success` (Bind shows success but nothing was written; hook `bind_is_fake`), `stale` (search lags one load behind a write), `renamed_bind` (the Quote screen's bind button reads Issue Endorsement; hook `bind_label`), `paged_drivers` (the Drivers tab shows 3 drivers a page with Prev / Next; hook `drivers_per_page`). Set per case in `meta.json` or from Fault lab. Hook signatures are frozen in `panel/faults.py`; `panel/app.py` calls them.
 - **C4 · ChangeRequest** — `contracts/change_request.py` (pydantic). Change types: address, add_driver (with suffix), remove_driver, replace_vehicle, mailing_address, name_correction. Also carries `approval_code` (for backdated changes) and `documents` (type → attachment path, e.g. the bill of sale the agent uploads), both filled by intake.
 - **C5 · Trace event** — `contracts/trace.py`, JSONL, one line per event. Decide events may cite servicing-manual sections in `rules` (e.g. `["§9.2"]`); `agent/planner.py` gets them from `rules.retrieve()`.
 - **C7 · Agent entrypoint** — `contracts/agent.py`. Every agent module exposes `run_case(request, panel, model, trace_path, ask_human) -> Outcome`; `evals/run.py` calls it. `ask_human` answers field-review pauses.
