@@ -88,13 +88,13 @@ Endorse v1 is done: original 40 at 120/120, the fault lab at 36/36, the hard set
 3. running live at volume
 4. working on more legacy systems
 
-`agent/` stays hand-written: fixes ship as `patches/NN-*.patch` plus a failing test, and Dhruv applies them. Paid runs keep the ledger rule from Wave 5: print the estimate first, and stop at the cap. At current rates Endorse costs about $0.03 a run, the baseline about $0.045, and intake $0.0135 an email.
+`agent/` stays hand-written: fixes ship as `patches/NN-*.patch` plus a failing test, and Dhruv applies them. Paid runs keep the ledger rule from Wave 5: print the estimate first, and stop at the cap. At current rates Endorse costs about $0.03 a run, the baseline about $0.043, and intake $0.0135 an email.
 
 **Phase A · right on unseen cases**
 
 | Lane | Model | Owns | Depends on | Done when |
 |---|---|---|---|---|
-| **W7-A1** Hard-set fixes | Opus | `patches/10+`, `tests/test_agent_round4.py`, `intake/` | – | A patch plus a failing test for each of the 6 gaps from the hard set:<br>(1) an ambiguous driver or car asks a person "which one" instead of escalating `target_not_found` (hard_01, 03)<br>(2) a document that passes its check digit beats a typed value that doesn't (hard_05)<br>(3) the signer is checked, not just the From address (hard_11)<br>(4) a cancellation or other out-of-scope request escalates the whole email (hard_16, 18)<br>(5) the email's own date reaches the agent: a C4 contract change, so Dhruv approves it first (hard_07, 08)<br>(6) controls are found by role, not exact label, and every page of a list is read (hard_19, 20) |
+| **W7-A1** Hard-set fixes | Opus | `patches/10+`, `tests/test_agent_round4.py`, `intake/` | – | A patch plus a failing test for each of the 6 gaps from the hard set:<br>(1) an ambiguous driver or car asks a person "which one" instead of escalating `target_not_found` (hard_01, 03)<br>(2) a document that passes its check digit beats a typed value that doesn't (hard_05)<br>(3) the signer is checked, not just the From address (hard_11)<br>(4) a cancellation, or instructions injected into the email, escalate the whole email (hard_16, 18)<br>(5) the email's own date reaches the agent: a C4 contract change, so Dhruv approves it first (hard_07, 08)<br>(6) controls are found by role, not exact label, and every page of a list is read (hard_19, 20) |
 | **W7-A2** Hard set 2 | Opus (lane-opus) | `data/cases/hard2_*`, `data/truth/hard2_*` | – | 20 more unseen cases across the same 7 categories, built **before** A1 is applied. Blind truth check by a second agent; disagreements go to Dhruv. Never tuned on: this is the new held-out number |
 | **W7-A3** Re-measure | orchestrator | `results/` | A1 applied, A2 | hard and hard2 at k=3 for Endorse, k=1 for the baseline (about $6). Target: hard ≥ 16/20 with the original 40 still at 120/120. Report hard2 as-is, even if it's lower |
 
